@@ -17,6 +17,11 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont, ImageSequence
 
+try:
+    from tools.edubot_motion import render_animation
+except ModuleNotFoundError:  # Support direct execution from the repository root.
+    from edubot_motion import render_animation
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "assets/video_templates/shorts_example.json"
 DEFAULT_OUTPUT = ROOT / "output/edubot_short.mp4"
@@ -59,6 +64,19 @@ def validate_config(config: dict[str, Any]) -> None:
         opacity = character.get("opacity", 1)
         if not 0 <= opacity <= 1:
             raise ValueError(f"scene {index}: character.opacity must be between 0 and 1")
+        if character.get("animation") and character.get("asset"):
+            raise ValueError(f"scene {index}: use character.animation or character.asset, not both")
+        events = character.get("expression_events", [])
+        if not isinstance(events, list):
+            raise ValueError(f"scene {index}: character.expression_events must be an array")
+        previous_at = -1.0
+        for event in events:
+            at = event.get("at")
+            if not isinstance(at, (int, float)) or at < 0 or at < previous_at:
+                raise ValueError(f"scene {index}: expression event times must be non-negative and ordered")
+            if not isinstance(event.get("expression"), str) or not event["expression"]:
+                raise ValueError(f"scene {index}: every expression event needs an expression key")
+            previous_at = float(at)
         transition = scene.get("transition", "cut")
         if transition not in ("cut", "fade"):
             raise ValueError(f"scene {index}: transition must be 'cut' or 'fade'")
@@ -206,23 +224,53 @@ def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, i
 
     character = scene.get("character")
     if character:
-        asset = resolve_path(character["asset"], base_dir)
-        if asset is None:
-            raise ValueError("character.asset is required")
         cache = animation_cache if animation_cache is not None else {}
-        key = str(asset)
-        if key not in cache:
-            cache[key] = _load_gif_frames(asset)
-        frames, durations = cache[key]
-        total_ms = sum(durations)
-        position_ms = int(elapsed * 1000) % total_ms
-        cursor = 0
-        frame = frames[0]
-        for candidate, duration in zip(frames, durations):
-            if position_ms < cursor + duration:
-                frame = candidate
-                break
-            cursor += duration
+        if character.get("animation"):
+            animation_path = resolve_path(character["animation"], base_dir)
+            layout_path = resolve_path(character.get("layout", "../character/edubot/rig/layout.json"), base_dir)
+            catalog_path = resolve_path(character.get("expression_catalog", "../character/edubot/rig/expressions.json"), base_dir)
+            if not animation_path or not animation_path.is_file():
+                raise FileNotFoundError(f"Rig animation not found: {animation_path}")
+            if not layout_path or not layout_path.is_file():
+                raise FileNotFoundError(f"Rig layout not found: {layout_path}")
+            if not catalog_path or not catalog_path.is_file():
+                raise FileNotFoundError(f"Expression catalog not found: {catalog_path}")
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8")).get("expressions", {})
+            active_expression = character.get("expression")
+            for event in character.get("expression_events", []):
+                if elapsed >= float(event["at"]):
+                    active_expression = event["expression"]
+                else:
+                    break
+            if active_expression is not None and active_expression not in catalog:
+                raise ValueError(f"Unknown EduBot expression {active_expression!r}; available: {', '.join(sorted(catalog))}")
+            expression_key = active_expression or "__default__"
+            key = ("rig", str(animation_path), str(layout_path), str(catalog_path), expression_key)
+            if key not in cache:
+                layout = json.loads(layout_path.read_text(encoding="utf-8"))
+                animation = json.loads(animation_path.read_text(encoding="utf-8"))
+                frames = render_animation(layout, animation, layout_path.parent.parent.parent / "processed",
+                                          catalog.get(active_expression) if active_expression else None)
+                cache[key] = (frames, max(1, round(1000 / int(animation.get("fps", 24)))))
+            frames, frame_duration = cache[key]
+            frame = frames[int(elapsed * 1000 / frame_duration) % len(frames)]
+        else:
+            asset = resolve_path(character.get("asset"), base_dir)
+            if asset is None:
+                raise ValueError("character.asset or character.animation is required")
+            key = ("gif", str(asset))
+            if key not in cache:
+                cache[key] = _load_gif_frames(asset)
+            frames, durations = cache[key]
+            total_ms = sum(durations)
+            position_ms = int(elapsed * 1000) % total_ms
+            cursor = 0
+            frame = frames[0]
+            for candidate, duration in zip(frames, durations):
+                if position_ms < cursor + duration:
+                    frame = candidate
+                    break
+                cursor += duration
         scale = float(character.get("scale", 1))
         target = (max(1, round(frame.width * scale)), max(1, round(frame.height * scale)))
         frame = frame.resize(target, Image.Resampling.LANCZOS)
@@ -268,7 +316,7 @@ def render_video(config_path: Path, output: Path) -> None:
 
     output = output.expanduser().resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    cache: dict[str, tuple[list[Image.Image], list[int]]] = {}
+    cache: dict[Any, Any] = {}
     with tempfile.TemporaryDirectory(prefix="edubot_video_") as temp_dir:
         silent_path = Path(temp_dir) / "silent.mp4"
         command = [ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-vcodec", "rawvideo",
