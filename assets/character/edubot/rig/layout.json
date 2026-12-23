@@ -12,7 +12,8 @@
       "center_x": 236,
       "center_y": 438,
       "width": 82,
-      "height": 130
+      "height": 130,
+      "pivot": "left_hip"
     },
     {
       "name": "right_upper_leg",
@@ -20,7 +21,8 @@
       "center_x": 324,
       "center_y": 438,
       "width": 82,
-      "height": 130
+      "height": 130,
+      "pivot": "right_hip"
     },
     {
       "name": "left_lower_leg_foot",
@@ -28,7 +30,8 @@
       "center_x": 236,
       "center_y": 535,
       "width": 92,
-      "height": 116
+      "height": 116,
+      "pivot": "left_knee"
     },
     {
       "name": "right_lower_leg_foot",
@@ -36,7 +39,8 @@
       "center_x": 324,
       "center_y": 535,
       "width": 92,
-      "height": 116
+      "height": 116,
+      "pivot": "right_knee"
     },
     {
       "name": "left_upper_arm",
@@ -44,7 +48,8 @@
       "center_x": 153,
       "center_y": 310,
       "width": 86,
-      "height": 112
+      "height": 112,
+      "pivot": "left_shoulder"
     },
     {
       "name": "right_upper_arm",
@@ -52,7 +57,8 @@
       "center_x": 407,
       "center_y": 310,
       "width": 86,
-      "height": 112
+      "height": 112,
+      "pivot": "right_shoulder"
     },
     {
       "name": "left_forearm",
@@ -60,7 +66,8 @@
       "center_x": 145,
       "center_y": 390,
       "width": 78,
-      "height": 102
+      "height": 102,
+      "pivot": "left_elbow"
     },
     {
       "name": "right_forearm",
@@ -68,7 +75,8 @@
       "center_x": 415,
       "center_y": 390,
       "width": 78,
-      "height": 102
+      "height": 102,
+      "pivot": "right_elbow"
     },
     {
       "name": "left_hand",
@@ -76,7 +84,8 @@
       "center_x": 145,
       "center_y": 449,
       "width": 68,
-      "height": 78
+      "height": 78,
+      "pivot": "left_wrist"
     },
     {
       "name": "right_hand",
@@ -84,7 +93,8 @@
       "center_x": 415,
       "center_y": 449,
       "width": 68,
-      "height": 78
+      "height": 78,
+      "pivot": "right_wrist"
     },
     {
       "name": "torso",
@@ -100,7 +110,8 @@
       "center_x": 280,
       "center_y": 160,
       "width": 275,
-      "height": 206
+      "height": 206,
+      "pivot": "neck"
     },
     {
       "name": "antenna",
