@@ -1,0 +1,49 @@
+{
+  "name": "EduBot two-handed explaining",
+  "fps": 24,
+  "transition_steps": 9,
+  "loop": true,
+  "frames": [
+    {
+      "pose": {},
+      "hold_steps": 5
+    },
+    {
+      "pose": {
+        "left_upper_arm": -22,
+        "left_forearm": -30,
+        "left_hand": 3,
+        "right_upper_arm": 22,
+        "right_forearm": 30,
+        "right_hand": -3
+      },
+      "hold_steps": 8
+    },
+    {
+      "pose": {
+        "left_upper_arm": -32,
+        "left_forearm": -48,
+        "left_hand": -5,
+        "right_upper_arm": 32,
+        "right_forearm": 48,
+        "right_hand": 5
+      },
+      "hold_steps": 7
+    },
+    {
+      "pose": {
+        "left_upper_arm": -16,
+        "left_forearm": -18,
+        "left_hand": 4,
+        "right_upper_arm": 16,
+        "right_forearm": 18,
+        "right_hand": -4
+      },
+      "hold_steps": 7
+    },
+    {
+      "pose": {},
+      "hold_steps": 4
+    }
+  ]
+}
