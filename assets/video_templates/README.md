@@ -39,3 +39,28 @@ python -m unittest discover -s tests -v
 \`\`\`
 
 This milestone provides a deterministic scene compositor and local MP4 renderer. It does not yet provide automatic lip-sync, advanced transitions, word-level subtitle animation, or a graphical editor.
+
+## Rig animation with timed facial expressions
+
+A scene can render a rig animation directly instead of using a pre-rendered GIF:
+
+```json
+{
+  "character": {
+    "animation": "../character/edubot/rig/animations/talking.json",
+    "layout": "../character/edubot/rig/layout.json",
+    "expression_catalog": "../character/edubot/rig/expressions.json",
+    "expression_events": [
+      {"at": 0, "expression": "eyes_a_mouth_019"},
+      {"at": 1.5, "expression": "eyes_b_mouth_022"}
+    ]
+  }
+}
+```
+
+- `animation` points to an existing rig animation JSON; the body motion continues while the face changes.
+- `layout` and `expression_catalog` are optional and default to the EduBot rig files.
+- `expression` optionally sets the initial expression. Omit it to retain the original default face.
+- `expression_events` is an ordered list of scene-local timestamps (seconds). Each event remains active until the next event. Use `null` as an expression value in the base `expression` field only to use the original face; timed events must reference a catalog key.
+- Expression keys remain the neutral component IDs from the approved contact sheet. Emotion labels are intentionally not guessed; choose the desired visual combination by its contact-sheet entry.
+- Existing `character.asset` GIF scenes remain fully supported.
