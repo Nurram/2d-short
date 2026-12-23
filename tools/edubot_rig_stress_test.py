@@ -14,12 +14,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
+# Ensure repository-root imports work when this file is executed directly.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 BASE = ROOT / "assets/character/edubot"
 DEFAULT_LAYOUT = BASE / "rig/layout.json"
 DEFAULT_OUTPUT = BASE / "rig/stress_test"
