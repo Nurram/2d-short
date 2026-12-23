@@ -52,7 +52,8 @@ def _rotate_full_canvas(image: Image.Image, angle: float, pivot: tuple[int, int]
 
 def render_frame(layout: dict, component_dir: Path, pose: dict[str, float]) -> Image.Image:
     size = (layout["canvas"]["width"], layout["canvas"]["height"])
-    anchors = {a["name"]: (a["x"], a["y"]) for a in layout.get("anchors", [])}
+    offset_x = int(layout["canvas"].get("offset_x", 0))
+    anchors = {a["name"]: (a["x"] + offset_x, a["y"]) for a in layout.get("anchors", [])}
     layers = _layer_map(layout)
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
 
@@ -66,7 +67,7 @@ def render_frame(layout: dict, component_dir: Path, pose: dict[str, float]) -> I
             raise FileNotFoundError(f"Missing component: {path}")
         part = Image.open(path).convert("RGBA")
         part.thumbnail((layer["width"], layer["height"]), Image.Resampling.LANCZOS)
-        x = round(layer["center_x"] - part.width / 2)
+        x = round(layer["center_x"] + offset_x - part.width / 2)
         y = round(layer["center_y"] - part.height / 2)
         layer_canvas = Image.new("RGBA", size, (0, 0, 0, 0))
         layer_canvas.alpha_composite(part, (x, y))
