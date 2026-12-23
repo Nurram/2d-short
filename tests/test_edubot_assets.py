@@ -27,27 +27,29 @@ class ConnectedComponentsTests(unittest.TestCase):
 
 class GrayFringeCleanupTests(unittest.TestCase):
     def test_removes_border_connected_gray_but_preserves_colored_art(self):
+        # Gray fringe reaches the crop's outer edge, as it would in a padded crop.
         rgba = np.zeros((9, 9, 4), dtype=np.uint8)
-        rgba[:, :] = (0, 0, 0, 0)
-        rgba[1:8, 1:8] = (150, 150, 150, 255)  # gray fringe
-        rgba[3:6, 3:6] = (40, 150, 230, 255)   # colored character artwork
+        rgba[:, :] = (150, 150, 150, 255)
+        rgba[3:6, 3:6] = (40, 150, 230, 255)
 
         cleaned, removed = remove_edge_gray_fringe(Image.fromarray(rgba))
 
         result = np.asarray(cleaned)
         self.assertGreater(removed, 0)
-        self.assertEqual(result[1, 1, 3], 0)
+        self.assertEqual(result[0, 0, 3], 0)
         self.assertEqual(result[4, 4, 3], 255)
 
     def test_preserves_enclosed_neutral_white_detail(self):
         rgba = np.zeros((9, 9, 4), dtype=np.uint8)
-        rgba[1:8, 1:8] = (150, 150, 150, 255)
+        rgba[:, :] = (150, 150, 150, 255)
         rgba[2:7, 2:7] = (40, 150, 230, 255)
         rgba[4, 4] = (245, 245, 245, 255)
 
-        cleaned, _ = remove_edge_gray_fringe(Image.fromarray(rgba))
+        cleaned, removed = remove_edge_gray_fringe(Image.fromarray(rgba))
 
-        self.assertEqual(np.asarray(cleaned)[4, 4, 3], 255)
+        result = np.asarray(cleaned)
+        self.assertGreater(removed, 0)
+        self.assertEqual(result[4, 4, 3], 255)
 
 
 if __name__ == "__main__":
