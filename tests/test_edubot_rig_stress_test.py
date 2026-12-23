@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -60,6 +61,17 @@ class EduBotRigStressTests(unittest.TestCase):
             self.assertTrue((output / "rig_stress_contact_sheet.png").is_file())
             self.assertTrue((output / "rig_stress.gif").is_file())
             self.assertTrue((output / "rig_stress_report.json").is_file())
+
+            parts = [output / f"rig_stress_part_{index}.jpg" for index in range(1, 5)]
+            self.assertTrue(all(path.is_file() for path in parts))
+            self.assertEqual([part["pose_count"] for part in report["review_parts"]],
+                             [12, 12, 12, 12])
+            hashes = {
+                hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in parts
+            }
+            self.assertEqual(len(hashes), 4, "review parts must not be duplicate files")
+            self.assertEqual(len(report["outputs"]["review_parts"]), 4)
 
 
 if __name__ == "__main__":
