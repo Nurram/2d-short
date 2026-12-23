@@ -1,0 +1,52 @@
+{
+  "name": "EduBot open-hand presentation",
+  "fps": 24,
+  "transition_steps": 10,
+  "loop": true,
+  "frames": [
+    {
+      "pose": {},
+      "hold_steps": 6
+    },
+    {
+      "pose": {
+        "right_upper_arm": 32,
+        "right_forearm": 62,
+        "right_hand": -4
+      },
+      "hold_steps": 22
+    },
+    {
+      "pose": {
+        "right_upper_arm": 27,
+        "right_forearm": 52,
+        "right_hand": 5
+      },
+      "hold_steps": 10
+    },
+    {
+      "pose": {},
+      "hold_steps": 8
+    },
+    {
+      "pose": {
+        "left_upper_arm": -32,
+        "left_forearm": -62,
+        "left_hand": 4
+      },
+      "hold_steps": 22
+    },
+    {
+      "pose": {
+        "left_upper_arm": -27,
+        "left_forearm": -52,
+        "left_hand": -5
+      },
+      "hold_steps": 10
+    },
+    {
+      "pose": {},
+      "hold_steps": 6
+    }
+  ]
+}
