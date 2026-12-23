@@ -108,7 +108,11 @@ class EduBotMotionTests(unittest.TestCase):
             }
             frames = render_animation(layout, animation, root)
             self.assertEqual(len(frames), 6)
-            self.assertTrue(all(frame.size == (16, 16) for frame in frames))
+
+            animation["frames"][1]["hold_steps"] = 2
+            held_frames = render_animation(layout, animation, root)
+            self.assertEqual(len(held_frames), 10)
+            self.assertTrue(all(frame.size == (16, 16) for frame in held_frames))
 
     def test_animation_rejects_invalid_transition_steps(self):
         with self.assertRaises(ValueError):
