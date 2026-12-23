@@ -73,6 +73,61 @@ class EduBotVideoTests(unittest.TestCase):
             self.assertEqual(frame.size, (120, 200))
             self.assertEqual(frame.mode, "RGB")
 
+
+    def test_validates_expression_event_schedule(self):
+        validate_config({"scenes": [{"duration": 3, "character": {
+            "animation": "talking.json",
+            "expression_events": [
+                {"at": 0, "expression": "eyes_a_mouth_019"},
+                {"at": 1.5, "expression": "eyes_b_mouth_022"},
+            ],
+        }}]})
+        with self.assertRaises(ValueError):
+            validate_config({"scenes": [{"duration": 3, "character": {
+                "animation": "talking.json",
+                "expression_events": [
+                    {"at": 1.5, "expression": "eyes_a_mouth_019"},
+                    {"at": 1, "expression": "eyes_b_mouth_022"},
+                ],
+            }}]})
+
+    def test_renders_rig_animation_and_switches_expression(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            rig = root / "rig"
+            animations = rig / "animations"
+            components = root / "processed"
+            animations.mkdir(parents=True)
+            components.mkdir()
+            Image.new("RGBA", (20, 20), "white").save(components / "head.png")
+            Image.new("RGBA", (20, 20), "black").save(components / "component_003.png")
+            Image.new("RGBA", (4, 4), (255, 0, 0, 255)).save(components / "component_015.png")
+            Image.new("RGBA", (4, 4), (255, 0, 0, 255)).save(components / "component_016.png")
+            Image.new("RGBA", (4, 4), (0, 255, 0, 255)).save(components / "component_019.png")
+            layout = {"canvas": {"width": 20, "height": 20},
+                      "layers": [{"name": "head", "file": "head.png", "center_x": 10,
+                                  "center_y": 10, "width": 20, "height": 20}]}
+            (rig / "layout.json").write_text(json.dumps(layout), encoding="utf-8")
+            (animations / "talking.json").write_text(json.dumps({
+                "fps": 10, "transition_steps": 1, "loop": True,
+                "frames": [{"pose": {}}, {"pose": {}}],
+            }), encoding="utf-8")
+            (rig / "expressions.json").write_text(json.dumps({"expressions": {
+                "sample": {"eyes": ["component_015.png", "component_016.png"],
+                           "mouth": "component_019.png"}
+            }}), encoding="utf-8")
+            scene = {"background": "#000000", "character": {
+                "animation": "rig/animations/talking.json",
+                "layout": "rig/layout.json",
+                "expression_catalog": "rig/expressions.json",
+                "expression_events": [{"at": 0, "expression": "sample"}],
+                "x": 0.5, "y": 0.5, "scale": 1,
+            }}
+            frame = render_scene_frame(scene, 0.1, (40, 40), root, animation_cache={})
+            self.assertEqual(frame.size, (40, 40))
+            self.assertGreater(frame.getpixel((20, 30))[1], 0)
+
     def test_missing_character_asset_fails(self):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaises(FileNotFoundError):
