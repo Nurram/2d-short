@@ -12,7 +12,10 @@ from pathlib import Path
 
 from PIL import Image
 
-from tools.edubot_face import compose_face
+try:
+    from tools.edubot_face import compose_face
+except ModuleNotFoundError:  # Support direct execution as `python tools/edubot_motion.py`.
+    from edubot_face import compose_face
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "assets/character/edubot"
