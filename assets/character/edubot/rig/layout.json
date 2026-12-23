@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Joint-anchor adjustment: left elbow/wrist moved 32 px left and right elbow/wrist moved 32 px right. Sprite layer positions, shoulders, hips, knees and ankles remain unchanged.",
+  "description": "Calibrated EduBot layout with hierarchical parent links. Child limbs inherit parent rotations around the parent's joint pivot.",
   "canvas": {
     "width": 560,
     "height": 640
@@ -31,7 +31,8 @@
       "center_y": 535,
       "width": 92,
       "height": 116,
-      "pivot": "left_knee"
+      "pivot": "left_knee",
+      "parent": "left_upper_leg"
     },
     {
       "name": "right_lower_leg_foot",
@@ -40,7 +41,8 @@
       "center_y": 535,
       "width": 92,
       "height": 116,
-      "pivot": "right_knee"
+      "pivot": "right_knee",
+      "parent": "right_upper_leg"
     },
     {
       "name": "left_upper_arm",
@@ -67,7 +69,8 @@
       "center_y": 380,
       "width": 78,
       "height": 102,
-      "pivot": "left_elbow"
+      "pivot": "left_elbow",
+      "parent": "left_upper_arm"
     },
     {
       "name": "right_forearm",
@@ -76,7 +79,8 @@
       "center_y": 380,
       "width": 78,
       "height": 102,
-      "pivot": "right_elbow"
+      "pivot": "right_elbow",
+      "parent": "right_upper_arm"
     },
     {
       "name": "left_hand",
@@ -85,7 +89,8 @@
       "center_y": 445,
       "width": 68,
       "height": 78,
-      "pivot": "left_wrist"
+      "pivot": "left_wrist",
+      "parent": "left_forearm"
     },
     {
       "name": "right_hand",
@@ -94,7 +99,8 @@
       "center_y": 445,
       "width": 68,
       "height": 78,
-      "pivot": "right_wrist"
+      "pivot": "right_wrist",
+      "parent": "right_forearm"
     },
     {
       "name": "torso",
