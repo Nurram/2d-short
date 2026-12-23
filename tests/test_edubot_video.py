@@ -7,7 +7,7 @@ from PIL import Image
 
 from tools.edubot_video import (
     _character_transform, _load_gif_frames, _subtitle_at, load_config, parse_srt,
-    render_scene_frame, validate_config, _draw_subtitle,
+    render_scene_frame, validate_config, _draw_subtitle, parse_whisperx_json,
 )
 
 
@@ -78,6 +78,24 @@ class EduBotVideoTests(unittest.TestCase):
             self.assertEqual(cues[0]["end"], 2.5)
             self.assertEqual(_subtitle_at(cues, 1.5), "Halo EduBot!")
             self.assertIsNone(_subtitle_at(cues, 3))
+
+    def test_whisperx_words_are_split_into_short_exact_phrases(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "narration.json"
+            path.write_text(json.dumps({"word_segments": [
+                {"word": "Pernah", "start": 1.0, "end": 1.2},
+                {"word": "nggak", "start": 1.21, "end": 1.4},
+                {"word": "kamu", "start": 1.41, "end": 1.6},
+                {"word": "bertanya,", "start": 1.61, "end": 2.0},
+                {"word": "kenapa", "start": 2.6, "end": 2.9},
+                {"word": "air", "start": 2.91, "end": 3.1},
+                {"word": "turun?", "start": 3.11, "end": 3.5},
+            ]}), encoding="utf-8")
+            cues = parse_whisperx_json(path)
+            self.assertEqual([cue["text"] for cue in cues],
+                             ["Pernah nggak kamu bertanya,", "kenapa air turun?"])
+            self.assertEqual((cues[0]["start"], cues[0]["end"]), (1.0, 2.0))
+            self.assertEqual((cues[1]["start"], cues[1]["end"]), (2.6, 3.5))
 
     def test_missing_srt_fails_clearly(self):
         with self.assertRaises(FileNotFoundError):
