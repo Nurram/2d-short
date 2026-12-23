@@ -9,7 +9,8 @@ python -m unittest discover -s tests -p 'test_edubot_rig_stress_test.py' -v
 
 Generated files are written to `assets/character/edubot/rig/stress_test/`:
 
-- `rig_stress_contact_sheet.png`: labeled contact sheet of neutral, isolated joint rotations, combined arm poses, walking strides and a combined extreme pose.
+- `rig_stress_contact_sheet.png`: complete labeled contact sheet of all 48 poses.
+- `rig_stress_part_1.jpg` through `rig_stress_part_4.jpg`: four separate, non-overlapping review sheets with 12 poses each, in the same order as the full sheet. Use these JPGs for detailed visual review.
 - `rig_stress.gif`: the same test sequence animated as a looping GIF.
 - `rig_stress_report.json`: per-pose alpha bounds, alpha pixel count, coverage and canvas-edge clipping flags.
 
@@ -25,4 +26,4 @@ Inspect every contact-sheet cell for:
 5. Asymmetry between left/right equivalent poses.
 6. Abrupt or implausible poses in the GIF.
 
-Automatic edge checks do not prove joint quality. Use the contact sheet as the visual source of truth before changing pivots or proceeding to production animation.
+Automatic edge checks do not prove joint quality. Review all four JPG parts (all 48 poses) and the GIF before changing pivots or proceeding to production animation. The generator test verifies that all four parts exist, each contains 12 poses, and their file contents are distinct.
