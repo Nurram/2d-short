@@ -33,7 +33,23 @@ python tools/edubot_motion.py --animation assets/character/edubot/rig/animations
 
 ## Facial expressions
 
-The extracted asset set already includes a blank face-screen alternative (`component_003.png`), two eye variants, and six mouth variants (`component_015.png`–`component_024.png`). A separate expression compositor can combine the blank screen with selected eye and mouth overlays while leaving the approved head artwork, rig pivots, and body animation untouched. See `rig/rig.json` for the source-part mapping.
+The extracted asset set includes a blank face-screen alternative (`component_003.png`), two eye pairs, and six mouth pieces (`component_015.png`–`component_024.png`). `tools/edubot_face.py` composites these over a copy of the original head; the default face remains untouched when no expression is selected. The compositor does not modify layout centers, anchors, pivots, or body animation.
+
+Generate a contact sheet before assigning semantic emotion names:
+
+```bash
+python tools/edubot_face.py
+```
+
+The output is `assets/character/edubot/rig/facial_expression_contact_sheet.jpg`. It shows the original face and all 12 eye/mouth combinations. Current catalog keys are deliberately component-based (for example `eyes_a_mouth_019`) until the visual combinations are reviewed.
+
+Render any existing body animation with an optional face combination:
+
+```bash
+python tools/edubot_motion.py --animation assets/character/edubot/rig/animations/talking.json --expression eyes_a_mouth_019 --output output/edubot_talking_expression.gif
+```
+
+Omit `--expression` to retain the original happy face. Expression presets and adjustable normalized placement values are in `assets/character/edubot/rig/expressions.json`.
 
 ## Rig and renderer notes
 
