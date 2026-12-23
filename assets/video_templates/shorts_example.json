@@ -1,0 +1,80 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "subtitles": null,
+  "audio": {
+    "narration": null,
+    "music": null,
+    "narration_volume": 1.0,
+    "music_volume": 0.16
+  },
+  "scenes": [
+    {
+      "duration": 3,
+      "background": "#10243f",
+      "transition": "fade",
+      "fade_duration": 0.35,
+      "character": {
+        "asset": "../character/edubot/rig/wave_preview.gif",
+        "x": 0.5,
+        "y": 0.64,
+        "scale": 1.15,
+        "opacity": 1
+      },
+      "title": {
+        "text": "YUK, BELAJAR BARENG EDUBOT!",
+        "font_size": 76,
+        "y": 150,
+        "align": "center",
+        "color": "#ffffff",
+        "stroke_width": 2
+      }
+    },
+    {
+      "duration": 4,
+      "background": "#f2f7fc",
+      "transition": "fade",
+      "fade_duration": 0.35,
+      "character": {
+        "asset": "../character/edubot/rig/talking_preview.gif",
+        "x": 0.5,
+        "y": 0.68,
+        "scale": 1.05
+      },
+      "title": {
+        "text": "SATU IDE, BANYAK PENGETAHUAN",
+        "font_size": 66,
+        "y": 190,
+        "color": "#10243f"
+      },
+      "text": {
+        "text": "Tambahkan narasi dan subtitle lewat konfigurasi JSON.",
+        "font_size": 42,
+        "y": 360,
+        "color": "#24496b",
+        "max_width": 900
+      }
+    },
+    {
+      "duration": 3,
+      "background": "#10243f",
+      "transition": "fade",
+      "fade_duration": 0.35,
+      "character": {
+        "asset": "../character/edubot/rig/idle_preview.gif",
+        "x": 0.5,
+        "y": 0.68,
+        "scale": 1.1
+      },
+      "title": {
+        "text": "SAMPAI JUMPA DI VIDEO BERIKUTNYA!",
+        "font_size": 68,
+        "y": 170,
+        "color": "#ffffff"
+      }
+    }
+  ]
+}
