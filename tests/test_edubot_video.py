@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 from tools.edubot_video import (
-    _load_gif_frames, _subtitle_at, load_config, parse_srt,
+    _character_transform, _load_gif_frames, _subtitle_at, load_config, parse_srt,
     render_scene_frame, validate_config,
 )
 
@@ -27,6 +27,36 @@ class EduBotVideoTests(unittest.TestCase):
             validate_config({"scenes": [{"duration": 1, "character": {"asset": "x", "scale": 0}}]})
         with self.assertRaises(ValueError):
             validate_config({"scenes": [{"duration": 1, "transition": "wipe"}]})
+
+    def test_position_keyframes_interpolate_smoothly(self):
+        character = {"x": 0.5, "y": 0.5, "scale": 1,
+                     "position_keyframes": [
+                         {"at": 0, "x": 0.5, "y": 0.5, "scale": 1},
+                         {"at": 2, "x": 0.1, "y": 0.9, "scale": 0.8},
+                     ]}
+        self.assertEqual(_character_transform(character, 0), (0.5, 0.5, 1.0))
+        middle = _character_transform(character, 1)
+        self.assertAlmostEqual(middle[0], 0.3)
+        self.assertAlmostEqual(middle[1], 0.7)
+        self.assertAlmostEqual(middle[2], 0.9)
+        self.assertEqual(_character_transform(character, 3), (0.1, 0.9, 0.8))
+
+    def test_position_keyframes_validate_order_and_bounds(self):
+        validate_config({"scenes": [{"duration": 3, "character": {
+            "position_keyframes": [
+                {"at": 0, "x": 0.5, "y": 0.5},
+                {"at": 1, "x": 0.1, "y": 0.9},
+            ]}}]})
+        with self.assertRaises(ValueError):
+            validate_config({"scenes": [{"duration": 3, "character": {
+                "position_keyframes": [
+                    {"at": 1, "x": 0.5, "y": 0.5},
+                    {"at": 1, "x": 0.1, "y": 0.9},
+                ]}}]})
+        with self.assertRaises(ValueError):
+            validate_config({"scenes": [{"duration": 3, "character": {
+                "position_keyframes": [{"at": 0, "x": 1.2, "y": 0.5}],
+            }}]})
 
     def test_load_config_resolves_base_directory(self):
         with tempfile.TemporaryDirectory() as temp:
