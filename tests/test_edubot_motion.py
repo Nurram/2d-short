@@ -132,7 +132,9 @@ class EduBotMotionTests(unittest.TestCase):
 
             animation["frames"][1]["hold_steps"] = 2
             held_frames = render_animation(layout, animation, root)
-            self.assertEqual(len(held_frames), 10)
+            # Two transition segments (3 frames each) plus the two-frame
+            # hold on the destination keyframe in this loop.
+            self.assertEqual(len(held_frames), 8)
             self.assertTrue(all(frame.size == (16, 16) for frame in held_frames))
 
     def test_animation_rejects_invalid_transition_steps(self):
