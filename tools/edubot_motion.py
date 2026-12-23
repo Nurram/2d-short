@@ -120,10 +120,22 @@ def render_animation(layout: dict, animation: dict, component_dir: Path) -> list
     segment_count = len(poses) if loop else len(poses) - 1
     for index in range(segment_count):
         start = poses[index]
-        end = poses[(index + 1) % len(poses)]
+        next_index = (index + 1) % len(poses)
+        end = poses[next_index]
         for step in range(steps):
             pose = _interpolate_pose(start, end, step / steps)
             frames.append(render_frame(layout, component_dir, pose))
+
+        # Hold the destination keyframe briefly when the gesture needs a
+        # readable beat (e.g. the raised hand before waving). The hold belongs
+        # to the destination frame, not the pose being moved away from.
+        hold_steps = int(keyframes[next_index].get("hold_steps", 0))
+        if hold_steps < 0:
+            raise ValueError("hold_steps must be >= 0")
+        if hold_steps:
+            held_frame = render_frame(layout, component_dir, end)
+            frames.extend([held_frame.copy() for _ in range(hold_steps)])
+
     if not loop:
         frames.append(render_frame(layout, component_dir, poses[-1]))
     return frames
