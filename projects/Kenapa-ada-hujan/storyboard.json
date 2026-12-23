@@ -5,7 +5,7 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 62.832
+    "duration": 59.371
   },
   "source": {
     "narration": "audio/narration.mp3",
@@ -25,7 +25,7 @@
     {
       "id": "hook-question",
       "start": 0,
-      "end": 10.534,
+      "end": 10.138,
       "narration_segments": [
         0,
         1,
@@ -50,8 +50,8 @@
     },
     {
       "id": "introduce-water-cycle",
-      "start": 10.534,
-      "end": 14.235,
+      "start": 10.138,
+      "end": 14.942,
       "narration_segments": [
         3
       ],
@@ -74,8 +74,8 @@
     },
     {
       "id": "evaporation",
-      "start": 15.336,
-      "end": 24.299,
+      "start": 14.942,
+      "end": 25.009,
       "narration_segments": [
         4,
         5
@@ -100,8 +100,8 @@
     },
     {
       "id": "cooling-and-condensation",
-      "start": 25.4,
-      "end": 30.162,
+      "start": 25.009,
+      "end": 30.754,
       "narration_segments": [
         6
       ],
@@ -125,8 +125,8 @@
     },
     {
       "id": "cloud-build-up",
-      "start": 31.122,
-      "end": 35.464,
+      "start": 30.754,
+      "end": 35.458,
       "narration_segments": [
         7
       ],
@@ -149,8 +149,8 @@
     },
     {
       "id": "precipitation",
-      "start": 36.555,
-      "end": 41.998,
+      "start": 35.458,
+      "end": 40.921,
       "narration_segments": [
         8
       ],
@@ -173,8 +173,8 @@
     },
     {
       "id": "runoff-and-repeat",
-      "start": 42.018,
-      "end": 48.581,
+      "start": 40.921,
+      "end": 48.625,
       "narration_segments": [
         9,
         10
@@ -199,8 +199,8 @@
     },
     {
       "id": "cycle-summary",
-      "start": 49.722,
-      "end": 55.105,
+      "start": 48.625,
+      "end": 53.988,
       "narration_segments": [
         11
       ],
@@ -223,8 +223,8 @@
     },
     {
       "id": "closing",
-      "start": 55.105,
-      "end": 62.832,
+      "start": 53.988,
+      "end": 59.371,
       "narration_segments": [
         12,
         13
