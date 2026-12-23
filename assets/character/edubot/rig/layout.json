@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "description": "Initial neutral EduBot assembly. Pixel centers on transparent canvas; tune after visual review.",
+  "canvas": {
+    "width": 560,
+    "height": 640
+  },
+  "layers": [
+    {
+      "name": "left_upper_leg",
+      "file": "component_011.png",
+      "center_x": 236,
+      "center_y": 438,
+      "width": 82,
+      "height": 130
+    },
+    {
+      "name": "right_upper_leg",
+      "file": "component_012.png",
+      "center_x": 324,
+      "center_y": 438,
+      "width": 82,
+      "height": 130
+    },
+    {
+      "name": "left_lower_leg_foot",
+      "file": "component_013.png",
+      "center_x": 236,
+      "center_y": 535,
+      "width": 92,
+      "height": 116
+    },
+    {
+      "name": "right_lower_leg_foot",
+      "file": "component_014.png",
+      "center_x": 324,
+      "center_y": 535,
+      "width": 92,
+      "height": 116
+    },
+    {
+      "name": "left_upper_arm",
+      "file": "component_005.png",
+      "center_x": 153,
+      "center_y": 310,
+      "width": 86,
+      "height": 112
+    },
+    {
+      "name": "right_upper_arm",
+      "file": "component_006.png",
+      "center_x": 407,
+      "center_y": 310,
+      "width": 86,
+      "height": 112
+    },
+    {
+      "name": "left_forearm",
+      "file": "component_007.png",
+      "center_x": 145,
+      "center_y": 390,
+      "width": 78,
+      "height": 102
+    },
+    {
+      "name": "right_forearm",
+      "file": "component_008.png",
+      "center_x": 415,
+      "center_y": 390,
+      "width": 78,
+      "height": 102
+    },
+    {
+      "name": "left_hand",
+      "file": "component_009.png",
+      "center_x": 145,
+      "center_y": 449,
+      "width": 68,
+      "height": 78
+    },
+    {
+      "name": "right_hand",
+      "file": "component_010.png",
+      "center_x": 415,
+      "center_y": 449,
+      "width": 68,
+      "height": 78
+    },
+    {
+      "name": "torso",
+      "file": "component_002.png",
+      "center_x": 280,
+      "center_y": 335,
+      "width": 210,
+      "height": 202
+    },
+    {
+      "name": "head",
+      "file": "component_001.png",
+      "center_x": 280,
+      "center_y": 160,
+      "width": 275,
+      "height": 206
+    },
+    {
+      "name": "antenna",
+      "file": "component_004.png",
+      "center_x": 280,
+      "center_y": 42,
+      "width": 56,
+      "height": 94
+    }
+  ],
+  "anchors": [
+    {
+      "name": "neck",
+      "x": 280,
+      "y": 246
+    },
+    {
+      "name": "left_shoulder",
+      "x": 188,
+      "y": 285
+    },
+    {
+      "name": "right_shoulder",
+      "x": 372,
+      "y": 285
+    },
+    {
+      "name": "left_elbow",
+      "x": 145,
+      "y": 360
+    },
+    {
+      "name": "right_elbow",
+      "x": 415,
+      "y": 360
+    },
+    {
+      "name": "left_wrist",
+      "x": 145,
+      "y": 420
+    },
+    {
+      "name": "right_wrist",
+      "x": 415,
+      "y": 420
+    },
+    {
+      "name": "left_hip",
+      "x": 236,
+      "y": 410
+    },
+    {
+      "name": "right_hip",
+      "x": 324,
+      "y": 410
+    },
+    {
+      "name": "left_knee",
+      "x": 236,
+      "y": 490
+    },
+    {
+      "name": "right_knee",
+      "x": 324,
+      "y": 490
+    },
+    {
+      "name": "left_ankle",
+      "x": 236,
+      "y": 555
+    },
+    {
+      "name": "right_ankle",
+      "x": 324,
+      "y": 555
+    }
+  ]
+}
