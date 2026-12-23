@@ -4,13 +4,61 @@
   "transition_steps": 10,
   "loop": true,
   "frames": [
-    {"pose": {}, "hold_steps": 4},
-    {"pose": {"right_upper_arm": 46, "right_forearm": 30, "right_hand": 0}, "hold_steps": 7},
-    {"pose": {"right_upper_arm": 46, "right_forearm": 30, "right_hand": -20}, "hold_steps": 2},
-    {"pose": {"right_upper_arm": 46, "right_forearm": 30, "right_hand": 20}, "hold_steps": 2},
-    {"pose": {"right_upper_arm": 46, "right_forearm": 30, "right_hand": -20}, "hold_steps": 2},
-    {"pose": {"right_upper_arm": 46, "right_forearm": 30, "right_hand": 20}, "hold_steps": 3},
-    {"pose": {"right_upper_arm": 34, "right_forearm": 18, "right_hand": 0}, "hold_steps": 2},
-    {"pose": {}, "hold_steps": 2}
+    {
+      "pose": {},
+      "hold_steps": 4
+    },
+    {
+      "pose": {
+        "right_upper_arm": 46,
+        "right_forearm": 155,
+        "right_hand": 0
+      },
+      "hold_steps": 7
+    },
+    {
+      "pose": {
+        "right_upper_arm": 46,
+        "right_forearm": 155,
+        "right_hand": 0
+      },
+      "hold_steps": 2
+    },
+    {
+      "pose": {
+        "right_upper_arm": 46,
+        "right_forearm": 155,
+        "right_hand": 0
+      },
+      "hold_steps": 2
+    },
+    {
+      "pose": {
+        "right_upper_arm": 46,
+        "right_forearm": 155,
+        "right_hand": 0
+      },
+      "hold_steps": 2
+    },
+    {
+      "pose": {
+        "right_upper_arm": 46,
+        "right_forearm": 155,
+        "right_hand": 0
+      },
+      "hold_steps": 3
+    },
+    {
+      "pose": {
+        "right_upper_arm": 34,
+        "right_forearm": 155,
+        "right_hand": 0
+      },
+      "hold_steps": 2
+    },
+    {
+      "pose": {},
+      "hold_steps": 2
+    }
   ]
 }
