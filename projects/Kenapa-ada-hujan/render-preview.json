@@ -13,7 +13,7 @@
   },
   "scenes": [
     {
-      "duration": 10.534,
+      "duration": 10.138,
       "background": "background/scene-01-hook.png",
       "transition": "cut",
       "character": {
@@ -27,7 +27,7 @@
       }
     },
     {
-      "duration": 4.802,
+      "duration": 4.804,
       "background": "background/scene-02-water-cycle-intro.png",
       "transition": "cut",
       "character": {
@@ -41,7 +41,7 @@
       }
     },
     {
-      "duration": 10.064,
+      "duration": 10.067,
       "background": "background/scene-03-evaporation.png",
       "transition": "cut",
       "character": {
@@ -55,7 +55,7 @@
       }
     },
     {
-      "duration": 5.722,
+      "duration": 5.745000000000001,
       "background": "background/scene-04-condensation.png",
       "transition": "cut",
       "character": {
@@ -69,7 +69,7 @@
       }
     },
     {
-      "duration": 5.433,
+      "duration": 4.703999999999997,
       "background": "background/scene-05-cloud-formation.png",
       "transition": "cut",
       "character": {
@@ -83,7 +83,7 @@
       }
     },
     {
-      "duration": 5.463,
+      "duration": 5.463000000000001,
       "background": "background/scene-06-precipitation.png",
       "transition": "cut",
       "character": {
@@ -97,7 +97,7 @@
       }
     },
     {
-      "duration": 7.704,
+      "duration": 7.704000000000001,
       "background": "background/scene-07-water-runoff.png",
       "transition": "cut",
       "character": {
@@ -111,7 +111,7 @@
       }
     },
     {
-      "duration": 5.383,
+      "duration": 5.3629999999999995,
       "background": "background/scene-08-water-cycle-summary.png",
       "transition": "cut",
       "character": {
@@ -125,7 +125,7 @@
       }
     },
     {
-      "duration": 7.727,
+      "duration": 5.383000000000003,
       "background": "background/scene-09-closing.png",
       "transition": "cut",
       "character": {
