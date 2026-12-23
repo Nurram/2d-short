@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 from PIL import Image
 import numpy as np
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "assets/character/edubot/sprite_sheet.png"
@@ -24,31 +25,23 @@ DEFAULT_OUTPUT = ROOT / "assets/character/edubot/processed"
 
 
 def connected_components(mask: np.ndarray):
-    """Return 8-connected component boxes without requiring OpenCV."""
-    height, width = mask.shape
-    seen = np.zeros((height, width), dtype=np.uint8)
+    """Return 8-connected component boxes using SciPy's optimized labeler."""
+    structure = np.ones((3, 3), dtype=np.uint8)
+    labels, count = ndimage.label(mask, structure=structure)
+    objects = ndimage.find_objects(labels)
     components = []
-    for y, x in zip(*np.nonzero(mask)):
-        if seen[y, x]:
+    for label_id, slices in enumerate(objects, start=1):
+        if slices is None:
             continue
-        stack = [(int(y), int(x))]
-        seen[y, x] = 1
-        min_x = max_x = int(x)
-        min_y = max_y = int(y)
-        area = 0
-        while stack:
-            cy, cx = stack.pop()
-            area += 1
-            min_x, max_x = min(min_x, cx), max(max_x, cx)
-            min_y, max_y = min(min_y, cy), max(max_y, cy)
-            y0, y1 = max(0, cy - 1), min(height, cy + 2)
-            x0, x1 = max(0, cx - 1), min(width, cx + 2)
-            for ny in range(y0, y1):
-                for nx in range(x0, x1):
-                    if mask[ny, nx] and not seen[ny, nx]:
-                        seen[ny, nx] = 1
-                        stack.append((ny, nx))
-        components.append((area, min_x, min_y, max_x + 1, max_y + 1))
+        y_slice, x_slice = slices
+        area = int(np.count_nonzero(labels[y_slice, x_slice] == label_id))
+        components.append((
+            area,
+            int(x_slice.start),
+            int(y_slice.start),
+            int(x_slice.stop),
+            int(y_slice.stop),
+        ))
     return components
 
 
