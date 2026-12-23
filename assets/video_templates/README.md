@@ -64,3 +64,19 @@ A scene can render a rig animation directly instead of using a pre-rendered GIF:
 - `expression_events` is an ordered list of scene-local timestamps (seconds). Each event remains active until the next event. Use `null` as an expression value in the base `expression` field only to use the original face; timed events must reference a catalog key.
 - Expression keys remain the neutral component IDs from the approved contact sheet. Emotion labels are intentionally not guessed; choose the desired visual combination by its contact-sheet entry.
 - Existing `character.asset` GIF scenes remain fully supported.
+
+
+### Smooth character movement
+
+Add `position_keyframes` inside a scene's `character` object. Coordinates describe the character center as fractions of the video dimensions. Include a keyframe at `at: 0` for the starting position, then add later destinations. Movement is interpolated continuously at the video's FPS; `ease_in_out` is the default for natural starts/stops.
+
+```json
+"position_keyframes": [
+  {"at": 0, "x": 0.5, "y": 0.68, "scale": 1.0},
+  {"at": 1.2, "x": 0.18, "y": 0.8, "scale": 0.85},
+  {"at": 2.6, "x": 0.82, "y": 0.8, "scale": 0.85},
+  {"at": 4, "x": 0.5, "y": 0.68, "scale": 1.0}
+]
+```
+
+Keyframe times must be strictly increasing and coordinates must stay within 0–1. Character animation and facial-expression timing continue independently while the character moves.
