@@ -101,7 +101,7 @@ def inspect_frame(image: Image.Image) -> dict[str, Any]:
         edges.append("left")
     if alpha.crop((width - 1, 0, width, height)).getbbox():
         edges.append("right")
-    pixels = sum(1 for value in alpha.getdata() if value > 0)
+    pixels = sum(1 for value in alpha.get_flattened_data() if value > 0)
     return {
         "bbox": list(bbox),
         "alpha_pixels": pixels,
@@ -112,7 +112,8 @@ def inspect_frame(image: Image.Image) -> dict[str, Any]:
 
 def make_contact_sheet(frames: list[tuple[str, Image.Image]], output: Path,
                        columns: int = 4, scale: int = 1) -> None:
-    cell_w, cell_h = 560 * scale, 640 * scale
+    frame_w, frame_h = frames[0][1].size
+    cell_w, cell_h = frame_w * scale, frame_h * scale
     label_h, gap = 30, 12
     rows = (len(frames) + columns - 1) // columns
     sheet = Image.new("RGB", (columns * cell_w + (columns + 1) * gap,
