@@ -3,6 +3,7 @@
 
 Outputs:
 - rig_stress_contact_sheet.png: labeled thumbnails of every stress pose
+- rig_stress_part_1.jpg ... rig_stress_part_4.jpg: four distinct 12-pose review sheets
 - rig_stress.gif: looping animation of the same poses
 - rig_stress_report.json: frame bounds, alpha coverage, clipping indicators
 
@@ -163,6 +164,17 @@ def run(layout_path: Path = DEFAULT_LAYOUT, component_dir: Path = BASE / "proces
     gif_path = output_dir / "rig_stress.gif"
     report_path = output_dir / "rig_stress_report.json"
     make_contact_sheet(frames, sheet_path, columns=columns)
+
+    # Split the ordered cases into four balanced, non-overlapping review sheets.
+    # With the current 48-case suite, each sheet contains exactly 12 poses.
+    part_paths: list[Path] = []
+    for part_index in range(4):
+        start = part_index * len(frames) // 4
+        end = (part_index + 1) * len(frames) // 4
+        part_path = output_dir / f"rig_stress_part_{part_index + 1}.jpg"
+        make_contact_sheet(frames[start:end], part_path, columns=4)
+        part_paths.append(part_path)
+
     frames[0][1].save(
         gif_path, save_all=True, append_images=[f for _, f in frames[1:]],
         duration=350, loop=0, disposal=2, optimize=True,
@@ -187,12 +199,24 @@ def run(layout_path: Path = DEFAULT_LAYOUT, component_dir: Path = BASE / "proces
             "contact_sheet": display_path(sheet_path),
             "gif": display_path(gif_path),
             "report": display_path(report_path),
+            "review_parts": [display_path(path) for path in part_paths],
         },
+        "review_parts": [
+            {
+                "file": path.name,
+                "first_pose": frames[index * len(frames) // 4][0],
+                "last_pose": frames[(index + 1) * len(frames) // 4 - 1][0],
+                "pose_count": (index + 1) * len(frames) // 4 - index * len(frames) // 4,
+            }
+            for index, path in enumerate(part_paths)
+        ],
         "frames": report_frames,
     }
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Stress cases: {len(cases)}")
     print(f"Contact sheet: {sheet_path}")
+    for part_path in part_paths:
+        print(f"Review part: {part_path}")
     print(f"GIF: {gif_path}")
     print(f"Report: {report_path}")
     print(f"Canvas-edge clipping: {'DETECTED' if clipped else 'not detected'}")
