@@ -134,7 +134,8 @@ def main():
     parser.add_argument("--layout", type=Path, default=LAYOUT)
     parser.add_argument("--animation", type=Path, default=DEFAULT_ANIMATION)
     parser.add_argument("--output", type=Path, default=BASE / "rig/animation_preview.gif")
-    parser.add_argument("--duration", type=int, default=None,\n                        help="Frame duration in ms (default: derived from animation fps)")
+    parser.add_argument("--duration", type=int, default=None,
+                        help="Frame duration in ms (default: derived from animation fps)")
     args = parser.parse_args()
 
     layout = json.loads(args.layout.read_text(encoding="utf-8"))
