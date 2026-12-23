@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +7,28 @@ from PIL import Image
 from tools.edubot_motion import _interpolate_pose, render_animation, render_frame
 
 
+ROOT = Path(__file__).resolve().parents[1]
+ANIMATIONS = ROOT / "assets/character/edubot/rig/animations"
+LAYOUT_PATH = ROOT / "assets/character/edubot/rig/layout.json"
+
+
 class EduBotMotionTests(unittest.TestCase):
+    def test_new_gesture_configs_reference_existing_rig_layers(self):
+        layout = json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
+        known_layers = {layer["name"] for layer in layout["layers"]}
+        gesture_files = (
+            "pointing.json", "explaining.json", "thinking.json",
+            "thumbs_up.json", "surprised.json", "celebrating.json",
+            "presenting.json",
+        )
+        for filename in gesture_files:
+            with self.subTest(animation=filename):
+                animation = json.loads((ANIMATIONS / filename).read_text(encoding="utf-8"))
+                self.assertTrue(animation.get("frames"))
+                self.assertGreaterEqual(animation.get("transition_steps", 0), 1)
+                for frame in animation["frames"]:
+                    self.assertLessEqual(set(frame.get("pose", {})), known_layers)
+
     def test_renders_transparent_frame_and_rotates_layer(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
