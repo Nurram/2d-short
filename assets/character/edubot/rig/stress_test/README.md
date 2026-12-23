@@ -4,7 +4,7 @@ Run from the repository root:
 
 ```bash
 python tools/edubot_rig_stress_test.py
-python -m unittest tests.test_edubot_rig_stress_test -v
+python -m unittest discover -s tests -p 'test_edubot_rig_stress_test.py' -v
 ```
 
 Generated files are written to `assets/character/edubot/rig/stress_test/`:
