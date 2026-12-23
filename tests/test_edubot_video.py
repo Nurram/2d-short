@@ -7,7 +7,7 @@ from PIL import Image
 
 from tools.edubot_video import (
     _character_transform, _load_gif_frames, _subtitle_at, load_config, parse_srt,
-    render_scene_frame, validate_config,
+    render_scene_frame, validate_config, _draw_subtitle,
 )
 
 
@@ -167,6 +167,15 @@ class EduBotVideoTests(unittest.TestCase):
             plain = render_scene_frame(plain_scene, 0.1, (40, 40), root, animation_cache={})
             self.assertEqual(frame.size, (40, 40))
             self.assertNotEqual(list(frame.getdata()), list(plain.getdata()))
+
+    def test_bubble_subtitle_is_drawn_near_character(self):
+        canvas = Image.new("RGBA", (540, 960), (0, 0, 0, 0))
+        _draw_subtitle(canvas, "Halo EduBot!", Path("."),
+                       character_bbox=(350, 500, 500, 800),
+                       style={"mode": "bubble", "font_size": 22})
+        # The bubble should be positioned above and horizontally aligned with EduBot.
+        self.assertGreater(canvas.getpixel((425, 460))[3], 0)
+        self.assertEqual(canvas.size, (540, 960))
 
     def test_missing_character_asset_fails(self):
         with tempfile.TemporaryDirectory() as temp:
