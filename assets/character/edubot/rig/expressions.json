@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "Extracted eye and mouth combinations. Use the contact sheet to visually approve combinations before assigning emotion names.",
+  "expressions": {
+    "eyes_a_mouth_019": {"eyes": ["component_015.png", "component_016.png"], "mouth": "component_019.png"},
+    "eyes_a_mouth_020": {"eyes": ["component_015.png", "component_016.png"], "mouth": "component_020.png"},
+    "eyes_a_mouth_021": {"eyes": ["component_015.png", "component_016.png"], "mouth": "component_021.png"},
+    "eyes_a_mouth_022": {"eyes": ["component_015.png", "component_016.png"], "mouth": "component_022.png"},
+    "eyes_a_mouth_023": {"eyes": ["component_015.png", "component_016.png"], "mouth": "component_023.png"},
+    "eyes_a_mouth_024": {"eyes": ["component_015.png", "component_016.png"], "mouth": "component_024.png"},
+    "eyes_b_mouth_019": {"eyes": ["component_017.png", "component_018.png"], "mouth": "component_019.png"},
+    "eyes_b_mouth_020": {"eyes": ["component_017.png", "component_018.png"], "mouth": "component_020.png"},
+    "eyes_b_mouth_021": {"eyes": ["component_017.png", "component_018.png"], "mouth": "component_021.png"},
+    "eyes_b_mouth_022": {"eyes": ["component_017.png", "component_018.png"], "mouth": "component_022.png"},
+    "eyes_b_mouth_023": {"eyes": ["component_017.png", "component_018.png"], "mouth": "component_023.png"},
+    "eyes_b_mouth_024": {"eyes": ["component_017.png", "component_018.png"], "mouth": "component_024.png"}
+  }
+}
