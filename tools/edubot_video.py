@@ -57,8 +57,8 @@ def validate_config(config: dict[str, Any]) -> None:
         if not isinstance(duration, (int, float)) or duration <= 0:
             raise ValueError(f"scene {index}: duration must be > 0")
         character = scene.get("character", {})
-        if character and not character.get("asset"):
-            raise ValueError(f"scene {index}: character.asset is required")
+        if character and not (character.get("asset") or character.get("animation")):
+            raise ValueError(f"scene {index}: character.asset or character.animation is required")
         if character.get("scale", 1) <= 0:
             raise ValueError(f"scene {index}: character.scale must be > 0")
         opacity = character.get("opacity", 1)
@@ -249,7 +249,7 @@ def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, i
             if key not in cache:
                 layout = json.loads(layout_path.read_text(encoding="utf-8"))
                 animation = json.loads(animation_path.read_text(encoding="utf-8"))
-                frames = render_animation(layout, animation, layout_path.parent.parent.parent / "processed",
+                frames = render_animation(layout, animation, layout_path.parent.parent / "processed",
                                           catalog.get(active_expression) if active_expression else None)
                 cache[key] = (frames, max(1, round(1000 / int(animation.get("fps", 24)))))
             frames, frame_duration = cache[key]
