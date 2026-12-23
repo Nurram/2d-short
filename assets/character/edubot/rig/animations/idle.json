@@ -1,12 +1,12 @@
 {
-  "name": "EduBot calm idle",
+  "name": "EduBot relaxed idle",
   "fps": 24,
-  "transition_steps": 6,
+  "transition_steps": 8,
   "loop": true,
   "frames": [
-    {"pose": {"left_upper_arm": -2, "right_upper_arm": 2, "left_forearm": 1, "right_forearm": -1}},
-    {"pose": {"left_upper_arm": 0, "right_upper_arm": 0, "left_forearm": 0, "right_forearm": 0}},
-    {"pose": {"left_upper_arm": 2, "right_upper_arm": -2, "left_forearm": -1, "right_forearm": 1}},
-    {"pose": {"left_upper_arm": 0, "right_upper_arm": 0, "left_forearm": 0, "right_forearm": 0}}
+    {"pose": {"left_upper_arm": -1.5, "right_upper_arm": 1.5, "left_forearm": 0.5, "right_forearm": -0.5}, "hold_steps": 2},
+    {"pose": {"left_upper_arm": 0, "right_upper_arm": 0, "left_forearm": 0, "right_forearm": 0}, "hold_steps": 2},
+    {"pose": {"left_upper_arm": 1.5, "right_upper_arm": -1.5, "left_forearm": -0.5, "right_forearm": 0.5}, "hold_steps": 2},
+    {"pose": {"left_upper_arm": 0, "right_upper_arm": 0, "left_forearm": 0, "right_forearm": 0}, "hold_steps": 2}
   ]
 }
