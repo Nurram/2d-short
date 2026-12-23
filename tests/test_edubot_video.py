@@ -125,8 +125,15 @@ class EduBotVideoTests(unittest.TestCase):
                 "x": 0.5, "y": 0.5, "scale": 1,
             }}
             frame = render_scene_frame(scene, 0.1, (40, 40), root, animation_cache={})
+            plain_scene = {"background": "#000000", "character": {
+                "animation": "rig/animations/talking.json",
+                "layout": "rig/layout.json",
+                "expression_catalog": "rig/expressions.json",
+                "x": 0.5, "y": 0.5, "scale": 1,
+            }}
+            plain = render_scene_frame(plain_scene, 0.1, (40, 40), root, animation_cache={})
             self.assertEqual(frame.size, (40, 40))
-            self.assertGreater(frame.getpixel((19, 23))[1], 0)
+            self.assertNotEqual(list(frame.getdata()), list(plain.getdata()))
 
     def test_missing_character_asset_fails(self):
         with tempfile.TemporaryDirectory() as temp:
