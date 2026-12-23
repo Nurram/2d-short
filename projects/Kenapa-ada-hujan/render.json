@@ -4,12 +4,20 @@
     "height": 1920,
     "fps": 30
   },
-  "subtitles": "narration.srt",
+  "subtitles": "narration.json",
   "audio": {
     "narration": "audio/narration.mp3",
     "music": null,
     "narration_volume": 1,
     "music_volume": 0
+  },
+  "subtitle_style": {
+    "mode": "bubble",
+    "font_size": 44,
+    "max_width_ratio": 0.58,
+    "fill": [250, 253, 255, 245],
+    "outline": [35, 125, 185, 255],
+    "text_color": "#17324d"
   },
   "scenes": [
     {
