@@ -10,7 +10,7 @@
     },
     {
       "pose": {
-        "right_upper_arm": 45,
+        "right_upper_arm": 20,
         "right_forearm": 145,
         "right_hand": 0
       },
@@ -18,7 +18,7 @@
     },
     {
       "pose": {
-        "right_upper_arm": 45,
+        "right_upper_arm": 20,
         "right_forearm": 145,
         "right_hand": -16
       },
@@ -26,7 +26,7 @@
     },
     {
       "pose": {
-        "right_upper_arm": 45,
+        "right_upper_arm": 20,
         "right_forearm": 145,
         "right_hand": 16
       },
@@ -34,7 +34,7 @@
     },
     {
       "pose": {
-        "right_upper_arm": 45,
+        "right_upper_arm": 20,
         "right_forearm": 145,
         "right_hand": -16
       },
@@ -42,7 +42,7 @@
     },
     {
       "pose": {
-        "right_upper_arm": 45,
+        "right_upper_arm": 20,
         "right_forearm": 145,
         "right_hand": 16
       },
@@ -50,7 +50,7 @@
     },
     {
       "pose": {
-        "right_upper_arm": 30,
+        "right_upper_arm": 20,
         "right_forearm": 105,
         "right_hand": 0
       },
