@@ -39,6 +39,19 @@ class GrayFringeCleanupTests(unittest.TestCase):
         self.assertEqual(result[0, 0, 3], 0)
         self.assertEqual(result[4, 4, 3], 255)
 
+    def test_removes_gray_halo_separated_from_crop_border_by_transparency(self):
+        # Real component crops have transparent padding around the artwork.
+        rgba = np.zeros((13, 13, 4), dtype=np.uint8)
+        rgba[3:10, 3:10] = (175, 175, 175, 255)  # external gray halo
+        rgba[5:8, 5:8] = (35, 145, 225, 255)     # enclosed colored artwork
+
+        cleaned, removed = remove_edge_gray_fringe(Image.fromarray(rgba))
+
+        result = np.asarray(cleaned)
+        self.assertGreater(removed, 0)
+        self.assertEqual(result[3, 3, 3], 0)
+        self.assertEqual(result[6, 6, 3], 255)
+
     def test_preserves_enclosed_neutral_white_detail(self):
         rgba = np.zeros((9, 9, 4), dtype=np.uint8)
         rgba[:, :] = (150, 150, 150, 255)
