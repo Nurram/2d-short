@@ -167,6 +167,13 @@ def run(layout_path: Path = DEFAULT_LAYOUT, component_dir: Path = BASE / "proces
         duration=350, loop=0, disposal=2, optimize=True,
     )
     clipped = [f["name"] for f in report_frames if f["clipped_edges"]]
+    def display_path(path: Path) -> str:
+        """Use a repository-relative path when possible, otherwise an absolute path."""
+        try:
+            return str(path.resolve().relative_to(ROOT.resolve()))
+        except ValueError:
+            return str(path.resolve())
+
     report = {
         "canvas": layout["canvas"],
         "case_count": len(cases),
@@ -176,9 +183,9 @@ def run(layout_path: Path = DEFAULT_LAYOUT, component_dir: Path = BASE / "proces
             "note": "No edge clipping is a useful check, not proof of correct joints. Inspect the contact sheet for gaps, overlaps and unnatural articulation."
         },
         "outputs": {
-            "contact_sheet": str(sheet_path.relative_to(ROOT)),
-            "gif": str(gif_path.relative_to(ROOT)),
-            "report": str(report_path.relative_to(ROOT)),
+            "contact_sheet": display_path(sheet_path),
+            "gif": display_path(gif_path),
+            "report": display_path(report_path),
         },
         "frames": report_frames,
     }
