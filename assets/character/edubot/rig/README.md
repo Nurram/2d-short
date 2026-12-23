@@ -1,23 +1,20 @@
-# EduBot semantic rig
+# EduBot semantic rig and assembly
 
-`rig.json` maps extracted component filenames to semantic body-part names and facial variants.
+`rig.json` maps extracted sprite components to semantic body-part names.
+`layout.json` provides the first neutral assembly layout on a transparent 560x640 canvas.
 
-Validate it from the repository root:
+Run from the repository root:
 
 ```bash
 python tools/edubot_rig.py
+python tools/edubot_assemble.py
 python -m unittest discover -s tests -v
 ```
 
-## Important calibration status
+The assembler writes `assembly.png` (transparent) and `assembly_preview.png` (checkerboard preview). Use `--show-pivots` to display approximate joint anchors.
 
-The extracted sprite sheet contains 24 alpha-connected components. The mapping is a first semantic classification based on the uploaded preview. Pivot values are normalized initial estimates, not final joint measurements.
+## Calibration status
 
-Before implementing animation, calibrate:
-- overall character scale and neutral placement;
-- head/neck and shoulder anchors;
-- elbow and wrist anchors;
-- hip, knee, and ankle anchors;
-- overlap order and limb attachment offsets.
+The layout is an initial visual-fit estimate based on the extracted sprite preview. It is not yet a production skeleton. Review the assembled preview and adjust layer centers/sizes in `layout.json`, then calibrate joint pivots and overlap order before adding rotation or animation.
 
-The default head component already contains a face. The blank screen component is an alternative base for a future expression compositor; do not draw it over the default head. Facial overlay parts are separate assets and still need positional calibration.
+The head component includes the default face. The blank face screen and eye/mouth pieces are alternatives for a later expression compositor; do not overlay them on the default head.
