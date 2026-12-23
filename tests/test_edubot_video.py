@@ -43,18 +43,21 @@ class EduBotVideoTests(unittest.TestCase):
 
     def test_position_keyframes_validate_order_and_bounds(self):
         validate_config({"scenes": [{"duration": 3, "character": {
+            "asset": "placeholder.gif",
             "position_keyframes": [
                 {"at": 0, "x": 0.5, "y": 0.5},
                 {"at": 1, "x": 0.1, "y": 0.9},
             ]}}]})
         with self.assertRaises(ValueError):
             validate_config({"scenes": [{"duration": 3, "character": {
+                "asset": "placeholder.gif",
                 "position_keyframes": [
                     {"at": 1, "x": 0.5, "y": 0.5},
                     {"at": 1, "x": 0.1, "y": 0.9},
                 ]}}]})
         with self.assertRaises(ValueError):
             validate_config({"scenes": [{"duration": 3, "character": {
+                "asset": "placeholder.gif",
                 "position_keyframes": [{"at": 0, "x": 1.2, "y": 0.5}],
             }}]})
 
