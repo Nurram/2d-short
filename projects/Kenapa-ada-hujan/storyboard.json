@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "project": "Kenapa Bisa Ada Hujan?",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 62.832
+  },
+  "source": {
+    "narration": "audio/narration.mp3",
+    "transcription": "narration.json",
+    "subtitles": "narration.srt",
+    "timing": "WhisperX word-level alignment"
+  },
+  "production_notes": [
+    "All timestamps are global seconds from the narration; do not retime narration or subtitles.",
+    "Keep subtitle text from narration.srt. Keep the lower subtitle-safe area clear of EduBot and important visuals.",
+    "Use a consistent clean 2D educational illustration style, blue-white palette, soft gradients and simple readable shapes.",
+    "EduBot must retain the approved rig, proportions, colors and identity. Use only the existing animation assets listed per scene.",
+    "Background illustrations are visual direction only; create them as separate assets before wiring the final render config.",
+    "Avoid clutter: one primary science visual per scene, with smooth transitions and subtle motion."
+  ],
+  "scenes": [
+    {
+      "id": "hook-question",
+      "start": 0,
+      "end": 10.534,
+      "narration_segments": [
+        0,
+        1,
+        2
+      ],
+      "visual": "Bright sky above a simple landscape. A few raindrops appear overhead; visual gag: no person is watering the earth from the sky.",
+      "background": "To be created: playful sky and landscape, blue palette, ample negative space.",
+      "educational_graphics": [
+        "A few large falling raindrops",
+        "Small question mark motif; avoid extra explanatory text"
+      ],
+      "edubot": {
+        "animation": "surprised",
+        "position": {
+          "x": 0.5,
+          "y": 0.68,
+          "scale": 0.92
+        },
+        "role": "Reacts to the question, then turns attention toward the viewer."
+      },
+      "transition_out": "Soft dissolve into a simple water-cycle overview."
+    },
+    {
+      "id": "introduce-water-cycle",
+      "start": 10.534,
+      "end": 14.235,
+      "narration_segments": [
+        3
+      ],
+      "visual": "A simple, uncluttered overview of the water cycle: ocean, sun, cloud and a curved cycle arrow.",
+      "background": "To be created: light sky over a small ocean horizon.",
+      "educational_graphics": [
+        "Label: SIKLUS AIR",
+        "Simple circular cycle arrow connecting water, cloud and rain"
+      ],
+      "edubot": {
+        "animation": "presenting",
+        "position": {
+          "x": 0.78,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        "role": "Presents the water-cycle diagram from the side."
+      },
+      "transition_out": "Move focus toward the sun and surface water."
+    },
+    {
+      "id": "evaporation",
+      "start": 15.336,
+      "end": 24.299,
+      "narration_segments": [
+        4,
+        5
+      ],
+      "visual": "Sun warms the ocean, river and lake. Thin translucent water-vapor trails rise from the water and drift upward.",
+      "background": "To be created: sunny landscape with ocean foreground, small river and lake elements.",
+      "educational_graphics": [
+        "Sun with gentle rays",
+        "Three water sources: laut, sungai, danau",
+        "Upward vapor trails; label: PENGUAPAN"
+      ],
+      "edubot": {
+        "animation": "explaining",
+        "position": {
+          "x": 0.78,
+          "y": 0.72,
+          "scale": 0.68
+        },
+        "role": "Explains evaporation while leaving the water and vapor visible."
+      },
+      "transition_out": "Follow the vapor trails upward into cooler air."
+    },
+    {
+      "id": "cooling-and-condensation",
+      "start": 25.4,
+      "end": 30.162,
+      "narration_segments": [
+        6
+      ],
+      "visual": "Vapor rises into cooler upper air, becomes tiny droplets, and gathers into a soft white cloud.",
+      "background": "To be created: vertical sky gradient from warm lower sky to cool upper sky.",
+      "educational_graphics": [
+        "Vapor trails becoming small droplets",
+        "Droplets gathering into one cloud",
+        "Label: KONDENSASI"
+      ],
+      "edubot": {
+        "animation": "explaining",
+        "position": {
+          "x": 0.22,
+          "y": 0.72,
+          "scale": 0.68
+        },
+        "role": "Gestures toward the forming cloud."
+      },
+      "transition_out": "Cloud grows gradually."
+    },
+    {
+      "id": "cloud-build-up",
+      "start": 31.122,
+      "end": 35.464,
+      "narration_segments": [
+        7
+      ],
+      "visual": "The cloud gathers more visible droplets and becomes larger and denser; keep the change gradual and easy to understand.",
+      "background": "Continue the upper-sky environment from the previous scene.",
+      "educational_graphics": [
+        "Droplets accumulating inside the cloud",
+        "Cloud subtly increases in size and visual density"
+      ],
+      "edubot": {
+        "animation": "thinking",
+        "position": {
+          "x": 0.78,
+          "y": 0.73,
+          "scale": 0.68
+        },
+        "role": "Looks toward the cloud as it grows heavier."
+      },
+      "transition_out": "Cloud darkens slightly and releases the first drops."
+    },
+    {
+      "id": "precipitation",
+      "start": 36.555,
+      "end": 41.998,
+      "narration_segments": [
+        8
+      ],
+      "visual": "The full cloud releases raindrops that fall toward the ground; show rain clearly without making the scene gloomy or frightening.",
+      "background": "To be created: landscape beneath a rain cloud, muted cool blue tones.",
+      "educational_graphics": [
+        "Falling raindrops with clear downward motion",
+        "Label: PRESIPITASI / HUJAN"
+      ],
+      "edubot": {
+        "animation": "surprised",
+        "position": {
+          "x": 0.78,
+          "y": 0.74,
+          "scale": 0.68
+        },
+        "role": "Reacts as the droplets fall, then presents the rain."
+      },
+      "transition_out": "Follow the falling water to the ground and waterways."
+    },
+    {
+      "id": "runoff-and-repeat",
+      "start": 42.018,
+      "end": 48.581,
+      "narration_segments": [
+        9,
+        10
+      ],
+      "visual": "Rainwater flows across the ground into a stream, lake and ocean. A subtle curved arrow hints that the cycle repeats.",
+      "background": "To be created: landscape with stream leading toward a lake and ocean.",
+      "educational_graphics": [
+        "Visible flow lines from land to river and lake",
+        "Waterway leading back to ocean",
+        "Circular arrow to indicate repetition"
+      ],
+      "edubot": {
+        "animation": "presenting",
+        "position": {
+          "x": 0.22,
+          "y": 0.72,
+          "scale": 0.68
+        },
+        "role": "Presents the return flow and repeating cycle."
+      },
+      "transition_out": "Pull back to show the complete water cycle."
+    },
+    {
+      "id": "cycle-summary",
+      "start": 49.722,
+      "end": 55.105,
+      "narration_segments": [
+        11
+      ],
+      "visual": "Show the complete simplified cycle in one coherent diagram: evaporation, condensation, precipitation and collection.",
+      "background": "To be created: clean light-blue infographic background with a central cycle diagram.",
+      "educational_graphics": [
+        "Four simple stages connected in a circular flow",
+        "Labels: PENGUAPAN, KONDENSASI, HUJAN, PENGUMPULAN"
+      ],
+      "edubot": {
+        "animation": "explaining",
+        "position": {
+          "x": 0.5,
+          "y": 0.77,
+          "scale": 0.7
+        },
+        "role": "Summarizes the process with a calm explanatory gesture."
+      },
+      "transition_out": "Diagram fades back to the opening sky."
+    },
+    {
+      "id": "closing",
+      "start": 55.105,
+      "end": 62.832,
+      "narration_segments": [
+        12,
+        13
+      ],
+      "visual": "Return to the bright opening sky. EduBot faces the viewer; finish with a friendly wave and a clean channel end frame.",
+      "background": "To be created: bright blue sky with soft clouds and a simple branded end-frame area.",
+      "educational_graphics": [
+        "Small title: KENAPA BISA ADA HUJAN?",
+        "End-frame branding: EduBot"
+      ],
+      "edubot": {
+        "animation": "wave",
+        "position": {
+          "x": 0.5,
+          "y": 0.69,
+          "scale": 0.95
+        },
+        "role": "Friendly sign-off; keep the face and waving arm unobstructed."
+      },
+      "transition_out": "Gentle fade to the final frame."
+    }
+  ]
+}
