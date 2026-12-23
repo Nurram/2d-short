@@ -13,8 +13,40 @@
   "outputs": {
     "contact_sheet": "assets/character/edubot/rig/stress_test/rig_stress_contact_sheet.png",
     "gif": "assets/character/edubot/rig/stress_test/rig_stress.gif",
-    "report": "assets/character/edubot/rig/stress_test/rig_stress_report.json"
+    "report": "assets/character/edubot/rig/stress_test/rig_stress_report.json",
+    "review_parts": [
+      "assets/character/edubot/rig/stress_test/rig_stress_part_1.jpg",
+      "assets/character/edubot/rig/stress_test/rig_stress_part_2.jpg",
+      "assets/character/edubot/rig/stress_test/rig_stress_part_3.jpg",
+      "assets/character/edubot/rig/stress_test/rig_stress_part_4.jpg"
+    ]
   },
+  "review_parts": [
+    {
+      "file": "rig_stress_part_1.jpg",
+      "first_pose": "00 neutral",
+      "last_pose": "left_elbow +35deg",
+      "pose_count": 12
+    },
+    {
+      "file": "rig_stress_part_2.jpg",
+      "first_pose": "left_elbow +65deg",
+      "last_pose": "right_wrist +25deg",
+      "pose_count": 12
+    },
+    {
+      "file": "rig_stress_part_3.jpg",
+      "first_pose": "right_wrist +45deg",
+      "last_pose": "left_knee +25deg",
+      "pose_count": 12
+    },
+    {
+      "file": "rig_stress_part_4.jpg",
+      "first_pose": "left_knee +45deg",
+      "last_pose": "combined max pose",
+      "pose_count": 12
+    }
+  ],
   "frames": [
     {
       "name": "00 neutral",
