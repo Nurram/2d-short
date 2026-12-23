@@ -4,7 +4,7 @@
     "height": 960,
     "fps": 15
   },
-  "subtitles": "dialogue.srt",
+  "subtitles": "narration.json",
   "audio": {
     "narration": "audio/narration.mp3",
     "music": null,
