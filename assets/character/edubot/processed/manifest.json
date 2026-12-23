@@ -1,5 +1,5 @@
 {
-  "source": "assets/character/edubot/sprite_sheet.png",
+  "source": "/run/media/nurram/ETC/AI/Shorts/2d-short/assets/character/edubot/sprite_sheet.png",
   "image_size": {
     "width": 1248,
     "height": 832
@@ -9,373 +9,403 @@
     "partial_transparent_pixels": 14979,
     "verified_transparent_background": true
   },
+  "cleanup": {
+    "method": "border-connected neutral-gray removal",
+    "enabled": true,
+    "removed_pixels": 0,
+    "warning": "Review preview.png; adjust thresholds if any artwork edge is removed."
+  },
   "component_count": 24,
   "components": [
     {
       "id": "component_001",
       "file": "component_001.png",
       "bbox": {
-        "x": 48,
-        "y": 56,
-        "width": 357,
-        "height": 266
+        "x": 46,
+        "y": 54,
+        "width": 361,
+        "height": 270
       },
       "pivot": {
-        "x": 178.5,
-        "y": 133.0
+        "x": 180.5,
+        "y": 135.0
       },
-      "pixel_area": 71259
+      "pixel_area": 71259,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_002",
       "file": "component_002.png",
       "bbox": {
-        "x": 895,
-        "y": 76,
-        "width": 271,
-        "height": 261
+        "x": 893,
+        "y": 74,
+        "width": 275,
+        "height": 265
       },
       "pivot": {
-        "x": 135.5,
-        "y": 130.5
+        "x": 137.5,
+        "y": 132.5
       },
-      "pixel_area": 49941
+      "pixel_area": 49941,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_003",
       "file": "component_003.png",
       "bbox": {
-        "x": 459,
-        "y": 118,
-        "width": 250,
-        "height": 175
+        "x": 457,
+        "y": 116,
+        "width": 254,
+        "height": 179
       },
       "pivot": {
-        "x": 125.0,
-        "y": 87.5
+        "x": 127.0,
+        "y": 89.5
       },
-      "pixel_area": 36254
+      "pixel_area": 36254,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_004",
       "file": "component_004.png",
       "bbox": {
-        "x": 766,
-        "y": 139,
-        "width": 70,
-        "height": 120
+        "x": 764,
+        "y": 137,
+        "width": 74,
+        "height": 124
       },
       "pivot": {
-        "x": 35.0,
-        "y": 60.0
+        "x": 37.0,
+        "y": 62.0
       },
-      "pixel_area": 4102
+      "pixel_area": 4102,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_005",
       "file": "component_005.png",
       "bbox": {
-        "x": 72,
-        "y": 381,
-        "width": 118,
-        "height": 151
+        "x": 70,
+        "y": 379,
+        "width": 122,
+        "height": 155
       },
       "pivot": {
-        "x": 59.0,
-        "y": 75.5
+        "x": 61.0,
+        "y": 77.5
       },
-      "pixel_area": 9927
+      "pixel_area": 9927,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_006",
       "file": "component_006.png",
       "bbox": {
-        "x": 258,
-        "y": 381,
-        "width": 118,
-        "height": 151
+        "x": 256,
+        "y": 379,
+        "width": 122,
+        "height": 155
       },
       "pivot": {
-        "x": 59.0,
-        "y": 75.5
+        "x": 61.0,
+        "y": 77.5
       },
-      "pixel_area": 9925
+      "pixel_area": 9925,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_007",
       "file": "component_007.png",
       "bbox": {
-        "x": 465,
-        "y": 389,
-        "width": 107,
-        "height": 141
+        "x": 463,
+        "y": 387,
+        "width": 111,
+        "height": 145
       },
       "pivot": {
-        "x": 53.5,
-        "y": 70.5
+        "x": 55.5,
+        "y": 72.5
       },
-      "pixel_area": 9941
+      "pixel_area": 9941,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_008",
       "file": "component_008.png",
       "bbox": {
-        "x": 655,
-        "y": 390,
-        "width": 107,
-        "height": 140
+        "x": 653,
+        "y": 388,
+        "width": 111,
+        "height": 144
       },
       "pivot": {
-        "x": 53.5,
-        "y": 70.0
+        "x": 55.5,
+        "y": 72.0
       },
-      "pixel_area": 9932
+      "pixel_area": 9932,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_009",
       "file": "component_009.png",
       "bbox": {
-        "x": 865,
-        "y": 411,
-        "width": 101,
-        "height": 114
+        "x": 863,
+        "y": 409,
+        "width": 105,
+        "height": 118
       },
       "pivot": {
-        "x": 50.5,
-        "y": 57.0
+        "x": 52.5,
+        "y": 59.0
       },
-      "pixel_area": 7537
+      "pixel_area": 7537,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_010",
       "file": "component_010.png",
       "bbox": {
-        "x": 1048,
-        "y": 411,
-        "width": 101,
-        "height": 114
+        "x": 1046,
+        "y": 409,
+        "width": 105,
+        "height": 118
       },
       "pivot": {
-        "x": 50.5,
-        "y": 57.0
+        "x": 52.5,
+        "y": 59.0
       },
-      "pixel_area": 7534
+      "pixel_area": 7534,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_011",
       "file": "component_011.png",
       "bbox": {
-        "x": 80,
-        "y": 608,
-        "width": 104,
-        "height": 167
+        "x": 78,
+        "y": 606,
+        "width": 108,
+        "height": 171
       },
       "pivot": {
-        "x": 52.0,
-        "y": 83.5
+        "x": 54.0,
+        "y": 85.5
       },
-      "pixel_area": 13344
+      "pixel_area": 13344,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_012",
       "file": "component_012.png",
       "bbox": {
-        "x": 260,
-        "y": 609,
-        "width": 104,
-        "height": 166
+        "x": 258,
+        "y": 607,
+        "width": 108,
+        "height": 170
       },
       "pivot": {
-        "x": 52.0,
-        "y": 83.0
+        "x": 54.0,
+        "y": 85.0
       },
-      "pixel_area": 13341
+      "pixel_area": 13341,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_013",
       "file": "component_013.png",
       "bbox": {
-        "x": 445,
-        "y": 619,
-        "width": 123,
-        "height": 157
+        "x": 443,
+        "y": 617,
+        "width": 127,
+        "height": 161
       },
       "pivot": {
-        "x": 61.5,
-        "y": 78.5
+        "x": 63.5,
+        "y": 80.5
       },
-      "pixel_area": 14028
+      "pixel_area": 14028,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_014",
       "file": "component_014.png",
       "bbox": {
-        "x": 639,
-        "y": 619,
-        "width": 124,
-        "height": 157
+        "x": 637,
+        "y": 617,
+        "width": 128,
+        "height": 161
       },
       "pivot": {
-        "x": 62.0,
-        "y": 78.5
+        "x": 64.0,
+        "y": 80.5
       },
-      "pixel_area": 14059
+      "pixel_area": 14059,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_015",
       "file": "component_015.png",
       "bbox": {
-        "x": 1087,
-        "y": 621,
-        "width": 42,
-        "height": 50
+        "x": 1085,
+        "y": 619,
+        "width": 46,
+        "height": 54
       },
       "pivot": {
-        "x": 21.0,
-        "y": 25.0
+        "x": 23.0,
+        "y": 27.0
       },
-      "pixel_area": 1110
+      "pixel_area": 1110,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_016",
       "file": "component_016.png",
       "bbox": {
-        "x": 1158,
-        "y": 621,
-        "width": 41,
-        "height": 50
+        "x": 1156,
+        "y": 619,
+        "width": 45,
+        "height": 54
       },
       "pivot": {
-        "x": 20.5,
-        "y": 25.0
+        "x": 22.5,
+        "y": 27.0
       },
-      "pixel_area": 1103
+      "pixel_area": 1103,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_017",
       "file": "component_017.png",
       "bbox": {
-        "x": 814,
-        "y": 623,
-        "width": 36,
-        "height": 47
+        "x": 812,
+        "y": 621,
+        "width": 40,
+        "height": 51
       },
       "pivot": {
-        "x": 18.0,
-        "y": 23.5
+        "x": 20.0,
+        "y": 25.5
       },
-      "pixel_area": 976
+      "pixel_area": 976,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_018",
       "file": "component_018.png",
       "bbox": {
-        "x": 887,
-        "y": 623,
-        "width": 36,
-        "height": 47
+        "x": 885,
+        "y": 621,
+        "width": 40,
+        "height": 51
       },
       "pivot": {
-        "x": 18.0,
-        "y": 23.5
+        "x": 20.0,
+        "y": 25.5
       },
-      "pixel_area": 969
+      "pixel_area": 969,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_019",
       "file": "component_019.png",
       "bbox": {
-        "x": 952,
-        "y": 633,
-        "width": 41,
-        "height": 25
+        "x": 950,
+        "y": 631,
+        "width": 45,
+        "height": 29
       },
       "pivot": {
-        "x": 20.5,
-        "y": 12.5
+        "x": 22.5,
+        "y": 14.5
       },
-      "pixel_area": 330
+      "pixel_area": 330,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_020",
       "file": "component_020.png",
       "bbox": {
-        "x": 1021,
-        "y": 633,
-        "width": 41,
-        "height": 25
+        "x": 1019,
+        "y": 631,
+        "width": 45,
+        "height": 29
       },
       "pivot": {
-        "x": 20.5,
-        "y": 12.5
+        "x": 22.5,
+        "y": 14.5
       },
-      "pixel_area": 332
+      "pixel_area": 332,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_021",
       "file": "component_021.png",
       "bbox": {
-        "x": 1033,
-        "y": 705,
-        "width": 37,
-        "height": 48
+        "x": 1031,
+        "y": 703,
+        "width": 41,
+        "height": 52
       },
       "pivot": {
-        "x": 18.5,
-        "y": 24.0
+        "x": 20.5,
+        "y": 26.0
       },
-      "pixel_area": 1037
+      "pixel_area": 1037,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_022",
       "file": "component_022.png",
       "bbox": {
-        "x": 925,
-        "y": 711,
-        "width": 62,
-        "height": 39
+        "x": 923,
+        "y": 709,
+        "width": 66,
+        "height": 43
       },
       "pivot": {
-        "x": 31.0,
-        "y": 19.5
+        "x": 33.0,
+        "y": 21.5
       },
-      "pixel_area": 1377
+      "pixel_area": 1377,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_023",
       "file": "component_023.png",
       "bbox": {
-        "x": 1119,
-        "y": 717,
-        "width": 57,
-        "height": 24
+        "x": 1117,
+        "y": 715,
+        "width": 61,
+        "height": 28
       },
       "pivot": {
-        "x": 28.5,
-        "y": 12.0
+        "x": 30.5,
+        "y": 14.0
       },
-      "pixel_area": 415
+      "pixel_area": 415,
+      "gray_fringe_pixels_removed": 0
     },
     {
       "id": "component_024",
       "file": "component_024.png",
       "bbox": {
-        "x": 836,
-        "y": 719,
-        "width": 52,
-        "height": 22
+        "x": 834,
+        "y": 717,
+        "width": 56,
+        "height": 26
       },
       "pivot": {
-        "x": 26.0,
-        "y": 11.0
+        "x": 28.0,
+        "y": 13.0
       },
-      "pixel_area": 357
+      "pixel_area": 357,
+      "gray_fringe_pixels_removed": 0
     }
   ],
   "notes": [
     "Components are alpha-connected regions, not semantic body-part labels.",
-    "Review and rename files in the manifest before using them for a character rig.",
     "Touching/overlapping artwork may be extracted as one component.",
-    "Suggested pivots are crop centers and must be adjusted for joints."
+    "Pivots are crop centers and must be manually adjusted at joints.",
+    "Preview uses a checkerboard to make remaining transparency visible."
   ]
 }
