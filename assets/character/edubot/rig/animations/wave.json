@@ -1,64 +1,16 @@
 {
-  "name": "EduBot natural friendly wave",
+  "name": "EduBot open-shoulder natural wave",
   "fps": 24,
   "transition_steps": 10,
   "loop": true,
   "frames": [
-    {
-      "pose": {},
-      "hold_steps": 4
-    },
-    {
-      "pose": {
-        "right_upper_arm": 46,
-        "right_forearm": 155,
-        "right_hand": 0
-      },
-      "hold_steps": 7
-    },
-    {
-      "pose": {
-        "right_upper_arm": 46,
-        "right_forearm": 155,
-        "right_hand": 0
-      },
-      "hold_steps": 2
-    },
-    {
-      "pose": {
-        "right_upper_arm": 46,
-        "right_forearm": 155,
-        "right_hand": 0
-      },
-      "hold_steps": 2
-    },
-    {
-      "pose": {
-        "right_upper_arm": 46,
-        "right_forearm": 155,
-        "right_hand": 0
-      },
-      "hold_steps": 2
-    },
-    {
-      "pose": {
-        "right_upper_arm": 46,
-        "right_forearm": 155,
-        "right_hand": 0
-      },
-      "hold_steps": 3
-    },
-    {
-      "pose": {
-        "right_upper_arm": 34,
-        "right_forearm": 155,
-        "right_hand": 0
-      },
-      "hold_steps": 2
-    },
-    {
-      "pose": {},
-      "hold_steps": 2
-    }
+    {"pose": {}, "hold_steps": 4},
+    {"pose": {"right_upper_arm": 68, "right_forearm": 145, "right_hand": 0}, "hold_steps": 7},
+    {"pose": {"right_upper_arm": 68, "right_forearm": 145, "right_hand": -16}, "hold_steps": 2},
+    {"pose": {"right_upper_arm": 68, "right_forearm": 145, "right_hand": 16}, "hold_steps": 2},
+    {"pose": {"right_upper_arm": 68, "right_forearm": 145, "right_hand": -16}, "hold_steps": 2},
+    {"pose": {"right_upper_arm": 68, "right_forearm": 145, "right_hand": 16}, "hold_steps": 3},
+    {"pose": {"right_upper_arm": 42, "right_forearm": 105, "right_hand": 0}, "hold_steps": 2},
+    {"pose": {}, "hold_steps": 2}
   ]
 }
