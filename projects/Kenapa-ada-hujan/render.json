@@ -1,0 +1,142 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "subtitles": "narration.srt",
+  "audio": {
+    "narration": "audio/narration.mp3",
+    "music": null,
+    "narration_volume": 1,
+    "music_volume": 0
+  },
+  "scenes": [
+    {
+      "duration": 10.534,
+      "background": "background/scene-01-hook.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/surprised.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.5,
+        "y": 0.64,
+        "scale": 0.88,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 4.802,
+      "background": "background/scene-02-water-cycle-intro.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/presenting.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.75,
+        "y": 0.66,
+        "scale": 0.68,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 10.064,
+      "background": "background/scene-03-evaporation.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.75,
+        "y": 0.66,
+        "scale": 0.68,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 5.722,
+      "background": "background/scene-04-condensation.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.24,
+        "y": 0.66,
+        "scale": 0.68,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 5.433,
+      "background": "background/scene-05-cloud-formation.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/thinking.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.75,
+        "y": 0.66,
+        "scale": 0.68,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 5.463,
+      "background": "background/scene-06-precipitation.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/surprised.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.75,
+        "y": 0.66,
+        "scale": 0.68,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 7.704,
+      "background": "background/scene-07-water-runoff.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/presenting.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.24,
+        "y": 0.66,
+        "scale": 0.68,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 5.383,
+      "background": "background/scene-08-water-cycle-summary.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.5,
+        "y": 0.66,
+        "scale": 0.66,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 7.727,
+      "background": "background/scene-09-closing.png",
+      "transition": "cut",
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/wave.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.5,
+        "y": 0.62,
+        "scale": 0.88,
+        "opacity": 1
+      }
+    }
+  ]
+}
