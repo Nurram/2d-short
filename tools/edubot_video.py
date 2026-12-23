@@ -66,6 +66,24 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError(f"scene {index}: character.opacity must be between 0 and 1")
         if character.get("animation") and character.get("asset"):
             raise ValueError(f"scene {index}: use character.animation or character.asset, not both")
+        position_frames = character.get("position_keyframes", [])
+        if not isinstance(position_frames, list):
+            raise ValueError(f"scene {index}: character.position_keyframes must be an array")
+        previous_position_at = -1.0
+        for keyframe in position_frames:
+            at = keyframe.get("at")
+            if not isinstance(at, (int, float)) or at < 0 or at <= previous_position_at:
+                raise ValueError(f"scene {index}: position keyframe times must be non-negative and strictly increasing")
+            for coordinate in ("x", "y"):
+                value = keyframe.get(coordinate)
+                if not isinstance(value, (int, float)) or not 0 <= value <= 1:
+                    raise ValueError(f"scene {index}: position keyframe {coordinate} must be between 0 and 1")
+            if "scale" in keyframe and (not isinstance(keyframe["scale"], (int, float)) or keyframe["scale"] <= 0):
+                raise ValueError(f"scene {index}: position keyframe scale must be > 0")
+            easing = keyframe.get("easing", "ease_in_out")
+            if easing not in ("linear", "ease_in", "ease_out", "ease_in_out"):
+                raise ValueError(f"scene {index}: unsupported position easing {easing!r}")
+            previous_position_at = float(at)
         events = character.get("expression_events", [])
         if not isinstance(events, list):
             raise ValueError(f"scene {index}: character.expression_events must be an array")
@@ -209,6 +227,36 @@ def _draw_subtitle(canvas: Image.Image, text: str, base_dir: Path) -> None:
         y += line_height
 
 
+def _character_transform(character: dict[str, Any], elapsed: float) -> tuple[float, float, float]:
+    """Return smoothly interpolated normalized center (x, y) and scale."""
+    base = (float(character.get("x", 0.5)), float(character.get("y", 0.58)),
+            float(character.get("scale", 1)))
+    keyframes = character.get("position_keyframes", [])
+    if not keyframes:
+        return base
+
+    def values(frame: dict[str, Any]) -> tuple[float, float, float]:
+        return (float(frame["x"]), float(frame["y"]),
+                float(frame.get("scale", base[2])))
+
+    if elapsed <= float(keyframes[0]["at"]):
+        return values(keyframes[0])
+    for start, end in zip(keyframes, keyframes[1:]):
+        start_at, end_at = float(start["at"]), float(end["at"])
+        if elapsed <= end_at:
+            progress = min(1.0, max(0.0, (elapsed - start_at) / (end_at - start_at)))
+            easing = end.get("easing", "ease_in_out")
+            if easing == "ease_in":
+                progress *= progress
+            elif easing == "ease_out":
+                progress = 1 - (1 - progress) * (1 - progress)
+            elif easing == "ease_in_out":
+                progress = progress * progress * (3 - 2 * progress)
+            a, b = values(start), values(end)
+            return tuple(left + (right - left) * progress for left, right in zip(a, b))
+    return values(keyframes[-1])
+
+
 def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, int],
                        base_dir: Path, subtitle: str | None = None,
                        animation_cache: dict[str, tuple[list[Image.Image], list[int]]] | None = None) -> Image.Image:
@@ -271,15 +319,15 @@ def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, i
                     frame = candidate
                     break
                 cursor += duration
-        scale = float(character.get("scale", 1))
+        center_x, center_y, scale = _character_transform(character, elapsed)
         target = (max(1, round(frame.width * scale)), max(1, round(frame.height * scale)))
         frame = frame.resize(target, Image.Resampling.LANCZOS)
         opacity = float(character.get("opacity", 1))
         if opacity < 1:
             alpha = frame.getchannel("A").point(lambda value: round(value * opacity))
             frame.putalpha(alpha)
-        x = round(float(character.get("x", 0.5)) * size[0] - frame.width / 2)
-        y = round(float(character.get("y", 0.58)) * size[1] - frame.height / 2)
+        x = round(center_x * size[0] - frame.width / 2)
+        y = round(center_y * size[1] - frame.height / 2)
         canvas.alpha_composite(frame, (x, y))
 
     base_dir = Path(base_dir)
