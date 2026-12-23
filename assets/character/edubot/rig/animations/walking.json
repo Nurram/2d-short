@@ -1,12 +1,12 @@
 {
-  "name": "EduBot walking cycle",
+  "name": "EduBot simple walking cycle",
   "fps": 24,
-  "transition_steps": 4,
+  "transition_steps": 6,
   "loop": true,
   "frames": [
-    {"pose": {"left_upper_leg": -18, "right_upper_leg": 18, "left_lower_leg_foot": 24, "right_lower_leg_foot": -10, "left_upper_arm": 12, "right_upper_arm": -12}},
+    {"pose": {"left_upper_leg": -16, "right_upper_leg": 16, "left_lower_leg_foot": 20, "right_lower_leg_foot": -4, "left_upper_arm": 10, "right_upper_arm": -10}},
     {"pose": {"left_upper_leg": 0, "right_upper_leg": 0, "left_lower_leg_foot": 0, "right_lower_leg_foot": 0, "left_upper_arm": 0, "right_upper_arm": 0}},
-    {"pose": {"left_upper_leg": 18, "right_upper_leg": -18, "left_lower_leg_foot": -10, "right_lower_leg_foot": 24, "left_upper_arm": -12, "right_upper_arm": 12}},
+    {"pose": {"left_upper_leg": 16, "right_upper_leg": -16, "left_lower_leg_foot": -4, "right_lower_leg_foot": 20, "left_upper_arm": -10, "right_upper_arm": 10}},
     {"pose": {"left_upper_leg": 0, "right_upper_leg": 0, "left_lower_leg_foot": 0, "right_lower_leg_foot": 0, "left_upper_arm": 0, "right_upper_arm": 0}}
   ]
 }
