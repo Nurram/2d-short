@@ -100,6 +100,58 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError(f"scene {index}: transition must be 'cut' or 'fade'")
 
 
+def parse_whisperx_json(path: Path | None, max_chars: int = 30, max_words: int = 5) -> list[dict[str, Any]]:
+    """Split WhisperX word timings into short, readable phrases without changing words."""
+    if path is None:
+        return []
+    if not path.is_file():
+        raise FileNotFoundError(f"Subtitle file not found: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    words = data.get("word_segments", [])
+    if not words:
+        # Segment-level fallback for WhisperX exports without word_segments.
+        return [{"start": float(item["start"]), "end": float(item["end"]),
+                 "text": str(item["text"]).strip()}
+                for item in data.get("segments", []) if str(item.get("text", "")).strip()]
+
+    cues: list[dict[str, Any]] = []
+    group: list[dict[str, Any]] = []
+
+    def flush() -> None:
+        if not group:
+            return
+        cues.append({
+            "start": float(group[0]["start"]),
+            "end": float(group[-1]["end"]),
+            "text": " ".join(str(item["word"]).strip() for item in group),
+        })
+        group.clear()
+
+    for raw in words:
+        word = {**raw, "word": str(raw.get("word", "")).strip()}
+        if not word["word"]:
+            continue
+        if group:
+            previous = group[-1]
+            candidate_length = len(" ".join([*(item["word"] for item in group), word["word"]]))
+            pause = float(word["start"]) - float(previous["end"])
+            punctuation = str(previous["word"]).endswith((".", "!", "?", ";", ":"))
+            if (pause > 0.42 or punctuation or len(group) >= max_words
+                    or candidate_length > max_chars):
+                flush()
+        group.append(word)
+        if word["word"].endswith((".", "!", "?", ";", ":")):
+            flush()
+    flush()
+    return cues
+
+
+def parse_subtitles(path: Path | None) -> list[dict[str, Any]]:
+    if path is not None and path.suffix.lower() == ".json":
+        return parse_whisperx_json(path)
+    return parse_srt(path)
+
+
 def parse_srt(path: Path | None) -> list[dict[str, Any]]:
     if path is None:
         return []
@@ -418,7 +470,7 @@ def render_video(config_path: Path, output: Path) -> None:
     narration = resolve_path(audio.get("narration"), base_dir)
     music = resolve_path(audio.get("music"), base_dir)
     subtitles = resolve_path(config.get("subtitles"), base_dir)
-    cues = parse_srt(subtitles)
+    cues = parse_subtitles(subtitles)
     for path in (narration, music):
         if path and not path.is_file():
             raise FileNotFoundError(f"Audio file not found: {path}")
