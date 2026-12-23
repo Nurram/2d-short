@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from PIL import Image
 
-from tools.edubot_motion import render_animation, render_frame
+from tools.edubot_motion import _interpolate_pose, render_animation, render_frame
 
 
 class EduBotMotionTests(unittest.TestCase):
@@ -82,6 +82,41 @@ class EduBotMotionTests(unittest.TestCase):
             }
             with self.assertRaises(ValueError):
                 render_frame(layout, root, {})
+
+    def test_pose_interpolation_uses_smoothstep_and_neutral_defaults(self):
+        pose = _interpolate_pose({"arm": 0}, {"arm": 20, "hand": 10}, 0.5)
+        self.assertAlmostEqual(pose["arm"], 10)
+        self.assertAlmostEqual(pose["hand"], 5)
+
+    def test_animation_interpolates_keyframes_and_loops(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            Image.new("RGBA", (4, 4), (255, 0, 0, 255)).save(root / "part.png")
+            layout = {
+                "canvas": {"width": 16, "height": 16},
+                "anchors": [{"name": "joint", "x": 8, "y": 8}],
+                "layers": [{
+                    "name": "arm", "file": "part.png",
+                    "center_x": 8, "center_y": 8, "width": 4, "height": 4,
+                    "pivot": "joint"
+                }]
+            }
+            animation = {
+                "transition_steps": 3,
+                "loop": True,
+                "frames": [{"pose": {"arm": 0}}, {"pose": {"arm": 30}}]
+            }
+            frames = render_animation(layout, animation, root)
+            self.assertEqual(len(frames), 6)
+            self.assertTrue(all(frame.size == (16, 16) for frame in frames))
+
+    def test_animation_rejects_invalid_transition_steps(self):
+        with self.assertRaises(ValueError):
+            render_animation(
+                {"canvas": {"width": 1, "height": 1}, "layers": []},
+                {"transition_steps": 0, "frames": [{"pose": {}}]},
+                Path("."),
+            )
 
     def test_animation_requires_frames(self):
         with self.assertRaises(ValueError):
