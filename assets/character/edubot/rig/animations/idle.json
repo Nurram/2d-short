@@ -1,0 +1,12 @@
+{
+  "name": "EduBot idle breathing",
+  "fps": 24,
+  "transition_steps": 4,
+  "loop": true,
+  "frames": [
+    {"pose": {"left_upper_arm": -1, "right_upper_arm": 1, "left_forearm": 1, "right_forearm": -1}},
+    {"pose": {"left_upper_arm": 1, "right_upper_arm": -1, "left_forearm": -1, "right_forearm": 1}},
+    {"pose": {"left_upper_arm": 2, "right_upper_arm": -2, "left_forearm": -1, "right_forearm": 1}},
+    {"pose": {"left_upper_arm": -1, "right_upper_arm": 1, "left_forearm": 1, "right_forearm": -1}}
+  ]
+}
