@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Calibrated EduBot layout with hierarchical parent links. Child limbs inherit parent rotations around the parent's joint pivot.",
+  "description": "Joint anchors recalibrated against the current neutral assembly preview. Sprite layer centers, sizes, parent relationships, shoulders and hips are unchanged. Elbow/wrist anchors are aligned to visible arm joints; knee/ankle anchors are aligned to the leg centerlines.",
   "canvas": {
     "width": 560,
     "height": 640
@@ -146,22 +146,22 @@
     },
     {
       "name": "left_elbow",
-      "x": 95,
+      "x": 125,
       "y": 360
     },
     {
       "name": "right_elbow",
-      "x": 465,
+      "x": 435,
       "y": 360
     },
     {
       "name": "left_wrist",
-      "x": 95,
+      "x": 115,
       "y": 420
     },
     {
       "name": "right_wrist",
-      "x": 465,
+      "x": 445,
       "y": 420
     },
     {
@@ -176,22 +176,22 @@
     },
     {
       "name": "left_knee",
-      "x": 222,
+      "x": 236,
       "y": 490
     },
     {
       "name": "right_knee",
-      "x": 338,
+      "x": 324,
       "y": 490
     },
     {
       "name": "left_ankle",
-      "x": 222,
+      "x": 236,
       "y": 555
     },
     {
       "name": "right_ankle",
-      "x": 338,
+      "x": 324,
       "y": 555
     }
   ]
