@@ -42,7 +42,7 @@ def remove_edge_gray_fringe(
     image: Image.Image,
     chroma_threshold: int = 28,
     luma_min: int = 45,
-    luma_max: int = 225,
+    luma_max: int = 255,
     alpha_threshold: int = 8,
 ) -> tuple[Image.Image, int]:
     """Remove only neutral-gray pixels connected to the crop's outer border.
@@ -63,16 +63,23 @@ def remove_edge_gray_fringe(
         & (luma <= luma_max)
     )
 
+    # Crops include transparent padding. Seed the flood fill from the outer
+    # border and let it travel through transparent pixels as well as neutral
+    # fringe candidates. The previous implementation seeded only candidate
+    # pixels touching the crop border, so a 5px transparent padding isolated
+    # every halo and made cleanup report zero removed pixels.
+    traversable = (alpha <= alpha_threshold) | candidate
     border = np.zeros(candidate.shape, dtype=bool)
-    border[0, :] = candidate[0, :]
-    border[-1, :] = candidate[-1, :]
-    border[:, 0] |= candidate[:, 0]
-    border[:, -1] |= candidate[:, -1]
+    border[0, :] = traversable[0, :]
+    border[-1, :] = traversable[-1, :]
+    border[:, 0] |= traversable[:, 0]
+    border[:, -1] |= traversable[:, -1]
 
     structure = np.ones((3, 3), dtype=bool)
-    fringe = ndimage.binary_propagation(
-        border, structure=structure, mask=candidate
+    reachable = ndimage.binary_propagation(
+        border, structure=structure, mask=traversable
     )
+    fringe = reachable & candidate
     removed = int(np.count_nonzero(fringe))
     rgba[fringe, 3] = 0
     return Image.fromarray(rgba, mode="RGBA"), removed
@@ -116,7 +123,7 @@ def main():
     parser.add_argument("--padding", type=int, default=5)
     parser.add_argument("--gray-chroma-threshold", type=int, default=28)
     parser.add_argument("--gray-luma-min", type=int, default=45)
-    parser.add_argument("--gray-luma-max", type=int, default=225)
+    parser.add_argument("--gray-luma-max", type=int, default=255)
     parser.add_argument("--keep-gray-fringe", action="store_true",
                         help="Disable edge-connected neutral-gray cleanup.")
     args = parser.parse_args()
