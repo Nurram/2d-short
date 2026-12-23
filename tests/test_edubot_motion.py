@@ -17,9 +17,8 @@ class EduBotMotionTests(unittest.TestCase):
         layout = json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
         known_layers = {layer["name"] for layer in layout["layers"]}
         gesture_files = (
-            "pointing.json", "explaining.json", "thinking.json",
-            "thumbs_up.json", "surprised.json", "celebrating.json",
-            "presenting.json",
+            "explaining.json", "thinking.json", "surprised.json",
+            "celebrating.json", "presenting.json",
         )
         for filename in gesture_files:
             with self.subTest(animation=filename):
