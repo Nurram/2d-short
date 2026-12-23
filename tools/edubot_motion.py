@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Render simple EduBot keyframe poses and animated GIF previews.
+"""Render hierarchical EduBot pivot animations and GIF previews.
 
-This is a 2D pivot-rotation prototype. Each part rotates around a calibrated
-canvas anchor; it is not yet a hierarchical IK/mesh rig.
+Each child inherits the rotations of its parent chain. This keeps forearms and
+hands attached while upper arms move, and lower legs attached while thighs move.
 """
 from __future__ import annotations
 
@@ -19,33 +19,72 @@ COMPONENTS = BASE / "processed"
 DEFAULT_ANIMATION = BASE / "rig/animations/wave.json"
 
 
+def _layer_map(layout: dict) -> dict[str, dict]:
+    return {layer["name"]: layer for layer in layout["layers"]}
+
+
+def _rotation_chain(name: str, layers: dict[str, dict]) -> list[str]:
+    """Return this layer and its ancestors, from child toward root."""
+    chain = []
+    seen = set()
+    current = name
+    while current:
+        if current in seen:
+            raise ValueError(f"Hierarchy cycle detected at {current!r}")
+        if current not in layers:
+            raise ValueError(f"Unknown parent/layer {current!r}")
+        seen.add(current)
+        chain.append(current)
+        current = layers[current].get("parent")
+    return chain
+
+
+def _rotate_full_canvas(image: Image.Image, angle: float, pivot: tuple[int, int]) -> Image.Image:
+    if not angle:
+        return image
+    return image.rotate(
+        angle,
+        resample=Image.Resampling.BICUBIC,
+        center=pivot,
+        expand=False,
+    )
+
+
 def render_frame(layout: dict, component_dir: Path, pose: dict[str, float]) -> Image.Image:
     size = (layout["canvas"]["width"], layout["canvas"]["height"])
     anchors = {a["name"]: (a["x"], a["y"]) for a in layout.get("anchors", [])}
+    layers = _layer_map(layout)
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
 
+    unknown_pose_layers = set(pose) - set(layers)
+    if unknown_pose_layers:
+        raise ValueError(f"Pose references unknown layers: {sorted(unknown_pose_layers)}")
+
     for layer in layout["layers"]:
-        part_path = component_dir / layer["file"]
-        if not part_path.is_file():
-            raise FileNotFoundError(f"Missing component: {part_path}")
-        part = Image.open(part_path).convert("RGBA")
+        path = component_dir / layer["file"]
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing component: {path}")
+        part = Image.open(path).convert("RGBA")
         part.thumbnail((layer["width"], layer["height"]), Image.Resampling.LANCZOS)
         x = round(layer["center_x"] - part.width / 2)
         y = round(layer["center_y"] - part.height / 2)
-
         layer_canvas = Image.new("RGBA", size, (0, 0, 0, 0))
         layer_canvas.alpha_composite(part, (x, y))
 
-        angle = float(pose.get(layer["name"], 0))
-        pivot_name = layer.get("pivot")
-        if angle and pivot_name:
-            if pivot_name not in anchors:
-                raise ValueError(f"Unknown pivot anchor {pivot_name!r} for {layer['name']}")
-            layer_canvas = layer_canvas.rotate(
-                angle,
-                resample=Image.Resampling.BICUBIC,
-                center=anchors[pivot_name],
-            )
+        # Apply the local joint rotation first, then each ancestor's rotation.
+        # This composes child -> parent transforms while retaining the neutral
+        # calibrated canvas-space joint anchors.
+        for chain_name in _rotation_chain(layer["name"], layers):
+            angle = float(pose.get(chain_name, 0))
+            pivot_name = layers[chain_name].get("pivot")
+            if angle and pivot_name:
+                if pivot_name not in anchors:
+                    raise ValueError(
+                        f"Unknown pivot anchor {pivot_name!r} for {chain_name}"
+                    )
+                layer_canvas = _rotate_full_canvas(
+                    layer_canvas, angle, anchors[pivot_name]
+                )
         canvas.alpha_composite(layer_canvas)
 
     return canvas
