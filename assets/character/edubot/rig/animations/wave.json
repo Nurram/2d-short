@@ -1,16 +1,16 @@
 {
   "name": "EduBot friendly wave",
   "fps": 24,
-  "transition_steps": 6,
+  "transition_steps": 8,
   "loop": true,
   "frames": [
-    {"pose": {}},
-    {"pose": {"right_upper_arm": 62, "right_forearm": 72, "right_hand": -8}},
-    {"pose": {"right_upper_arm": 62, "right_forearm": 72, "right_hand": -24}},
-    {"pose": {"right_upper_arm": 62, "right_forearm": 72, "right_hand": 24}},
-    {"pose": {"right_upper_arm": 62, "right_forearm": 72, "right_hand": -24}},
-    {"pose": {"right_upper_arm": 62, "right_forearm": 72, "right_hand": 24}},
-    {"pose": {"right_upper_arm": 35, "right_forearm": 42, "right_hand": 0}},
+    {"pose": {}, "hold_steps": 3},
+    {"pose": {"right_upper_arm": 52, "right_forearm": 48, "right_hand": 0}, "hold_steps": 5},
+    {"pose": {"right_upper_arm": 52, "right_forearm": 48, "right_hand": -18}, "hold_steps": 2},
+    {"pose": {"right_upper_arm": 52, "right_forearm": 48, "right_hand": 18}, "hold_steps": 2},
+    {"pose": {"right_upper_arm": 52, "right_forearm": 48, "right_hand": -18}, "hold_steps": 2},
+    {"pose": {"right_upper_arm": 52, "right_forearm": 48, "right_hand": 18}, "hold_steps": 3},
+    {"pose": {"right_upper_arm": 28, "right_forearm": 26, "right_hand": 0}, "hold_steps": 1},
     {"pose": {}}
   ]
 }
