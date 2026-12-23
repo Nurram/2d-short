@@ -8,7 +8,7 @@
   "audio": {
     "narration": null,
     "music": null,
-    "narration_volume": 1.0,
+    "narration_volume": 1,
     "music_volume": 0.16
   },
   "scenes": [
@@ -39,10 +39,27 @@
       "transition": "fade",
       "fade_duration": 0.35,
       "character": {
-        "asset": "../character/edubot/rig/talking_preview.gif",
+        "animation": "../character/edubot/rig/animations/talking.json",
+        "layout": "../character/edubot/rig/layout.json",
+        "expression_catalog": "../character/edubot/rig/expressions.json",
+        "expression_events": [
+          {
+            "at": 0,
+            "expression": "eyes_a_mouth_019"
+          },
+          {
+            "at": 1.5,
+            "expression": "eyes_b_mouth_022"
+          },
+          {
+            "at": 3,
+            "expression": "eyes_a_mouth_024"
+          }
+        ],
         "x": 0.5,
         "y": 0.68,
-        "scale": 1.05
+        "scale": 1.05,
+        "opacity": 1
       },
       "title": {
         "text": "SATU IDE, BANYAK PENGETAHUAN",
@@ -51,7 +68,7 @@
         "color": "#10243f"
       },
       "text": {
-        "text": "Tambahkan narasi dan subtitle lewat konfigurasi JSON.",
+        "text": "Ekspresi wajah EduBot dapat berubah mengikuti alur narasi.",
         "font_size": 42,
         "y": 360,
         "color": "#24496b",
