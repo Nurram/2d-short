@@ -91,11 +91,42 @@ def render_frame(layout: dict, component_dir: Path, pose: dict[str, float]) -> I
     return canvas
 
 
+def _interpolate_pose(start: dict[str, float], end: dict[str, float],
+                      progress: float) -> dict[str, float]:
+    """Interpolate joint angles with smoothstep easing and neutral defaults."""
+    eased = progress * progress * (3 - 2 * progress)
+    joints = set(start) | set(end)
+    return {
+        joint: float(start.get(joint, 0)) +
+               (float(end.get(joint, 0)) - float(start.get(joint, 0))) * eased
+        for joint in joints
+    }
+
+
 def render_animation(layout: dict, animation: dict, component_dir: Path) -> list[Image.Image]:
-    frames = animation.get("frames", [])
-    if not frames:
+    """Render interpolated keyframes; looped animations blend back to their first pose."""
+    keyframes = animation.get("frames", [])
+    if not keyframes:
         raise ValueError("Animation must contain at least one frame")
-    return [render_frame(layout, component_dir, frame.get("pose", {})) for frame in frames]
+    steps = int(animation.get("transition_steps", 1))
+    if steps < 1:
+        raise ValueError("transition_steps must be >= 1")
+    loop = bool(animation.get("loop", True))
+    poses = [frame.get("pose", {}) for frame in keyframes]
+    if len(poses) == 1:
+        return [render_frame(layout, component_dir, poses[0])]
+
+    frames: list[Image.Image] = []
+    segment_count = len(poses) if loop else len(poses) - 1
+    for index in range(segment_count):
+        start = poses[index]
+        end = poses[(index + 1) % len(poses)]
+        for step in range(steps):
+            pose = _interpolate_pose(start, end, step / steps)
+            frames.append(render_frame(layout, component_dir, pose))
+    if not loop:
+        frames.append(render_frame(layout, component_dir, poses[-1]))
+    return frames
 
 
 def main():
@@ -103,18 +134,19 @@ def main():
     parser.add_argument("--layout", type=Path, default=LAYOUT)
     parser.add_argument("--animation", type=Path, default=DEFAULT_ANIMATION)
     parser.add_argument("--output", type=Path, default=BASE / "rig/animation_preview.gif")
-    parser.add_argument("--duration", type=int, default=120)
+    parser.add_argument("--duration", type=int, default=None,\n                        help="Frame duration in ms (default: derived from animation fps)")
     args = parser.parse_args()
 
     layout = json.loads(args.layout.read_text(encoding="utf-8"))
     animation = json.loads(args.animation.read_text(encoding="utf-8"))
     frames = render_animation(layout, animation, COMPONENTS)
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    duration = args.duration or max(1, round(1000 / int(animation.get("fps", 24))))
     frames[0].save(
         args.output,
         save_all=True,
         append_images=frames[1:],
-        duration=args.duration,
+        duration=duration,
         loop=0,
         disposal=2,
         optimize=True,
