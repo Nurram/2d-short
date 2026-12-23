@@ -1,0 +1,34 @@
+{
+  "name": "EduBot thoughtful pose",
+  "fps": 24,
+  "transition_steps": 12,
+  "loop": true,
+  "frames": [
+    {
+      "pose": {},
+      "hold_steps": 12
+    },
+    {
+      "pose": {
+        "left_upper_arm": -12,
+        "left_forearm": -104,
+        "left_hand": -10,
+        "head": -3
+      },
+      "hold_steps": 30
+    },
+    {
+      "pose": {
+        "left_upper_arm": -10,
+        "left_forearm": -98,
+        "left_hand": 10,
+        "head": 3
+      },
+      "hold_steps": 12
+    },
+    {
+      "pose": {},
+      "hold_steps": 8
+    }
+  ]
+}
