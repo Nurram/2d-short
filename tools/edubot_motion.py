@@ -12,6 +12,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from tools.edubot_face import compose_face
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "assets/character/edubot"
 LAYOUT = BASE / "rig/layout.json"
@@ -50,7 +52,8 @@ def _rotate_full_canvas(image: Image.Image, angle: float, pivot: tuple[int, int]
     )
 
 
-def render_frame(layout: dict, component_dir: Path, pose: dict[str, float]) -> Image.Image:
+def render_frame(layout: dict, component_dir: Path, pose: dict[str, float],
+                 expression: dict | None = None) -> Image.Image:
     size = (layout["canvas"]["width"], layout["canvas"]["height"])
     offset_x = int(layout["canvas"].get("offset_x", 0))
     anchors = {a["name"]: (a["x"] + offset_x, a["y"]) for a in layout.get("anchors", [])}
@@ -67,6 +70,8 @@ def render_frame(layout: dict, component_dir: Path, pose: dict[str, float]) -> I
             raise FileNotFoundError(f"Missing component: {path}")
         part = Image.open(path).convert("RGBA")
         part.thumbnail((layer["width"], layer["height"]), Image.Resampling.LANCZOS)
+        if layer["name"] == "head":
+            part = compose_face(part, component_dir, expression)
         x = round(layer["center_x"] + offset_x - part.width / 2)
         y = round(layer["center_y"] - part.height / 2)
         layer_canvas = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -103,7 +108,8 @@ def _interpolate_pose(start: dict[str, float], end: dict[str, float],
     }
 
 
-def render_animation(layout: dict, animation: dict, component_dir: Path) -> list[Image.Image]:
+def render_animation(layout: dict, animation: dict, component_dir: Path,
+                     expression: dict | None = None) -> list[Image.Image]:
     """Render interpolated keyframes; looped animations blend back to their first pose."""
     keyframes = animation.get("frames", [])
     if not keyframes:
@@ -114,7 +120,7 @@ def render_animation(layout: dict, animation: dict, component_dir: Path) -> list
     loop = bool(animation.get("loop", True))
     poses = [frame.get("pose", {}) for frame in keyframes]
     if len(poses) == 1:
-        return [render_frame(layout, component_dir, poses[0])]
+        return [render_frame(layout, component_dir, poses[0], expression)]
 
     frames: list[Image.Image] = []
     segment_count = len(poses) if loop else len(poses) - 1
@@ -124,7 +130,7 @@ def render_animation(layout: dict, animation: dict, component_dir: Path) -> list
         end = poses[next_index]
         for step in range(steps):
             pose = _interpolate_pose(start, end, step / steps)
-            frames.append(render_frame(layout, component_dir, pose))
+            frames.append(render_frame(layout, component_dir, pose, expression))
 
         # Hold the destination keyframe briefly when the gesture needs a
         # readable beat (e.g. the raised hand before waving). The hold belongs
@@ -133,11 +139,11 @@ def render_animation(layout: dict, animation: dict, component_dir: Path) -> list
         if hold_steps < 0:
             raise ValueError("hold_steps must be >= 0")
         if hold_steps:
-            held_frame = render_frame(layout, component_dir, end)
+            held_frame = render_frame(layout, component_dir, end, expression)
             frames.extend([held_frame.copy() for _ in range(hold_steps)])
 
     if not loop:
-        frames.append(render_frame(layout, component_dir, poses[-1]))
+        frames.append(render_frame(layout, component_dir, poses[-1], expression))
     return frames
 
 
@@ -146,13 +152,22 @@ def main():
     parser.add_argument("--layout", type=Path, default=LAYOUT)
     parser.add_argument("--animation", type=Path, default=DEFAULT_ANIMATION)
     parser.add_argument("--output", type=Path, default=BASE / "rig/animation_preview.gif")
+    parser.add_argument("--expression", type=str, default=None,
+                        help="Expression preset key from rig/expressions.json")
     parser.add_argument("--duration", type=int, default=None,
                         help="Frame duration in ms (default: derived from animation fps)")
     args = parser.parse_args()
 
     layout = json.loads(args.layout.read_text(encoding="utf-8"))
     animation = json.loads(args.animation.read_text(encoding="utf-8"))
-    frames = render_animation(layout, animation, COMPONENTS)
+    expression = None
+    if args.expression:
+        catalog_path = BASE / "rig/expressions.json"
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))["expressions"]
+        if args.expression not in catalog:
+            raise ValueError(f"Unknown expression {args.expression!r}; choose from: {', '.join(sorted(catalog))}")
+        expression = catalog[args.expression]
+    frames = render_animation(layout, animation, COMPONENTS, expression)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     duration = args.duration or max(1, round(1000 / int(animation.get("fps", 24))))
     frames[0].save(
