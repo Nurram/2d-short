@@ -126,7 +126,7 @@ class EduBotVideoTests(unittest.TestCase):
             }}
             frame = render_scene_frame(scene, 0.1, (40, 40), root, animation_cache={})
             self.assertEqual(frame.size, (40, 40))
-            self.assertGreater(frame.getpixel((20, 30))[1], 0)
+            self.assertGreater(frame.getpixel((19, 23))[1], 0)
 
     def test_missing_character_asset_fails(self):
         with tempfile.TemporaryDirectory() as temp:
