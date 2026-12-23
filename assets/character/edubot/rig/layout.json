@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Joint-anchor correction: sprite layer centers and shoulder/hip anchors restored to original values. Only elbow/wrist and knee/ankle anchors retain the outward coordinates from the previous revision.",
+  "description": "Joint-anchor adjustment: left elbow/wrist moved 32 px left and right elbow/wrist moved 32 px right. Sprite layer positions, shoulders, hips, knees and ankles remain unchanged.",
   "canvas": {
     "width": 560,
     "height": 640
@@ -140,22 +140,22 @@
     },
     {
       "name": "left_elbow",
-      "x": 127,
+      "x": 95,
       "y": 360
     },
     {
       "name": "right_elbow",
-      "x": 433,
+      "x": 465,
       "y": 360
     },
     {
       "name": "left_wrist",
-      "x": 127,
+      "x": 95,
       "y": 420
     },
     {
       "name": "right_wrist",
-      "x": 433,
+      "x": 465,
       "y": 420
     },
     {
