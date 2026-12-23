@@ -4,7 +4,7 @@
     "height": 960,
     "fps": 15
   },
-  "subtitles": "narration.srt",
+  "subtitles": "dialogue.srt",
   "audio": {
     "narration": "audio/narration.mp3",
     "music": null,
@@ -138,5 +138,23 @@
         "opacity": 1
       }
     }
-  ]
+  ],
+  "subtitle_style": {
+    "mode": "bubble",
+    "font_size": 22,
+    "max_width_ratio": 0.58,
+    "fill": [
+      250,
+      253,
+      255,
+      245
+    ],
+    "outline": [
+      35,
+      125,
+      185,
+      255
+    ],
+    "text_color": "#17324d"
+  }
 }
