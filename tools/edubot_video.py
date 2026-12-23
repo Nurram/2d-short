@@ -209,22 +209,83 @@ def _draw_text(canvas: Image.Image, spec: dict[str, Any], base_dir: Path,
         y += line_height + spacing
 
 
-def _draw_subtitle(canvas: Image.Image, text: str, base_dir: Path) -> None:
+def _draw_subtitle(canvas: Image.Image, text: str, base_dir: Path,
+                   character_bbox: tuple[int, int, int, int] | None = None,
+                   style: dict[str, Any] | None = None) -> None:
+    style = style or {}
     draw = ImageDraw.Draw(canvas)
-    font = _font(max(24, canvas.width // 25))
-    margin = max(36, canvas.width // 18)
-    lines = _wrap_text(draw, text, font, canvas.width - margin * 2)
-    line_height = max(draw.textbbox((0, 0), line, font=font)[3] for line in lines) + 10
-    pad = 22
-    height = len(lines) * line_height + pad * 2
-    top = canvas.height - max(150, canvas.height // 10) - height
-    draw.rounded_rectangle((margin, top, canvas.width - margin, top + height),
-                           radius=18, fill=(5, 15, 30, 205))
-    y = top + pad
-    for line in lines:
-        width = draw.textbbox((0, 0), line, font=font)[2]
-        draw.text(((canvas.width - width) // 2, y), line, font=font, fill="white")
-        y += line_height
+    if style.get("mode") != "bubble":
+        font = _font(max(24, canvas.width // 25))
+        margin = max(36, canvas.width // 18)
+        lines = _wrap_text(draw, text, font, canvas.width - margin * 2)
+        line_height = max(draw.textbbox((0, 0), line, font=font)[3] for line in lines) + 10
+        pad = 22
+        height = len(lines) * line_height + pad * 2
+        top = canvas.height - max(150, canvas.height // 10) - height
+        draw.rounded_rectangle((margin, top, canvas.width - margin, top + height),
+                               radius=18, fill=(5, 15, 30, 205))
+        y = top + pad
+        for line in lines:
+            width = draw.textbbox((0, 0), line, font=font)[2]
+            draw.text(((canvas.width - width) // 2, y), line, font=font, fill="white")
+            y += line_height
+        return
+
+    scale = canvas.width / 540
+    font = _font(max(18, round(float(style.get("font_size", 22)) * scale)),
+                 resolve_path(style.get("font"), base_dir))
+    pad_x, pad_y = round(13 * scale), round(8 * scale)
+    max_box_width = round(canvas.width * float(style.get("max_width_ratio", 0.58)))
+    text_width = max(40, max_box_width - pad_x * 2)
+    lines = _wrap_text(draw, text, font, text_width)
+    if len(lines) > 2:
+        font = _font(max(16, round(18 * scale)), resolve_path(style.get("font"), base_dir))
+        lines = _wrap_text(draw, text, font, text_width)
+    line_boxes = [draw.textbbox((0, 0), line, font=font) for line in lines]
+    line_height = max((box[3] - box[1] for box in line_boxes), default=1)
+    gap = round(3 * scale)
+    box_width = min(max_box_width, max(box[2] - box[0] for box in line_boxes) + pad_x * 2)
+    box_height = len(lines) * line_height + max(0, len(lines) - 1) * gap + pad_y * 2
+    margin = round(18 * scale)
+    if character_bbox:
+        left, top_char, right, bottom_char = character_bbox
+        center_x = (left + right) // 2
+        box_left = max(margin, min(canvas.width - margin - box_width, center_x - box_width // 2))
+        box_top = top_char - box_height - round(22 * scale)
+        if box_top < margin:
+            box_top = bottom_char + round(22 * scale)
+        if box_top + box_height > canvas.height - margin:
+            box_top = max(margin, min(canvas.height - margin - box_height,
+                                      top_char - box_height - round(22 * scale)))
+    else:
+        box_left = (canvas.width - box_width) // 2
+        box_top = canvas.height - box_height - round(150 * scale)
+
+    fill = tuple(style.get("fill", [250, 253, 255, 245]))
+    outline = tuple(style.get("outline", [35, 125, 185, 255]))
+    draw.rounded_rectangle((box_left, box_top, box_left + box_width, box_top + box_height),
+                           radius=round(17 * scale), fill=fill, outline=outline,
+                           width=max(1, round(2 * scale)))
+    if character_bbox:
+        tail_x = max(box_left + round(20 * scale),
+                     min(box_left + box_width - round(20 * scale),
+                         (character_bbox[0] + character_bbox[2]) // 2))
+        tip_y = character_bbox[1] - round(8 * scale)
+        if box_top + box_height < character_bbox[1]:
+            draw.polygon([(tail_x - round(7 * scale), box_top + box_height - 1),
+                          (tail_x + round(7 * scale), box_top + box_height - 1),
+                          (tail_x, tip_y)], fill=fill)
+            draw.line([(tail_x - round(7 * scale), box_top + box_height - 1),
+                       (tail_x, tip_y),
+                       (tail_x + round(7 * scale), box_top + box_height - 1)],
+                      fill=outline, width=max(1, round(2 * scale)))
+    y = box_top + pad_y
+    color = style.get("text_color", "#17324d")
+    for line, box in zip(lines, line_boxes):
+        line_width = box[2] - box[0]
+        draw.text((box_left + (box_width - line_width) // 2, y), line,
+                  font=font, fill=color)
+        y += line_height + gap
 
 
 def _character_transform(character: dict[str, Any], elapsed: float) -> tuple[float, float, float]:
@@ -259,7 +320,8 @@ def _character_transform(character: dict[str, Any], elapsed: float) -> tuple[flo
 
 def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, int],
                        base_dir: Path, subtitle: str | None = None,
-                       animation_cache: dict[str, tuple[list[Image.Image], list[int]]] | None = None) -> Image.Image:
+                       animation_cache: dict[str, tuple[list[Image.Image], list[int]]] | None = None,
+                       subtitle_style: dict[str, Any] | None = None) -> Image.Image:
     background = scene.get("background", "#101d35")
     if isinstance(background, str) and background.startswith("#"):
         canvas = Image.new("RGBA", size, background)
@@ -271,6 +333,7 @@ def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, i
             canvas = _cover(image.convert("RGBA"), size)
 
     character = scene.get("character")
+    character_bbox = None
     if character:
         cache = animation_cache if animation_cache is not None else {}
         if character.get("animation"):
@@ -329,12 +392,13 @@ def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, i
         x = round(center_x * size[0] - frame.width / 2)
         y = round(center_y * size[1] - frame.height / 2)
         canvas.alpha_composite(frame, (x, y))
+        character_bbox = (x, y, x + frame.width, y + frame.height)
 
     base_dir = Path(base_dir)
     _draw_text(canvas, scene.get("title", {}), base_dir, 72)
     _draw_text(canvas, scene.get("text", {}), base_dir, 42)
     if subtitle:
-        _draw_subtitle(canvas, subtitle, base_dir)
+        _draw_subtitle(canvas, subtitle, base_dir, character_bbox, subtitle_style)
     return canvas.convert("RGB")
 
 
@@ -382,7 +446,8 @@ def render_video(config_path: Path, output: Path) -> None:
                     local_time = frame_index / fps
                     timestamp = global_time + local_time
                     subtitle = _subtitle_at(cues, timestamp)
-                    frame = render_scene_frame(scene, local_time, size, base_dir, subtitle, cache)
+                    frame = render_scene_frame(scene, local_time, size, base_dir, subtitle, cache,
+                                               config.get("subtitle_style"))
                     if scene.get("transition") == "fade" and fade_duration > 0:
                         fade_in = min(1.0, local_time / fade_duration)
                         fade_out = min(1.0, max(0.0, (duration - local_time) / fade_duration))
