@@ -1,0 +1,49 @@
+{
+  "name": "EduBot cheerful celebration",
+  "fps": 24,
+  "transition_steps": 8,
+  "loop": true,
+  "frames": [
+    {
+      "pose": {},
+      "hold_steps": 4
+    },
+    {
+      "pose": {
+        "left_upper_arm": -35,
+        "left_forearm": -128,
+        "left_hand": -12,
+        "right_upper_arm": 35,
+        "right_forearm": 128,
+        "right_hand": 12
+      },
+      "hold_steps": 8
+    },
+    {
+      "pose": {
+        "left_upper_arm": -30,
+        "left_forearm": -128,
+        "left_hand": 12,
+        "right_upper_arm": 30,
+        "right_forearm": 128,
+        "right_hand": -12
+      },
+      "hold_steps": 8
+    },
+    {
+      "pose": {
+        "left_upper_arm": -35,
+        "left_forearm": -128,
+        "left_hand": -12,
+        "right_upper_arm": 35,
+        "right_forearm": 128,
+        "right_hand": 12
+      },
+      "hold_steps": 8
+    },
+    {
+      "pose": {},
+      "hold_steps": 6
+    }
+  ]
+}
