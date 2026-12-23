@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "character": "EduBot",
+  "source_sheet": "assets/character/edubot/sprite_sheet.png",
+  "source_manifest": "assets/character/edubot/processed/manifest.json",
+  "coordinate_system": "component-local pixels; origin top-left; pivots are normalized 0..1",
+  "status": "layout_calibration_required",
+  "parts": {
+    "head": {
+      "component": "component_001.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "notes": "Head includes the default happy face. Keep as the default head render."
+    },
+    "torso": {
+      "component": "component_002.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "face_screen_alternative": {
+      "component": "component_003.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "notes": "Blank face screen extracted separately. Alternative base for custom facial overlays; do not layer over head because head already contains its screen."
+    },
+    "antenna": {
+      "component": "component_004.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.92
+      }
+    },
+    "left_upper_arm": {
+      "component": "component_005.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.18
+      }
+    },
+    "right_upper_arm": {
+      "component": "component_006.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.18
+      }
+    },
+    "left_forearm": {
+      "component": "component_007.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.12
+      }
+    },
+    "right_forearm": {
+      "component": "component_008.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.12
+      }
+    },
+    "left_hand": {
+      "component": "component_009.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    "right_hand": {
+      "component": "component_010.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    "left_upper_leg": {
+      "component": "component_011.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.12
+      }
+    },
+    "right_upper_leg": {
+      "component": "component_012.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.12
+      }
+    },
+    "left_lower_leg_foot": {
+      "component": "component_013.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.12
+      }
+    },
+    "right_lower_leg_foot": {
+      "component": "component_014.png",
+      "pivot": {
+        "x": 0.5,
+        "y": 0.12
+      }
+    }
+  },
+  "facial_overlays": {
+    "eye_variant_a": [
+      "component_015.png",
+      "component_016.png"
+    ],
+    "eye_variant_b": [
+      "component_017.png",
+      "component_018.png"
+    ],
+    "mouth_variants": [
+      "component_019.png",
+      "component_020.png",
+      "component_021.png",
+      "component_022.png",
+      "component_023.png",
+      "component_024.png"
+    ]
+  },
+  "calibration": {
+    "canvas": {
+      "width": 512,
+      "height": 512
+    },
+    "anchors": {
+      "head": null,
+      "neck": null,
+      "left_shoulder": null,
+      "right_shoulder": null,
+      "left_elbow": null,
+      "right_elbow": null,
+      "left_wrist": null,
+      "right_wrist": null,
+      "left_hip": null,
+      "right_hip": null,
+      "left_knee": null,
+      "right_knee": null,
+      "left_ankle": null,
+      "right_ankle": null
+    },
+    "note": "Anchor coordinates and final scale/placement must be calibrated against an assembled neutral character before animation. Initial pivots are editable estimates."
+  }
+}
