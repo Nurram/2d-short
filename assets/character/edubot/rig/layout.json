@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "description": "Rig translated uniformly to add safe canvas margins while preserving every sprite center, size, parent relationship, and joint offset. Canvas expanded to prevent antenna/top and extreme-arm side clipping.",
+  "description": "Canvas adds 40px horizontal render padding on each side. Original sprite centers and joint anchor coordinates remain unchanged.",
   "canvas": {
-    "width": 600,
-    "height": 652
+    "width": 680,
+    "height": 652,
+    "offset_x": 40
   },
   "layers": [
     {
