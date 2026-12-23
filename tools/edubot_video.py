@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""Compose scene-based vertical EduBot Shorts videos with Pillow and FFmpeg.
+
+Run from the repository root:
+  python tools/edubot_video.py --config assets/video_templates/shorts_example.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw, ImageFont, ImageSequence
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG = ROOT / "assets/video_templates/shorts_example.json"
+DEFAULT_OUTPUT = ROOT / "output/edubot_short.mp4"
+
+
+def resolve_path(value: str | None, base_dir: Path) -> Path | None:
+    if not value:
+        return None
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else (base_dir / path).resolve()
+
+
+def load_config(path: Path) -> dict[str, Any]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    validate_config(data)
+    data["_base_dir"] = str(path.resolve().parent)
+    return data
+
+
+def validate_config(config: dict[str, Any]) -> None:
+    size = config.get("video", {})
+    width, height = size.get("width", 1080), size.get("height", 1920)
+    fps = size.get("fps", 30)
+    if not isinstance(width, int) or not isinstance(height, int) or width <= 0 or height <= 0:
+        raise ValueError("video.width and video.height must be positive integers")
+    if not isinstance(fps, int) or not 1 <= fps <= 60:
+        raise ValueError("video.fps must be an integer from 1 to 60")
+    scenes = config.get("scenes")
+    if not isinstance(scenes, list) or not scenes:
+        raise ValueError("config must contain a non-empty scenes array")
+    for index, scene in enumerate(scenes, 1):
+        duration = scene.get("duration")
+        if not isinstance(duration, (int, float)) or duration <= 0:
+            raise ValueError(f"scene {index}: duration must be > 0")
+        character = scene.get("character", {})
+        if character and not character.get("asset"):
+            raise ValueError(f"scene {index}: character.asset is required")
+        if character.get("scale", 1) <= 0:
+            raise ValueError(f"scene {index}: character.scale must be > 0")
+        opacity = character.get("opacity", 1)
+        if not 0 <= opacity <= 1:
+            raise ValueError(f"scene {index}: character.opacity must be between 0 and 1")
+        transition = scene.get("transition", "cut")
+        if transition not in ("cut", "fade"):
+            raise ValueError(f"scene {index}: transition must be 'cut' or 'fade'")
+
+
+def parse_srt(path: Path | None) -> list[dict[str, Any]]:
+    if path is None:
+        return []
+    if not path.is_file():
+        raise FileNotFoundError(f"Subtitle file not found: {path}")
+    content = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    cues = []
+    for block in content.strip().split("\n\n"):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        time_line = next((line for line in lines if "-->" in line), None)
+        if not time_line:
+            continue
+        start, end = [part.strip().split()[0] for part in time_line.split("-->")]
+        def seconds(value: str) -> float:
+            hh, mm, rest = value.replace(",", ".").split(":")
+            return int(hh) * 3600 + int(mm) * 60 + float(rest)
+        cue_text = "\n".join(lines[lines.index(time_line) + 1:])
+        cues.append({"start": seconds(start), "end": seconds(end), "text": cue_text})
+    return cues
+
+
+def _font(size: int, font_path: Path | None = None) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    candidates = [font_path] if font_path else []
+    candidates += [
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf"),
+    ]
+    for candidate in candidates:
+        if candidate and candidate.is_file():
+            return ImageFont.truetype(str(candidate), size=size)
+    return ImageFont.load_default()
+
+
+def _cover(image: Image.Image, size: tuple[int, int]) -> Image.Image:
+    width, height = size
+    ratio = max(width / image.width, height / image.height)
+    resized = image.resize((math.ceil(image.width * ratio), math.ceil(image.height * ratio)),
+                           Image.Resampling.LANCZOS)
+    left = (resized.width - width) // 2
+    top = (resized.height - height) // 2
+    return resized.crop((left, top, left + width, top + height)).convert("RGBA")
+
+
+def _load_gif_frames(path: Path) -> tuple[list[Image.Image], list[int]]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Character animation not found: {path}")
+    frames, durations = [], []
+    with Image.open(path) as gif:
+        for frame in ImageSequence.Iterator(gif):
+            frames.append(frame.convert("RGBA").copy())
+            durations.append(max(1, int(frame.info.get("duration", gif.info.get("duration", 100)))))
+    if not frames:
+        raise ValueError(f"Animation has no frames: {path}")
+    return frames, durations
+
+
+def _wrap_text(draw: ImageDraw.ImageDraw, text: str, font: Any, max_width: int) -> list[str]:
+    lines = []
+    for paragraph in text.splitlines() or [""]:
+        words, current = paragraph.split(), ""
+        for word in words:
+            candidate = f"{current} {word}".strip()
+            if current and draw.textbbox((0, 0), candidate, font=font)[2] > max_width:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+        lines.append(current)
+    return lines
+
+
+def _draw_text(canvas: Image.Image, spec: dict[str, Any], base_dir: Path,
+               default_size: int = 64) -> None:
+    text = str(spec.get("text", ""))
+    if not text:
+        return
+    draw = ImageDraw.Draw(canvas)
+    font_path = resolve_path(spec.get("font"), base_dir)
+    font = _font(int(spec.get("font_size", default_size)), font_path)
+    margin = int(spec.get("margin", 72))
+    max_width = int(spec.get("max_width", canvas.width - margin * 2))
+    lines = _wrap_text(draw, text, font, max_width)
+    spacing = int(spec.get("line_spacing", 12))
+    boxes = [draw.textbbox((0, 0), line, font=font, stroke_width=int(spec.get("stroke_width", 0)))
+             for line in lines]
+    heights = [box[3] - box[1] for box in boxes]
+    total_height = sum(heights) + spacing * max(0, len(lines) - 1)
+    y_spec = spec.get("y", "top")
+    if y_spec == "center":
+        y = (canvas.height - total_height) // 2
+    elif y_spec == "bottom":
+        y = canvas.height - margin - total_height
+    else:
+        y = int(y_spec) if isinstance(y_spec, (int, float)) else margin
+    align = spec.get("align", "center")
+    for line, box, line_height in zip(lines, boxes, heights):
+        line_width = box[2] - box[0]
+        if align == "left":
+            x = margin
+        elif align == "right":
+            x = canvas.width - margin - line_width
+        else:
+            x = (canvas.width - line_width) // 2
+        draw.text((x, y), line, font=font, fill=spec.get("color", "#ffffff"),
+                  stroke_width=int(spec.get("stroke_width", 0)),
+                  stroke_fill=spec.get("stroke_color", "#14233b"))
+        y += line_height + spacing
+
+
+def _draw_subtitle(canvas: Image.Image, text: str, base_dir: Path) -> None:
+    draw = ImageDraw.Draw(canvas)
+    font = _font(max(24, canvas.width // 25))
+    margin = max(36, canvas.width // 18)
+    lines = _wrap_text(draw, text, font, canvas.width - margin * 2)
+    line_height = max(draw.textbbox((0, 0), line, font=font)[3] for line in lines) + 10
+    pad = 22
+    height = len(lines) * line_height + pad * 2
+    top = canvas.height - max(150, canvas.height // 10) - height
+    draw.rounded_rectangle((margin, top, canvas.width - margin, top + height),
+                           radius=18, fill=(5, 15, 30, 205))
+    y = top + pad
+    for line in lines:
+        width = draw.textbbox((0, 0), line, font=font)[2]
+        draw.text(((canvas.width - width) // 2, y), line, font=font, fill="white")
+        y += line_height
+
+
+def render_scene_frame(scene: dict[str, Any], elapsed: float, size: tuple[int, int],
+                       base_dir: Path, subtitle: str | None = None,
+                       animation_cache: dict[str, tuple[list[Image.Image], list[int]]] | None = None) -> Image.Image:
+    background = scene.get("background", "#101d35")
+    if isinstance(background, str) and background.startswith("#"):
+        canvas = Image.new("RGBA", size, background)
+    else:
+        bg_path = resolve_path(background, base_dir)
+        if bg_path is None or not bg_path.is_file():
+            raise FileNotFoundError(f"Background image not found: {bg_path}")
+        with Image.open(bg_path) as image:
+            canvas = _cover(image.convert("RGBA"), size)
+
+    character = scene.get("character")
+    if character:
+        asset = resolve_path(character["asset"], base_dir)
+        if asset is None:
+            raise ValueError("character.asset is required")
+        cache = animation_cache if animation_cache is not None else {}
+        key = str(asset)
+        if key not in cache:
+            cache[key] = _load_gif_frames(asset)
+        frames, durations = cache[key]
+        total_ms = sum(durations)
+        position_ms = int(elapsed * 1000) % total_ms
+        cursor = 0
+        frame = frames[0]
+        for candidate, duration in zip(frames, durations):
+            if position_ms < cursor + duration:
+                frame = candidate
+                break
+            cursor += duration
+        scale = float(character.get("scale", 1))
+        target = (max(1, round(frame.width * scale)), max(1, round(frame.height * scale)))
+        frame = frame.resize(target, Image.Resampling.LANCZOS)
+        opacity = float(character.get("opacity", 1))
+        if opacity < 1:
+            alpha = frame.getchannel("A").point(lambda value: round(value * opacity))
+            frame.putalpha(alpha)
+        x = round(float(character.get("x", 0.5)) * size[0] - frame.width / 2)
+        y = round(float(character.get("y", 0.58)) * size[1] - frame.height / 2)
+        canvas.alpha_composite(frame, (x, y))
+
+    base_dir = Path(base_dir)
+    _draw_text(canvas, scene.get("title", {}), base_dir, 72)
+    _draw_text(canvas, scene.get("text", {}), base_dir, 42)
+    if subtitle:
+        _draw_subtitle(canvas, subtitle, base_dir)
+    return canvas.convert("RGB")
+
+
+def _subtitle_at(cues: list[dict[str, Any]], timestamp: float) -> str | None:
+    return next((cue["text"] for cue in cues if cue["start"] <= timestamp < cue["end"]), None)
+
+
+def render_video(config_path: Path, output: Path) -> None:
+    config = load_config(config_path)
+    base_dir = Path(config["_base_dir"])
+    video = config.get("video", {})
+    width, height, fps = int(video.get("width", 1080)), int(video.get("height", 1920)), int(video.get("fps", 30))
+    size = (width, height)
+    scenes = config["scenes"]
+    total_duration = sum(float(scene["duration"]) for scene in scenes)
+    audio = config.get("audio", {})
+    narration = resolve_path(audio.get("narration"), base_dir)
+    music = resolve_path(audio.get("music"), base_dir)
+    subtitles = resolve_path(config.get("subtitles"), base_dir)
+    cues = parse_srt(subtitles)
+    for path in (narration, music):
+        if path and not path.is_file():
+            raise FileNotFoundError(f"Audio file not found: {path}")
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("FFmpeg was not found. Install FFmpeg and ensure 'ffmpeg' is on PATH.")
+
+    output = output.expanduser().resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    cache: dict[str, tuple[list[Image.Image], list[int]]] = {}
+    with tempfile.TemporaryDirectory(prefix="edubot_video_") as temp_dir:
+        silent_path = Path(temp_dir) / "silent.mp4"
+        command = [ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-vcodec", "rawvideo",
+                   "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
+                   "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium",
+                   "-crf", "18", str(silent_path)]
+        process = subprocess.Popen(command, stdin=subprocess.PIPE)
+        try:
+            global_time = 0.0
+            for scene_index, scene in enumerate(scenes):
+                duration = float(scene["duration"])
+                frame_count = max(1, round(duration * fps))
+                fade_duration = min(float(scene.get("fade_duration", 0.35)), duration / 2)
+                for frame_index in range(frame_count):
+                    local_time = frame_index / fps
+                    timestamp = global_time + local_time
+                    subtitle = _subtitle_at(cues, timestamp)
+                    frame = render_scene_frame(scene, local_time, size, base_dir, subtitle, cache)
+                    if scene.get("transition") == "fade" and fade_duration > 0:
+                        fade_in = min(1.0, local_time / fade_duration)
+                        fade_out = min(1.0, max(0.0, (duration - local_time) / fade_duration))
+                        alpha = min(fade_in, fade_out)
+                        if alpha < 1:
+                            black = Image.new("RGB", size, "black")
+                            frame = Image.blend(black, frame, alpha)
+                    process.stdin.write(frame.tobytes())
+                global_time += duration
+            process.stdin.close()
+            return_code = process.wait()
+            if return_code:
+                raise RuntimeError(f"FFmpeg video encoding failed with exit code {return_code}")
+        except Exception:
+            if process.stdin and not process.stdin.closed:
+                process.stdin.close()
+            process.wait()
+            raise
+
+        audio_inputs = [path for path in (narration, music) if path]
+        if not audio_inputs:
+            shutil.move(str(silent_path), output)
+        else:
+            command = [ffmpeg, "-y", "-loglevel", "error", "-i", str(silent_path)]
+            for path in audio_inputs:
+                command += ["-i", str(path)]
+            filters, labels = [], []
+            input_index = 1
+            if narration:
+                volume = float(audio.get("narration_volume", 1))
+                filters.append(f"[{input_index}:a]volume={volume}[narration]")
+                labels.append("[narration]")
+                input_index += 1
+            if music:
+                volume = float(audio.get("music_volume", 0.18))
+                filters.append(f"[{input_index}:a]volume={volume}[music]")
+                labels.append("[music]")
+            if len(labels) == 1:
+                filters.append(f"{labels[0]}anull[aout]")
+            else:
+                filters.append("".join(labels) + f"amix=inputs={len(labels)}:duration=longest:dropout_transition=2[aout]")
+            command += ["-filter_complex", ";".join(filters), "-map", "0:v:0", "-map", "[aout]",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-t", f"{total_duration:.3f}", str(output)]
+            subprocess.run(command, check=True)
+
+    print(f"Output: {output}")
+    print(f"Resolution: {width}x{height} @ {fps} FPS")
+    print(f"Duration: {total_duration:.2f}s")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+    render_video(args.config.resolve(), args.output)
+
+
+if __name__ == "__main__":
+    main()
