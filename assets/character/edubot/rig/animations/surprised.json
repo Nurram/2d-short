@@ -1,0 +1,40 @@
+{
+  "name": "EduBot surprised reaction",
+  "fps": 24,
+  "transition_steps": 8,
+  "loop": true,
+  "frames": [
+    {
+      "pose": {},
+      "hold_steps": 10
+    },
+    {
+      "pose": {
+        "left_upper_arm": -30,
+        "left_forearm": -118,
+        "left_hand": -5,
+        "right_upper_arm": 30,
+        "right_forearm": 118,
+        "right_hand": 5,
+        "head": -4
+      },
+      "hold_steps": 22
+    },
+    {
+      "pose": {
+        "left_upper_arm": -26,
+        "left_forearm": -108,
+        "left_hand": 5,
+        "right_upper_arm": 26,
+        "right_forearm": 108,
+        "right_hand": -5,
+        "head": 4
+      },
+      "hold_steps": 8
+    },
+    {
+      "pose": {},
+      "hold_steps": 12
+    }
+  ]
+}
