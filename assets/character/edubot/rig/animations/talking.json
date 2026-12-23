@@ -1,14 +1,14 @@
 {
-  "name": "EduBot simple explaining gesture",
+  "name": "EduBot simple explaining",
   "fps": 24,
-  "transition_steps": 6,
+  "transition_steps": 8,
   "loop": true,
   "frames": [
-    {"pose": {}},
-    {"pose": {"left_upper_arm": -34, "left_forearm": -48, "left_hand": 8, "right_upper_arm": 34, "right_forearm": 48, "right_hand": -8}},
-    {"pose": {"left_upper_arm": -28, "left_forearm": -40, "left_hand": 0, "right_upper_arm": 18, "right_forearm": 28, "right_hand": 0}},
-    {"pose": {"left_upper_arm": -18, "left_forearm": -28, "left_hand": 0, "right_upper_arm": 34, "right_forearm": 48, "right_hand": 8}},
-    {"pose": {"left_upper_arm": -34, "left_forearm": -48, "left_hand": 8, "right_upper_arm": 34, "right_forearm": 48, "right_hand": -8}},
+    {"pose": {}, "hold_steps": 3},
+    {"pose": {"left_upper_arm": -24, "left_forearm": -32, "left_hand": 4, "right_upper_arm": 24, "right_forearm": 32, "right_hand": -4}, "hold_steps": 4},
+    {"pose": {"left_upper_arm": -16, "left_forearm": -22, "left_hand": 0, "right_upper_arm": 38, "right_forearm": 42, "right_hand": 4}, "hold_steps": 3},
+    {"pose": {"left_upper_arm": -38, "left_forearm": -42, "left_hand": -4, "right_upper_arm": 16, "right_forearm": 22, "right_hand": 0}, "hold_steps": 3},
+    {"pose": {"left_upper_arm": -24, "left_forearm": -32, "left_hand": 4, "right_upper_arm": 24, "right_forearm": 32, "right_hand": -4}, "hold_steps": 3},
     {"pose": {}}
   ]
 }
