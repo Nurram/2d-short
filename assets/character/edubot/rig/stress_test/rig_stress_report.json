@@ -1,0 +1,921 @@
+{
+  "canvas": {
+    "width": 560,
+    "height": 640
+  },
+  "case_count": 48,
+  "automatic_checks": {
+    "frames_touching_canvas_edges": [
+      "00 neutral",
+      "left_shoulder -40deg",
+      "left_shoulder -20deg",
+      "left_shoulder +20deg",
+      "left_shoulder +40deg",
+      "right_shoulder -40deg",
+      "right_shoulder -20deg",
+      "right_shoulder +20deg",
+      "right_shoulder +40deg",
+      "left_elbow -65deg",
+      "left_elbow -35deg",
+      "left_elbow +35deg",
+      "left_elbow +65deg",
+      "right_elbow -65deg",
+      "right_elbow -35deg",
+      "right_elbow +35deg",
+      "right_elbow +65deg",
+      "left_wrist -45deg",
+      "left_wrist -25deg",
+      "left_wrist +25deg",
+      "left_wrist +45deg",
+      "right_wrist -45deg",
+      "right_wrist -25deg",
+      "right_wrist +25deg",
+      "right_wrist +45deg",
+      "left_hip -30deg",
+      "left_hip -15deg",
+      "left_hip +15deg",
+      "left_hip +30deg",
+      "right_hip -30deg",
+      "right_hip -15deg",
+      "right_hip +15deg",
+      "right_hip +30deg",
+      "left_knee -45deg",
+      "left_knee -25deg",
+      "left_knee +25deg",
+      "left_knee +45deg",
+      "right_knee -45deg",
+      "right_knee -25deg",
+      "right_knee +25deg",
+      "right_knee +45deg",
+      "both arms raised",
+      "both arms lowered",
+      "left arm full chain",
+      "right arm full chain",
+      "walking stride A",
+      "walking stride B",
+      "combined max pose"
+    ],
+    "clipping_detected": true,
+    "note": "No edge clipping is a useful check, not proof of correct joints. Inspect the contact sheet for gaps, overlaps and unnatural articulation."
+  },
+  "outputs": {
+    "contact_sheet": "assets/character/edubot/rig/stress_test/rig_stress_contact_sheet.png",
+    "gif": "assets/character/edubot/rig/stress_test/rig_stress.gif",
+    "report": "assets/character/edubot/rig/stress_test/rig_stress_report.json"
+  },
+  "frames": [
+    {
+      "name": "00 neutral",
+      "pose": {},
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121168,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33808
+    },
+    {
+      "name": "left_shoulder -40deg",
+      "pose": {
+        "left_upper_arm": -40
+      },
+      "bbox": [
+        0,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120773,
+      "clipped_edges": [
+        "top",
+        "left"
+      ],
+      "coverage": 0.33698
+    },
+    {
+      "name": "left_shoulder -20deg",
+      "pose": {
+        "left_upper_arm": -20
+      },
+      "bbox": [
+        25,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121040,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33772
+    },
+    {
+      "name": "left_shoulder +20deg",
+      "pose": {
+        "left_upper_arm": 20
+      },
+      "bbox": [
+        124,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120852,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.3372
+    },
+    {
+      "name": "left_shoulder +40deg",
+      "pose": {
+        "left_upper_arm": 40
+      },
+      "bbox": [
+        138,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 114960,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.32076
+    },
+    {
+      "name": "right_shoulder -40deg",
+      "pose": {
+        "right_upper_arm": -40
+      },
+      "bbox": [
+        77,
+        0,
+        418,
+        592
+      ],
+      "alpha_pixels": 115008,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.32089
+    },
+    {
+      "name": "right_shoulder -20deg",
+      "pose": {
+        "right_upper_arm": -20
+      },
+      "bbox": [
+        77,
+        0,
+        436,
+        592
+      ],
+      "alpha_pixels": 120835,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33715
+    },
+    {
+      "name": "right_shoulder +20deg",
+      "pose": {
+        "right_upper_arm": 20
+      },
+      "bbox": [
+        77,
+        0,
+        535,
+        592
+      ],
+      "alpha_pixels": 121054,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33776
+    },
+    {
+      "name": "right_shoulder +40deg",
+      "pose": {
+        "right_upper_arm": 40
+      },
+      "bbox": [
+        77,
+        0,
+        560,
+        592
+      ],
+      "alpha_pixels": 120772,
+      "clipped_edges": [
+        "top",
+        "right"
+      ],
+      "coverage": 0.33698
+    },
+    {
+      "name": "left_elbow -65deg",
+      "pose": {
+        "left_forearm": -65
+      },
+      "bbox": [
+        4,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120878,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33727
+    },
+    {
+      "name": "left_elbow -35deg",
+      "pose": {
+        "left_forearm": -35
+      },
+      "bbox": [
+        28,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121010,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33764
+    },
+    {
+      "name": "left_elbow +35deg",
+      "pose": {
+        "left_forearm": 35
+      },
+      "bbox": [
+        96,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120977,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33755
+    },
+    {
+      "name": "left_elbow +65deg",
+      "pose": {
+        "left_forearm": 65
+      },
+      "bbox": [
+        94,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 119444,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33327
+    },
+    {
+      "name": "right_elbow -65deg",
+      "pose": {
+        "right_forearm": -65
+      },
+      "bbox": [
+        77,
+        0,
+        466,
+        592
+      ],
+      "alpha_pixels": 119436,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33325
+    },
+    {
+      "name": "right_elbow -35deg",
+      "pose": {
+        "right_forearm": -35
+      },
+      "bbox": [
+        77,
+        0,
+        464,
+        592
+      ],
+      "alpha_pixels": 120978,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33755
+    },
+    {
+      "name": "right_elbow +35deg",
+      "pose": {
+        "right_forearm": 35
+      },
+      "bbox": [
+        77,
+        0,
+        532,
+        592
+      ],
+      "alpha_pixels": 121005,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33763
+    },
+    {
+      "name": "right_elbow +65deg",
+      "pose": {
+        "right_forearm": 65
+      },
+      "bbox": [
+        77,
+        0,
+        556,
+        592
+      ],
+      "alpha_pixels": 120880,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33728
+    },
+    {
+      "name": "left_wrist -45deg",
+      "pose": {
+        "left_hand": -45
+      },
+      "bbox": [
+        58,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120823,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33712
+    },
+    {
+      "name": "left_wrist -25deg",
+      "pose": {
+        "left_hand": -25
+      },
+      "bbox": [
+        65,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120998,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33761
+    },
+    {
+      "name": "left_wrist +25deg",
+      "pose": {
+        "left_hand": 25
+      },
+      "bbox": [
+        83,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121170,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33809
+    },
+    {
+      "name": "left_wrist +45deg",
+      "pose": {
+        "left_hand": 45
+      },
+      "bbox": [
+        83,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121125,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33796
+    },
+    {
+      "name": "right_wrist -45deg",
+      "pose": {
+        "right_hand": -45
+      },
+      "bbox": [
+        77,
+        0,
+        478,
+        592
+      ],
+      "alpha_pixels": 121102,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.3379
+    },
+    {
+      "name": "right_wrist -25deg",
+      "pose": {
+        "right_hand": -25
+      },
+      "bbox": [
+        77,
+        0,
+        478,
+        592
+      ],
+      "alpha_pixels": 121159,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33806
+    },
+    {
+      "name": "right_wrist +25deg",
+      "pose": {
+        "right_hand": 25
+      },
+      "bbox": [
+        77,
+        0,
+        495,
+        592
+      ],
+      "alpha_pixels": 120988,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33758
+    },
+    {
+      "name": "right_wrist +45deg",
+      "pose": {
+        "right_hand": 45
+      },
+      "bbox": [
+        77,
+        0,
+        502,
+        592
+      ],
+      "alpha_pixels": 120806,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33707
+    },
+    {
+      "name": "left_hip -30deg",
+      "pose": {
+        "left_upper_leg": -30
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121108,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33791
+    },
+    {
+      "name": "left_hip -15deg",
+      "pose": {
+        "left_upper_leg": -15
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121083,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33784
+    },
+    {
+      "name": "left_hip +15deg",
+      "pose": {
+        "left_upper_leg": 15
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        594
+      ],
+      "alpha_pixels": 120576,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33643
+    },
+    {
+      "name": "left_hip +30deg",
+      "pose": {
+        "left_upper_leg": 30
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 117050,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.32659
+    },
+    {
+      "name": "right_hip -30deg",
+      "pose": {
+        "right_upper_leg": -30
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 117070,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.32665
+    },
+    {
+      "name": "right_hip -15deg",
+      "pose": {
+        "right_upper_leg": -15
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        594
+      ],
+      "alpha_pixels": 120600,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.3365
+    },
+    {
+      "name": "right_hip +15deg",
+      "pose": {
+        "right_upper_leg": 15
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121093,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33787
+    },
+    {
+      "name": "right_hip +30deg",
+      "pose": {
+        "right_upper_leg": 30
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 121122,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33795
+    },
+    {
+      "name": "left_knee -45deg",
+      "pose": {
+        "left_lower_leg_foot": -45
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120713,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33681
+    },
+    {
+      "name": "left_knee -25deg",
+      "pose": {
+        "left_lower_leg_foot": -25
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120930,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33742
+    },
+    {
+      "name": "left_knee +25deg",
+      "pose": {
+        "left_lower_leg_foot": 25
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        599
+      ],
+      "alpha_pixels": 121133,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33798
+    },
+    {
+      "name": "left_knee +45deg",
+      "pose": {
+        "left_lower_leg_foot": 45
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        594
+      ],
+      "alpha_pixels": 120295,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33564
+    },
+    {
+      "name": "right_knee -45deg",
+      "pose": {
+        "right_lower_leg_foot": -45
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        594
+      ],
+      "alpha_pixels": 120292,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33564
+    },
+    {
+      "name": "right_knee -25deg",
+      "pose": {
+        "right_lower_leg_foot": -25
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        599
+      ],
+      "alpha_pixels": 121146,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33802
+    },
+    {
+      "name": "right_knee +25deg",
+      "pose": {
+        "right_lower_leg_foot": 25
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120928,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33741
+    },
+    {
+      "name": "right_knee +45deg",
+      "pose": {
+        "right_lower_leg_foot": 45
+      },
+      "bbox": [
+        77,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 120724,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33684
+    },
+    {
+      "name": "both arms raised",
+      "pose": {
+        "left_upper_arm": -35,
+        "right_upper_arm": 35,
+        "left_forearm": -30,
+        "right_forearm": 30,
+        "left_hand": -15,
+        "right_hand": 15
+      },
+      "bbox": [
+        0,
+        0,
+        560,
+        592
+      ],
+      "alpha_pixels": 118562,
+      "clipped_edges": [
+        "top",
+        "left",
+        "right"
+      ],
+      "coverage": 0.33081
+    },
+    {
+      "name": "both arms lowered",
+      "pose": {
+        "left_upper_arm": 35,
+        "right_upper_arm": -35,
+        "left_forearm": 30,
+        "right_forearm": -30
+      },
+      "bbox": [
+        136,
+        0,
+        420,
+        592
+      ],
+      "alpha_pixels": 109516,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.30557
+    },
+    {
+      "name": "left arm full chain",
+      "pose": {
+        "left_upper_arm": -35,
+        "left_forearm": -55,
+        "left_hand": 30
+      },
+      "bbox": [
+        0,
+        0,
+        483,
+        592
+      ],
+      "alpha_pixels": 119759,
+      "clipped_edges": [
+        "top",
+        "left"
+      ],
+      "coverage": 0.33415
+    },
+    {
+      "name": "right arm full chain",
+      "pose": {
+        "right_upper_arm": 35,
+        "right_forearm": 55,
+        "right_hand": -30
+      },
+      "bbox": [
+        77,
+        0,
+        560,
+        592
+      ],
+      "alpha_pixels": 119779,
+      "clipped_edges": [
+        "top",
+        "right"
+      ],
+      "coverage": 0.3342
+    },
+    {
+      "name": "walking stride A",
+      "pose": {
+        "left_upper_leg": -25,
+        "right_upper_leg": 25,
+        "left_lower_leg_foot": 35,
+        "right_lower_leg_foot": -15,
+        "left_upper_arm": 18,
+        "right_upper_arm": -18
+      },
+      "bbox": [
+        120,
+        0,
+        440,
+        588
+      ],
+      "alpha_pixels": 118830,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.33156
+    },
+    {
+      "name": "walking stride B",
+      "pose": {
+        "left_upper_leg": 25,
+        "right_upper_leg": -25,
+        "left_lower_leg_foot": -15,
+        "right_lower_leg_foot": 35,
+        "left_upper_arm": -18,
+        "right_upper_arm": 18
+      },
+      "bbox": [
+        30,
+        0,
+        530,
+        588
+      ],
+      "alpha_pixels": 115222,
+      "clipped_edges": [
+        "top"
+      ],
+      "coverage": 0.32149
+    },
+    {
+      "name": "combined max pose",
+      "pose": {
+        "left_upper_arm": -40,
+        "right_upper_arm": 40,
+        "left_forearm": -65,
+        "right_forearm": 65,
+        "left_hand": -35,
+        "right_hand": 35,
+        "left_upper_leg": -30,
+        "right_upper_leg": 30,
+        "left_lower_leg_foot": -45,
+        "right_lower_leg_foot": 45
+      },
+      "bbox": [
+        0,
+        0,
+        560,
+        529
+      ],
+      "alpha_pixels": 118689,
+      "clipped_edges": [
+        "top",
+        "left",
+        "right"
+      ],
+      "coverage": 0.33116
+    }
+  ]
+}
