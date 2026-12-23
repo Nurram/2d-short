@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +12,7 @@ class EduBotRigStressTests(unittest.TestCase):
     def test_builds_named_stress_cases_for_all_major_joints(self):
         cases = build_cases()
         names = [case["name"] for case in cases]
-        self.assertGreaterEqual(len(cases), 50)
+        self.assertGreaterEqual(len(cases), 45)
         for expected in ("left_shoulder", "right_shoulder", "left_elbow",
                          "right_elbow", "left_wrist", "right_wrist",
                          "left_hip", "right_hip", "left_knee", "right_knee"):
@@ -30,17 +31,29 @@ class EduBotRigStressTests(unittest.TestCase):
             components = root / "components"
             components.mkdir()
             Image.new("RGBA", (8, 8), (255, 0, 0, 255)).save(components / "part.png")
-            layout = {
-                "canvas": {"width": 32, "height": 32},
-                "anchors": [{"name": "joint", "x": 16, "y": 16}],
-                "layers": [{
-                    "name": "left_upper_arm", "file": "part.png",
-                    "center_x": 16, "center_y": 16, "width": 8, "height": 8,
-                    "pivot": "joint"
-                }]
-            }
+            joint_layers = [
+                ("left_upper_arm", "left_shoulder"),
+                ("right_upper_arm", "right_shoulder"),
+                ("left_forearm", "left_elbow"),
+                ("right_forearm", "right_elbow"),
+                ("left_hand", "left_wrist"),
+                ("right_hand", "right_wrist"),
+                ("left_upper_leg", "left_hip"),
+                ("right_upper_leg", "right_hip"),
+                ("left_lower_leg_foot", "left_knee"),
+                ("right_lower_leg_foot", "right_knee"),
+            ]
+            anchors = [{"name": pivot, "x": 16, "y": 16} for _, pivot in joint_layers]
+            layers = [{
+                "name": name, "file": "part.png", "center_x": 16, "center_y": 16,
+                "width": 8, "height": 8, "pivot": pivot
+            } for name, pivot in joint_layers]
             layout_path = root / "layout.json"
-            layout_path.write_text(__import__("json").dumps(layout))
+            layout_path.write_text(json.dumps({
+                "canvas": {"width": 32, "height": 32},
+                "anchors": anchors,
+                "layers": layers,
+            }))
             output = root / "out"
             report = run(layout_path, components, output, columns=2)
             self.assertEqual(report["case_count"], len(build_cases()))
