@@ -2,14 +2,18 @@
   "video": {
     "width": 1080,
     "height": 1920,
-    "fps": 30
+    "fps": 30,
+    "preset": "slow",
+    "crf": 18
   },
   "subtitles": "narration.json",
   "audio": {
     "narration": "audio/narration.mp3",
     "music": null,
     "narration_volume": 1,
-    "music_volume": 0
+    "music_volume": 0,
+    "normalize": true,
+    "bitrate": "192k"
   },
   "subtitle_style": {
     "mode": "bubble",
