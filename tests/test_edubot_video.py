@@ -97,6 +97,27 @@ class EduBotVideoTests(unittest.TestCase):
             self.assertEqual((cues[0]["start"], cues[0]["end"]), (1.0, 2.0))
             self.assertEqual((cues[1]["start"], cues[1]["end"]), (2.6, 3.5))
 
+    def test_whisperx_does_not_create_isolated_word_captions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "narration.json"
+            path.write_text(json.dumps({"word_segments": [
+                {"word": "Semakin", "start": 1.0, "end": 1.2},
+                {"word": "banyak", "start": 1.21, "end": 1.4},
+                {"word": "titik", "start": 1.41, "end": 1.6},
+                {"word": "air", "start": 1.61, "end": 1.8},
+                {"word": "yang", "start": 1.81, "end": 1.9},
+                {"word": "berkumpul,", "start": 1.91, "end": 2.2},
+                {"word": "semakin", "start": 2.7, "end": 2.9},
+                {"word": "besar", "start": 2.91, "end": 3.1},
+                {"word": "dan", "start": 3.11, "end": 3.2},
+                {"word": "berat", "start": 3.21, "end": 3.4},
+                {"word": "awannya.", "start": 3.41, "end": 3.7},
+            ]}), encoding="utf-8")
+            cues = parse_whisperx_json(path)
+            self.assertTrue(all(len(cue["text"].split()) >= 3 for cue in cues))
+            self.assertEqual(" ".join(cue["text"] for cue in cues),
+                             "Semakin banyak titik air yang berkumpul, semakin besar dan berat awannya.")
+
     def test_missing_srt_fails_clearly(self):
         with self.assertRaises(FileNotFoundError):
             parse_srt(Path("/path/that/does/not/exist.srt"))
