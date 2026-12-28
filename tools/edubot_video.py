@@ -100,8 +100,9 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError(f"scene {index}: transition must be 'cut' or 'fade'")
 
 
-def parse_whisperx_json(path: Path | None, max_chars: int = 30, max_words: int = 5) -> list[dict[str, Any]]:
-    """Split WhisperX word timings into short, readable phrases without changing words."""
+def parse_whisperx_json(path: Path | None, max_chars: int = 38, max_words: int = 6,
+                       min_words: int = 3) -> list[dict[str, Any]]:
+    """Split WhisperX timings into readable phrases; avoid isolated one-word captions."""
     if path is None:
         return []
     if not path.is_file():
@@ -136,8 +137,13 @@ def parse_whisperx_json(path: Path | None, max_chars: int = 30, max_words: int =
             candidate_length = len(" ".join([*(item["word"] for item in group), word["word"]]))
             pause = float(word["start"]) - float(previous["end"])
             punctuation = str(previous["word"]).endswith((".", "!", "?", ";", ":"))
-            if (pause > 0.42 or punctuation or len(group) >= max_words
-                    or candidate_length > max_chars):
+            should_split = (
+                pause > 0.55 or punctuation or len(group) >= max_words
+                or candidate_length > max_chars
+            )
+            # Do not strand a short word such as "berkumpul," in its own cue.
+            # Keep accumulating until a phrase has at least min_words.
+            if should_split and len(group) >= min_words:
                 flush()
         group.append(word)
         if word["word"].endswith((".", "!", "?", ";", ":")):
