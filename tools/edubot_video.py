@@ -121,11 +121,18 @@ def parse_whisperx_json(path: Path | None, max_chars: int = 38, max_words: int =
     def flush() -> None:
         if not group:
             return
-        cues.append({
-            "start": float(group[0]["start"]),
-            "end": float(group[-1]["end"]),
-            "text": " ".join(str(item["word"]).strip() for item in group),
-        })
+        text = " ".join(str(item["word"]).strip() for item in group)
+        start = float(group[0]["start"])
+        end = float(group[-1]["end"])
+
+        # A hard character/word boundary can leave a short tail (for example,
+        # "berkumpul,"). Merge that tail into the preceding cue instead of
+        # rendering an oversized one- or two-word bubble. Keep WhisperX timing.
+        if len(group) < min_words and cues:
+            cues[-1]["text"] = f"{cues[-1]['text']} {text}"
+            cues[-1]["end"] = end
+        else:
+            cues.append({"start": start, "end": end, "text": text})
         group.clear()
 
     for raw in words:
