@@ -458,57 +458,130 @@ def _subtitle_at(cues: list[dict[str, Any]], timestamp: float) -> str | None:
     return next((cue["text"] for cue in cues if cue["start"] <= timestamp < cue["end"]), None)
 
 
-def render_video(config_path: Path, output: Path) -> None:
-    config = load_config(config_path)
-    base_dir = Path(config["_base_dir"])
-    video = config.get("video", {})
-    width, height, fps = int(video.get("width", 1080)), int(video.get("height", 1920)), int(video.get("fps", 30))
-    size = (width, height)
+def _probe_media(ffprobe: str, path: Path) -> dict[str, Any]:
+    result = subprocess.run(
+        [ffprobe, "-v", "error", "-show_entries",
+         "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels",
+         "-of", "json", str(path)],
+        check=True, capture_output=True, text=True,
+    )
+    return json.loads(result.stdout)
+
+
+def _validate_project_inputs(config: dict[str, Any], base_dir: Path,
+                             ffmpeg: str, ffprobe: str) -> tuple[float, Path | None, Path | None]:
     scenes = config["scenes"]
     total_duration = sum(float(scene["duration"]) for scene in scenes)
     audio = config.get("audio", {})
     narration = resolve_path(audio.get("narration"), base_dir)
     music = resolve_path(audio.get("music"), base_dir)
     subtitles = resolve_path(config.get("subtitles"), base_dir)
-    cues = parse_subtitles(subtitles)
-    for path in (narration, music):
-        if path and not path.is_file():
-            raise FileNotFoundError(f"Audio file not found: {path}")
-    ffmpeg = shutil.which("ffmpeg")
-    if not ffmpeg:
-        raise RuntimeError("FFmpeg was not found. Install FFmpeg and ensure 'ffmpeg' is on PATH.")
 
+    for label, path in (("Narration", narration), ("Music", music), ("Subtitle", subtitles)):
+        if path and not path.is_file():
+            raise FileNotFoundError(f"{label} file not found: {path}")
+
+    for index, scene in enumerate(scenes, 1):
+        background = scene.get("background")
+        if isinstance(background, str) and not background.startswith("#"):
+            path = resolve_path(background, base_dir)
+            if path is None or not path.is_file():
+                raise FileNotFoundError(f"Scene {index} background not found: {path}")
+        character = scene.get("character", {})
+        if character.get("animation"):
+            for key, default in (
+                ("animation", None),
+                ("layout", "../character/edubot/rig/layout.json"),
+                ("expression_catalog", "../character/edubot/rig/expressions.json"),
+            ):
+                path = resolve_path(character.get(key, default), base_dir)
+                if path is None or not path.is_file():
+                    raise FileNotFoundError(f"Scene {index} {key} not found: {path}")
+        elif character.get("asset"):
+            path = resolve_path(character["asset"], base_dir)
+            if path is None or not path.is_file():
+                raise FileNotFoundError(f"Scene {index} character asset not found: {path}")
+
+    if narration:
+        probe = _probe_media(ffprobe, narration)
+        audio_streams = [s for s in probe.get("streams", []) if s.get("codec_type") == "audio"]
+        if not audio_streams:
+            raise ValueError(f"Narration has no audio stream: {narration}")
+        source_duration = float(probe.get("format", {}).get("duration", 0))
+        tolerance = max(0.25, 2 / int(config.get("video", {}).get("fps", 30)))
+        if source_duration + tolerance < total_duration:
+            raise ValueError(
+                f"Narration is shorter than the scene timeline "
+                f"({source_duration:.3f}s vs {total_duration:.3f}s). "
+                "Fix scene durations or provide the complete narration."
+            )
+    return total_duration, narration, music
+
+
+def render_video(config_path: Path, output: Path) -> None:
+    config = load_config(config_path)
+    base_dir = Path(config["_base_dir"])
+    video = config.get("video", {})
+    width, height, fps = int(video.get("width", 1080)), int(video.get("height", 1920)), int(video.get("fps", 30))
+    if width % 2 or height % 2:
+        raise ValueError("H.264 yuv420p output requires even video dimensions")
+    size = (width, height)
+    scenes = config["scenes"]
+    ffmpeg = shutil.which("ffmpeg")
+    ffprobe = shutil.which("ffprobe")
+    if not ffmpeg or not ffprobe:
+        raise RuntimeError("FFmpeg and FFprobe are required. Install FFmpeg and ensure both are on PATH.")
+
+    total_duration, narration, music = _validate_project_inputs(config, base_dir, ffmpeg, ffprobe)
+    subtitles = resolve_path(config.get("subtitles"), base_dir)
+    cues = parse_subtitles(subtitles)
+    audio = config.get("audio", {})
     output = output.expanduser().resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     cache: dict[Any, Any] = {}
+
     with tempfile.TemporaryDirectory(prefix="edubot_video_") as temp_dir:
-        silent_path = Path(temp_dir) / "silent.mp4"
-        command = [ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-vcodec", "rawvideo",
-                   "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
-                   "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium",
-                   "-crf", "18", str(silent_path)]
+        temp_root = Path(temp_dir)
+        silent_path = temp_root / "silent.mp4"
+        encoded_path = temp_root / "encoded.mp4"
+        command = [
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
+            "-an", "-c:v", "libx264", "-preset", str(video.get("preset", "slow")),
+            "-crf", str(video.get("crf", 18)), "-profile:v", "high",
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(silent_path),
+        ]
         process = subprocess.Popen(command, stdin=subprocess.PIPE)
         try:
-            global_time = 0.0
+            elapsed_before_scene = 0.0
+            previous_frame_boundary = 0
             for scene_index, scene in enumerate(scenes):
                 duration = float(scene["duration"])
-                frame_count = max(1, round(duration * fps))
+                next_elapsed = elapsed_before_scene + duration
+                next_frame_boundary = round(next_elapsed * fps)
+                frame_count = next_frame_boundary - previous_frame_boundary
+                if frame_count <= 0:
+                    raise ValueError(f"Scene {scene_index + 1} is too short for {fps} FPS.")
                 fade_duration = min(float(scene.get("fade_duration", 0.35)), duration / 2)
                 for frame_index in range(frame_count):
                     local_time = frame_index / fps
-                    timestamp = global_time + local_time
+                    timestamp = elapsed_before_scene + local_time
                     subtitle = _subtitle_at(cues, timestamp)
-                    frame = render_scene_frame(scene, local_time, size, base_dir, subtitle, cache,
-                                               config.get("subtitle_style"))
+                    frame = render_scene_frame(
+                        scene, local_time, size, base_dir, subtitle, cache,
+                        config.get("subtitle_style"),
+                    )
                     if scene.get("transition") == "fade" and fade_duration > 0:
                         fade_in = min(1.0, local_time / fade_duration)
                         fade_out = min(1.0, max(0.0, (duration - local_time) / fade_duration))
                         alpha = min(fade_in, fade_out)
                         if alpha < 1:
-                            black = Image.new("RGB", size, "black")
-                            frame = Image.blend(black, frame, alpha)
+                            frame = Image.blend(Image.new("RGB", size, "black"), frame, alpha)
                     process.stdin.write(frame.tobytes())
-                global_time += duration
+                elapsed_before_scene = next_elapsed
+                previous_frame_boundary = next_frame_boundary
+
             process.stdin.close()
             return_code = process.wait()
             if return_code:
@@ -519,37 +592,80 @@ def render_video(config_path: Path, output: Path) -> None:
             process.wait()
             raise
 
-        audio_inputs = [path for path in (narration, music) if path]
-        if not audio_inputs:
-            shutil.move(str(silent_path), output)
-        else:
-            command = [ffmpeg, "-y", "-loglevel", "error", "-i", str(silent_path)]
+        if narration or music:
+            command = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(silent_path)]
+            audio_inputs = [path for path in (narration, music) if path]
             for path in audio_inputs:
                 command += ["-i", str(path)]
+
             filters, labels = [], []
             input_index = 1
             if narration:
                 volume = float(audio.get("narration_volume", 1))
-                filters.append(f"[{input_index}:a]volume={volume}[narration]")
+                narration_filter = f"volume={volume}"
+                if audio.get("normalize", True):
+                    narration_filter += ",loudnorm=I=-16:TP=-1.5:LRA=11"
+                narration_filter += ",aresample=48000"
+                filters.append(f"[{input_index}:a]{narration_filter}[narration]")
                 labels.append("[narration]")
                 input_index += 1
             if music:
                 volume = float(audio.get("music_volume", 0.18))
-                filters.append(f"[{input_index}:a]volume={volume}[music]")
+                filters.append(f"[{input_index}:a]volume={volume},aresample=48000[music]")
                 labels.append("[music]")
             if len(labels) == 1:
                 filters.append(f"{labels[0]}anull[aout]")
             else:
-                filters.append("".join(labels) + f"amix=inputs={len(labels)}:duration=longest:dropout_transition=2[aout]")
-            command += ["-filter_complex", ";".join(filters), "-map", "0:v:0", "-map", "[aout]",
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                        "-t", f"{total_duration:.3f}", str(output)]
+                filters.append(
+                    "".join(labels) +
+                    f"amix=inputs={len(labels)}:duration=longest:dropout_transition=2[aout]"
+                )
+            command += [
+                "-filter_complex", ";".join(filters),
+                "-map", "0:v:0", "-map", "[aout]",
+                "-c:v", "copy", "-c:a", "aac",
+                "-b:a", str(audio.get("bitrate", "192k")),
+                "-ar", "48000", "-ac", "2",
+                "-t", f"{total_duration:.6f}",
+                "-movflags", "+faststart",
+                "-metadata", "title=Kenapa Bisa Ada Hujan?",
+                "-metadata", "comment=Rendered with TahuBot Shorts pipeline",
+                str(encoded_path),
+            ]
             subprocess.run(command, check=True)
+        else:
+            shutil.copy2(silent_path, encoded_path)
+
+        # Verify the encoded deliverable before replacing the requested output.
+        report = _probe_media(ffprobe, encoded_path)
+        streams = report.get("streams", [])
+        video_stream = next((s for s in streams if s.get("codec_type") == "video"), None)
+        audio_stream = next((s for s in streams if s.get("codec_type") == "audio"), None)
+        if not video_stream:
+            raise RuntimeError("Final MP4 validation failed: video stream is missing.")
+        if (video_stream.get("codec_name") != "h264"
+                or video_stream.get("pix_fmt") != "yuv420p"
+                or int(video_stream.get("width", 0)) != width
+                or int(video_stream.get("height", 0)) != height):
+            raise RuntimeError(f"Final MP4 has unexpected video properties: {video_stream}")
+        if narration and not audio_stream:
+            raise RuntimeError("Final MP4 validation failed: narration audio stream is missing.")
+        if audio_stream and audio_stream.get("codec_name") != "aac":
+            raise RuntimeError(f"Final MP4 audio is not AAC: {audio_stream}")
+        encoded_duration = float(report.get("format", {}).get("duration", 0))
+        if abs(encoded_duration - total_duration) > max(0.08, 2 / fps):
+            raise RuntimeError(
+                f"Final MP4 duration mismatch: {encoded_duration:.3f}s "
+                f"(expected about {total_duration:.3f}s)."
+            )
+        shutil.move(str(encoded_path), output)
 
     print(f"Output: {output}")
     print(f"Resolution: {width}x{height} @ {fps} FPS")
-    print(f"Duration: {total_duration:.2f}s")
-
+    print(f"Duration: {total_duration:.3f}s")
+    print("Video: H.264 / yuv420p / faststart")
+    print("Audio: AAC / 48 kHz / loudness-normalized" if narration else "Audio: none")
+    print("Validation: passed")
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
