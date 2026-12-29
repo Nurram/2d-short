@@ -15,6 +15,11 @@ class EduBotVideoTests(unittest.TestCase):
     def test_validates_scene_config(self):
         validate_config({"video": {"width": 1080, "height": 1920, "fps": 30},
                          "scenes": [{"duration": 2}]})
+        validate_config({"audio": {"tail_silence": 0.5},
+                         "scenes": [{"duration": 2}]})
+        with self.assertRaises(ValueError):
+            validate_config({"audio": {"tail_silence": -0.1},
+                             "scenes": [{"duration": 2}]})
 
     def test_rejects_missing_scenes_and_bad_duration(self):
         with self.assertRaises(ValueError):
