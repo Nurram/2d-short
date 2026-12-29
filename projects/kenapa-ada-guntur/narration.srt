@@ -24,11 +24,11 @@ Petir memiliki suhu yang sangat tinggi, bahkan bisa memanaskan udara di sekitarn
 
 7
 00:00:25,596 --> 00:00:30,521
-Udara yang sangat paras ini langsung mengembang dengan cepat, lalu menimbulkan glombang suara.
+Udara yang sangat panas ini langsung mengembang dengan cepat, lalu menimbulkan gelombang suara.
 
 8
 00:00:30,561 --> 00:00:34,304
-Nah, glombang suara itulah yang kita dengar sebagai guntur.
+Nah, gelombang suara itulah yang kita dengar sebagai guntur.
 
 9
 00:00:34,444 --> 00:00:38,088
@@ -48,5 +48,4 @@ Sekarang kamu tahu kenapa bisa ada guntur?
 
 13
 00:00:53,825 --> 00:00:55,647
-Sampai jumpa di pengatawan menarik berikutnya.
-
+Sampai jumpa di pengetahuan menarik berikutnya.
