@@ -18,7 +18,7 @@
   "subtitle_style": {
     "mode": "bubble",
     "font_size": 22,
-    "max_width_ratio": 0.58,
+    "max_width_ratio": 0.68,
     "fill": [
       250,
       253,
@@ -31,14 +31,15 @@
       185,
       255
     ],
-    "text_color": "#17324d"
+    "text_color": "#17324d",
+    "fixed_height_lines": 2
   },
   "scenes": [
     {
       "duration": 6.313,
-      "background": "background/scene-01-storm-hook.png",
+      "background": "backgrounds/scene-01-storm-hook.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/surprised.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -51,9 +52,9 @@
     },
     {
       "duration": 3.741,
-      "background": "background/scene-02-origin-question.png",
+      "background": "backgrounds/scene-02-where-thunder-comes-from.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/thinking.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -66,9 +67,9 @@
     },
     {
       "duration": 8.823,
-      "background": "background/scene-03-lightning-charge.png",
+      "background": "backgrounds/scene-03-lightning-electrical-charge.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/presenting.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -81,9 +82,9 @@
     },
     {
       "duration": 5.942,
-      "background": "background/scene-04-air-heating.png",
+      "background": "backgrounds/scene-04-air-heats-up.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/explaining.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -96,9 +97,9 @@
     },
     {
       "duration": 5.509,
-      "background": "background/scene-05-air-expansion.png",
+      "background": "backgrounds/scene-05-rapid-air-expansion.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/explaining.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -111,9 +112,9 @@
     },
     {
       "duration": 4.042,
-      "background": "background/scene-06-sound-waves.png",
+      "background": "backgrounds/scene-06-sound-waves.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/presenting.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -126,9 +127,9 @@
     },
     {
       "duration": 9.703,
-      "background": "background/scene-07-rumbling-explanation.png",
+      "background": "backgrounds/scene-07-why-thunder-rumbles.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/thinking.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -141,9 +142,9 @@
     },
     {
       "duration": 6.403,
-      "background": "background/scene-08-summary.png",
+      "background": "backgrounds/scene-08-thunder-summary.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/explaining.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
@@ -156,9 +157,9 @@
     },
     {
       "duration": 5.342,
-      "background": "background/scene-09-closing.png",
+      "background": "backgrounds/scene-09-closing.png",
       "transition": "fade",
-      "fade_duration": 0.25,
+      "fade_duration": 0.3,
       "character": {
         "animation": "../../assets/character/edubot/rig/animations/wave.json",
         "layout": "../../assets/character/edubot/rig/layout.json",
