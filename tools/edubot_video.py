@@ -52,6 +52,10 @@ def validate_config(config: dict[str, Any]) -> None:
     scenes = config.get("scenes")
     if not isinstance(scenes, list) or not scenes:
         raise ValueError("config must contain a non-empty scenes array")
+    tail_silence = config.get("audio", {}).get("tail_silence", 0)
+    if (not isinstance(tail_silence, (int, float))
+            or not math.isfinite(tail_silence) or tail_silence < 0):
+        raise ValueError("audio.tail_silence must be a finite number >= 0")
     for index, scene in enumerate(scenes, 1):
         duration = scene.get("duration")
         if not isinstance(duration, (int, float)) or duration <= 0:
@@ -524,8 +528,9 @@ def _probe_media(ffprobe: str, path: Path) -> dict[str, Any]:
 def _validate_project_inputs(config: dict[str, Any], base_dir: Path,
                              ffmpeg: str, ffprobe: str) -> tuple[float, Path | None, Path | None]:
     scenes = config["scenes"]
-    total_duration = sum(float(scene["duration"]) for scene in scenes)
     audio = config.get("audio", {})
+    tail_silence = float(audio.get("tail_silence", 0))
+    total_duration = sum(float(scene["duration"]) for scene in scenes) + tail_silence
     narration = resolve_path(audio.get("narration"), base_dir)
     music = resolve_path(audio.get("music"), base_dir)
     subtitles = resolve_path(config.get("subtitles"), base_dir)
@@ -562,7 +567,9 @@ def _validate_project_inputs(config: dict[str, Any], base_dir: Path,
             raise ValueError(f"Narration has no audio stream: {narration}")
         source_duration = float(probe.get("format", {}).get("duration", 0))
         tolerance = max(0.25, 2 / int(config.get("video", {}).get("fps", 30)))
-        if source_duration + tolerance < total_duration:
+        # Tail silence extends the video after narration; it is added during muxing.
+        required_narration_duration = total_duration - tail_silence
+        if source_duration + tolerance < required_narration_duration:
             raise ValueError(
                 f"Narration is shorter than the scene timeline "
                 f"({source_duration:.3f}s vs {total_duration:.3f}s). "
@@ -611,6 +618,8 @@ def render_video(config_path: Path, output: Path) -> None:
             previous_frame_boundary = 0
             for scene_index, scene in enumerate(scenes):
                 duration = float(scene["duration"])
+                if scene_index == len(scenes) - 1:
+                    duration += float(audio.get("tail_silence", 0))
                 next_elapsed = elapsed_before_scene + duration
                 next_frame_boundary = round(next_elapsed * fps)
                 frame_count = next_frame_boundary - previous_frame_boundary
@@ -659,6 +668,9 @@ def render_video(config_path: Path, output: Path) -> None:
                 if audio.get("normalize", True):
                     narration_filter += ",loudnorm=I=-16:TP=-1.5:LRA=11"
                 narration_filter += ",aresample=48000"
+                tail_silence = float(audio.get("tail_silence", 0))
+                if tail_silence > 0:
+                    narration_filter += f",apad=pad_dur={tail_silence:.6f}"
                 filters.append(f"[{input_index}:a]{narration_filter}[narration]")
                 labels.append("[narration]")
                 input_index += 1
