@@ -1,0 +1,173 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "preset": "slow",
+    "crf": 18
+  },
+  "subtitles": "narration.json",
+  "audio": {
+    "narration": "audio/narration.mp3",
+    "music": null,
+    "narration_volume": 1,
+    "music_volume": 0,
+    "normalize": true,
+    "bitrate": "192k"
+  },
+  "subtitle_style": {
+    "mode": "bubble",
+    "font_size": 22,
+    "max_width_ratio": 0.58,
+    "fill": [
+      250,
+      253,
+      255,
+      245
+    ],
+    "outline": [
+      35,
+      125,
+      185,
+      255
+    ],
+    "text_color": "#17324d"
+  },
+  "scenes": [
+    {
+      "duration": 6.313,
+      "background": "background/scene-01-storm-hook.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/surprised.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78,
+        "y": 0.7,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 3.741,
+      "background": "background/scene-02-origin-question.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/thinking.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.22,
+        "y": 0.72,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 8.823,
+      "background": "background/scene-03-lightning-charge.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/presenting.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78,
+        "y": 0.72,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 5.942,
+      "background": "background/scene-04-air-heating.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.22,
+        "y": 0.73,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 5.509,
+      "background": "background/scene-05-air-expansion.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78,
+        "y": 0.73,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 4.042,
+      "background": "background/scene-06-sound-waves.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/presenting.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.22,
+        "y": 0.74,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 9.703,
+      "background": "background/scene-07-rumbling-explanation.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/thinking.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78,
+        "y": 0.74,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 6.403,
+      "background": "background/scene-08-summary.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.5,
+        "y": 0.76,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    },
+    {
+      "duration": 5.342,
+      "background": "background/scene-09-closing.png",
+      "transition": "fade",
+      "fade_duration": 0.25,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/wave.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.5,
+        "y": 0.69,
+        "scale": 0.78,
+        "opacity": 1
+      }
+    }
+  ]
+}
