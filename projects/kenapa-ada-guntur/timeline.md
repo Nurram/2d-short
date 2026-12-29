@@ -1,7 +1,7 @@
 # Timeline Produksi — Kenapa Bisa Ada Guntur?
 
 Format: 1080 × 1920, 30 FPS. Voice-over: `audio/narration.wav`.
-Durasi narasi: **55,647 detik**. Durasi video: **56,147 detik** (tambahan jeda hening 0,5 detik di akhir).
+Durasi scene/narasi: **55,647 detik**. Durasi video: **56,147 detik** (tambahan jeda hening 0,5 detik di akhir).
 Batas scene diperbarui mengikuti awal kalimat pada transkripsi WhisperX terbaru. Timing kata tidak digeser.
 
 | Waktu | Durasi | Background | Isi narasi / visual |
@@ -14,7 +14,7 @@ Batas scene diperbarui mengikuti awal kalimat pada transkripsi WhisperX terbaru.
 | 00:30.561–00:34.444 | 3,883 dtk | scene-06-sound-waves.png | Gelombang suara itulah yang terdengar sebagai guntur. |
 | 00:34.444–00:44.134 | 9,690 dtk | scene-07-why-thunder-rumbles.png | Mengapa guntur terdengar panjang: suara dari berbagai bagian jalur petir tiba pada waktu berbeda. |
 | 00:44.134–00:51.202 | 7,068 dtk | scene-08-thunder-summary.png | Rangkuman hubungan petir, pemanasan udara, pemuaian, dan gelombang suara. |
-| 00:51.202–00:56.147 | 4,945 dtk | scene-09-closing.png | Pertanyaan penutup dan salam TahuBot; termasuk jeda hening 0,5 detik. |
+| 00:51.202–00:55.647 | 4,445 dtk | scene-09-closing.png | Pertanyaan penutup dan salam TahuBot; lalu dilanjutkan jeda hening 0,5 detik. |
 
 ## Subtitle bubble
 - Sumber teks dan waktu: `narration.json` (word-level WhisperX dari WAV terbaru).
@@ -23,4 +23,4 @@ Batas scene diperbarui mengikuti awal kalimat pada transkripsi WhisperX terbaru.
 - Koreksi ejaan transkripsi: “panas”, “gelombang”, dan “pengetahuan”. Timestamp asli dipertahankan.
 
 ## Transisi
-Semua scene tetap menggunakan fade 0,30 detik. Pergantian scene diselaraskan dengan awal bagian narasi yang baru; timing kata WhisperX tidak digeser.
+Semua scene tetap menggunakan fade 0,30 detik. Pergantian scene diselaraskan dengan awal bagian narasi yang baru; timing kata WhisperX tidak digeser. Renderer menambahkan jeda hening 0,5 detik setelah scene terakhir.
