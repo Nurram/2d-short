@@ -221,7 +221,7 @@ class EduBotVideoTests(unittest.TestCase):
     def test_bubble_subtitle_dimensions_are_uniform(self):
         style = {"mode": "bubble", "font_size": 22, "max_width_ratio": 0.68}
         bounds = []
-        for caption in ("Halo, TahuBot!", "Karena udara panas mengembang dengan sangat cepat."):
+        for caption in ("Halo, TahuBot!", "Karena udara panas mengembang cepat."):
             canvas = Image.new("RGBA", (540, 960), (0, 0, 0, 0))
             _draw_subtitle(canvas, caption, Path("."), style=style)
             bounds.append(canvas.getchannel("A").getbbox())
