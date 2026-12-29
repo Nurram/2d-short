@@ -8,7 +8,7 @@
   },
   "subtitles": "narration.json",
   "audio": {
-    "narration": "audio/narration.mp3",
+    "narration": "audio/narration.wav",
     "music": null,
     "narration_volume": 1,
     "music_volume": 0,
