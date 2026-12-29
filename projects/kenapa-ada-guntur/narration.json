@@ -1,1 +1,1671 @@
-{"segments": [{"start": 0.031, "end": 2.896, "text": " Pernah nggak kamu mendengar suara menggelegar saat hujan?", "words": [{"word": "Pernah", "start": 0.031, "end": 0.332, "score": 0.545}, {"word": "nggak", "start": 0.352, "end": 0.592, "score": 0.674}, {"word": "kamu", "start": 0.732, "end": 0.933, "score": 0.794}, {"word": "mendengar", "start": 0.973, "end": 1.333, "score": 0.676}, {"word": "suara", "start": 1.433, "end": 1.694, "score": 0.731}, {"word": "menggelegar", "start": 1.754, "end": 2.315, "score": 0.806}, {"word": "saat", "start": 2.395, "end": 2.555, "score": 0.875}, {"word": "hujan?", "start": 2.595, "end": 2.896, "score": 0.935}], "avg_logprob": -0.14263515783981842}, {"start": 3.597, "end": 5.881, "text": "Bunyi keras itu disebut Guntur.", "words": [{"word": "Bunyi", "start": 3.597, "end": 3.797, "score": 0.774}, {"word": "keras", "start": 3.857, "end": 4.058, "score": 0.858}, {"word": "itu", "start": 4.138, "end": 4.479, "score": 0.927}, {"word": "disebut", "start": 4.599, "end": 5.08, "score": 0.797}, {"word": "Guntur.", "start": 5.26, "end": 5.881, "score": 0.863}], "avg_logprob": -0.14263515783981842}, {"start": 6.622, "end": 9.387, "text": "Tapi sebenarnya dari mana suara Guntur berasal?", "words": [{"word": "Tapi", "start": 6.622, "end": 7.023, "score": 0.949}, {"word": "sebenarnya", "start": 7.123, "end": 7.584, "score": 0.798}, {"word": "dari", "start": 7.904, "end": 8.125, "score": 0.885}, {"word": "mana", "start": 8.225, "end": 8.485, "score": 0.708}, {"word": "suara", "start": 8.545, "end": 8.766, "score": 0.691}, {"word": "Guntur", "start": 8.826, "end": 9.066, "score": 0.808}, {"word": "berasal?", "start": 9.106, "end": 9.387, "score": 0.689}], "avg_logprob": -0.14263515783981842}, {"start": 10.363, "end": 12.145, "text": " Semuanya berawal dari petir.", "words": [{"word": "Semuanya", "start": 10.363, "end": 11.044, "score": 0.61}, {"word": "berawal", "start": 11.124, "end": 11.444, "score": 0.78}, {"word": "dari", "start": 11.504, "end": 11.644, "score": 0.792}, {"word": "petir.", "start": 11.724, "end": 12.145, "score": 0.863}], "avg_logprob": -0.06972128200915552}, {"start": 12.785, "end": 18.871, "text": "Saat terjadi badai, muatan listrik di dalam awan atau antara awan dan bumi dapat menghasilkan kilatan petir.", "words": [{"word": "Saat", "start": 12.785, "end": 12.945, "score": 0.817}, {"word": "terjadi", "start": 12.985, "end": 13.286, "score": 0.834}, {"word": "badai,", "start": 13.326, "end": 13.806, "score": 0.711}, {"word": "muatan", "start": 14.006, "end": 14.307, "score": 0.876}, {"word": "listrik", "start": 14.367, "end": 14.667, "score": 0.849}, {"word": "di", "start": 14.707, "end": 14.767, "score": 0.756}, {"word": "dalam", "start": 14.807, "end": 15.047, "score": 0.744}, {"word": "awan", "start": 15.167, "end": 15.508, "score": 0.7}, {"word": "atau", "start": 15.588, "end": 15.868, "score": 0.962}, {"word": "antara", "start": 15.928, "end": 16.228, "score": 0.812}, {"word": "awan", "start": 16.288, "end": 16.468, "score": 0.73}, {"word": "dan", "start": 16.508, "end": 16.629, "score": 0.829}, {"word": "bumi", "start": 16.709, "end": 17.109, "score": 0.784}, {"word": "dapat", "start": 17.289, "end": 17.549, "score": 0.868}, {"word": "menghasilkan", "start": 17.609, "end": 18.13, "score": 0.714}, {"word": "kilatan", "start": 18.21, "end": 18.51, "score": 0.896}, {"word": "petir.", "start": 18.57, "end": 18.871, "score": 0.917}], "avg_logprob": -0.06972128200915552}, {"start": 19.551, "end": 24.856, "text": "Petir memiliki suhu yang sangat tinggi, bahkan bisa memanaskan udara di sekitarnya secara tiba-tiba.", "words": [{"word": "Petir", "start": 19.551, "end": 19.791, "score": 0.84}, {"word": "memiliki", "start": 19.831, "end": 20.212, "score": 0.746}, {"word": "suhu", "start": 20.292, "end": 20.492, "score": 0.778}, {"word": "yang", "start": 20.512, "end": 20.652, "score": 0.625}, {"word": "sangat", "start": 20.792, "end": 21.032, "score": 0.642}, {"word": "tinggi,", "start": 21.153, "end": 21.573, "score": 0.882}, {"word": "bahkan", "start": 21.993, "end": 22.253, "score": 0.807}, {"word": "bisa", "start": 22.294, "end": 22.474, "score": 0.946}, {"word": "memanaskan", "start": 22.514, "end": 22.974, "score": 0.896}, {"word": "udara", "start": 23.034, "end": 23.334, "score": 0.848}, {"word": "di", "start": 23.374, "end": 23.435, "score": 0.777}, {"word": "sekitarnya", "start": 23.475, "end": 23.915, "score": 0.868}, {"word": "secara", "start": 23.995, "end": 24.355, "score": 0.965}, {"word": "tiba-tiba.", "start": 24.415, "end": 24.856, "score": 0.885}], "avg_logprob": -0.06972128200915552}, {"start": 25.596, "end": 30.521, "text": "Udara yang sangat paras ini langsung mengembang dengan cepat, lalu menimbulkan glombang suara.", "words": [{"word": "Udara", "start": 25.596, "end": 25.817, "score": 0.934}, {"word": "yang", "start": 25.857, "end": 25.957, "score": 0.875}, {"word": "sangat", "start": 26.017, "end": 26.197, "score": 0.873}, {"word": "paras", "start": 26.257, "end": 26.497, "score": 0.8}, {"word": "ini", "start": 26.577, "end": 26.898, "score": 0.74}, {"word": "langsung", "start": 26.958, "end": 27.238, "score": 0.775}, {"word": "mengembang", "start": 27.258, "end": 27.718, "score": 0.667}, {"word": "dengan", "start": 27.738, "end": 27.898, "score": 0.824}, {"word": "cepat,", "start": 27.938, "end": 28.199, "score": 0.919}, {"word": "lalu", "start": 28.599, "end": 28.819, "score": 0.77}, {"word": "menimbulkan", "start": 28.839, "end": 29.28, "score": 0.86}, {"word": "glombang", "start": 29.34, "end": 29.6, "score": 0.826}, {"word": "suara.", "start": 29.64, "end": 30.521, "score": 0.791}], "avg_logprob": -0.06972128200915552}, {"start": 30.561, "end": 34.304, "text": "Nah, glombang suara itulah yang kita dengar sebagai guntur.", "words": [{"word": "Nah,", "start": 30.561, "end": 30.721, "score": 0.604}, {"word": "glombang", "start": 31.101, "end": 31.381, "score": 0.594}, {"word": "suara", "start": 31.442, "end": 31.642, "score": 0.782}, {"word": "itulah", "start": 31.742, "end": 32.202, "score": 0.823}, {"word": "yang", "start": 32.382, "end": 32.502, "score": 0.75}, {"word": "kita", "start": 32.542, "end": 32.743, "score": 0.879}, {"word": "dengar", "start": 32.783, "end": 32.983, "score": 0.855}, {"word": "sebagai", "start": 33.043, "end": 33.283, "score": 0.917}, {"word": "guntur.", "start": 33.343, "end": 34.304, "score": 0.97}], "avg_logprob": -0.06972128200915552}, {"start": 34.444, "end": 38.088, "text": " Lalu, kenapa suara guntur kadang terdengar panjang dan bergemuruh?", "words": [{"word": "Lalu,", "start": 34.444, "end": 34.684, "score": 0.801}, {"word": "kenapa", "start": 35.025, "end": 35.365, "score": 0.854}, {"word": "suara", "start": 35.425, "end": 35.645, "score": 0.741}, {"word": "guntur", "start": 35.726, "end": 36.026, "score": 0.814}, {"word": "kadang", "start": 36.086, "end": 36.406, "score": 0.766}, {"word": "terdengar", "start": 36.466, "end": 36.807, "score": 0.774}, {"word": "panjang", "start": 36.927, "end": 37.407, "score": 0.801}, {"word": "dan", "start": 37.467, "end": 37.567, "score": 0.832}, {"word": "bergemuruh?", "start": 37.628, "end": 38.088, "score": 0.964}], "avg_logprob": -0.0876493317607258}, {"start": 38.809, "end": 44.114, "text": "Karena suara dari berbagai bagian jalur petir sampai ke telinga kita pada waktu yang berbeda.", "words": [{"word": "Karena", "start": 38.809, "end": 39.089, "score": 0.708}, {"word": "suara", "start": 39.189, "end": 39.53, "score": 0.649}, {"word": "dari", "start": 39.59, "end": 39.73, "score": 0.999}, {"word": "berbagai", "start": 39.79, "end": 40.15, "score": 0.9}, {"word": "bagian", "start": 40.23, "end": 40.511, "score": 0.841}, {"word": "jalur", "start": 40.551, "end": 40.731, "score": 0.986}, {"word": "petir", "start": 40.791, "end": 41.191, "score": 0.789}, {"word": "sampai", "start": 41.412, "end": 41.672, "score": 0.839}, {"word": "ke", "start": 41.712, "end": 41.772, "score": 1.0}, {"word": "telinga", "start": 41.812, "end": 42.072, "score": 0.85}, {"word": "kita", "start": 42.152, "end": 42.453, "score": 0.914}, {"word": "pada", "start": 42.533, "end": 42.693, "score": 0.916}, {"word": "waktu", "start": 42.733, "end": 42.913, "score": 0.933}, {"word": "yang", "start": 42.933, "end": 43.013, "score": 1.0}, {"word": "berbeda.", "start": 43.033, "end": 44.114, "score": 0.696}], "avg_logprob": -0.0876493317607258}, {"start": 44.134, "end": 50.601, "text": "Jadi, guntur sebenarnya adalah suara yang dihasilkan oleh udara yang memuai dengan cepat akibat panas petir.", "words": [{"word": "Jadi,", "start": 44.134, "end": 44.555, "score": 0.935}, {"word": "guntur", "start": 44.935, "end": 45.276, "score": 0.884}, {"word": "sebenarnya", "start": 45.336, "end": 45.796, "score": 0.814}, {"word": "adalah", "start": 45.856, "end": 46.097, "score": 0.861}, {"word": "suara", "start": 46.197, "end": 46.517, "score": 0.761}, {"word": "yang", "start": 46.557, "end": 46.657, "score": 0.875}, {"word": "dihasilkan", "start": 46.677, "end": 47.158, "score": 0.898}, {"word": "oleh", "start": 47.218, "end": 47.398, "score": 0.749}, {"word": "udara", "start": 47.478, "end": 47.778, "score": 0.765}, {"word": "yang", "start": 47.798, "end": 47.919, "score": 0.75}, {"word": "memuai", "start": 47.939, "end": 48.279, "score": 0.715}, {"word": "dengan", "start": 48.339, "end": 48.499, "score": 0.799}, {"word": "cepat", "start": 48.559, "end": 48.88, "score": 0.888}, {"word": "akibat", "start": 49.16, "end": 49.58, "score": 0.771}, {"word": "panas", "start": 49.76, "end": 50.141, "score": 0.648}, {"word": "petir.", "start": 50.221, "end": 50.601, "score": 0.783}], "avg_logprob": -0.0876493317607258}, {"start": 51.202, "end": 53.124, "text": "Sekarang kamu tahu kenapa bisa ada guntur?", "words": [{"word": "Sekarang", "start": 51.202, "end": 51.442, "score": 0.873}, {"word": "kamu", "start": 51.462, "end": 51.622, "score": 0.874}, {"word": "tahu", "start": 51.683, "end": 51.923, "score": 0.653}, {"word": "kenapa", "start": 52.203, "end": 52.463, "score": 0.831}, {"word": "bisa", "start": 52.503, "end": 52.644, "score": 1.0}, {"word": "ada", "start": 52.664, "end": 52.784, "score": 0.888}, {"word": "guntur?", "start": 52.844, "end": 53.124, "score": 0.961}], "avg_logprob": -0.0876493317607258}, {"start": 53.825, "end": 55.647, "text": "Sampai jumpa di pengatawan menarik berikutnya.", "words": [{"word": "Sampai", "start": 53.825, "end": 54.105, "score": 0.84}, {"word": "jumpa", "start": 54.165, "end": 54.365, "score": 0.827}, {"word": "di", "start": 54.405, "end": 54.445, "score": 1.0}, {"word": "pengatawan", "start": 54.506, "end": 54.906, "score": 0.782}, {"word": "menarik", "start": 54.926, "end": 55.226, "score": 0.787}, {"word": "berikutnya.", "start": 55.286, "end": 55.647, "score": 0.863}], "avg_logprob": -0.0876493317607258}], "word_segments": [{"word": "Pernah", "start": 0.031, "end": 0.332, "score": 0.545}, {"word": "nggak", "start": 0.352, "end": 0.592, "score": 0.674}, {"word": "kamu", "start": 0.732, "end": 0.933, "score": 0.794}, {"word": "mendengar", "start": 0.973, "end": 1.333, "score": 0.676}, {"word": "suara", "start": 1.433, "end": 1.694, "score": 0.731}, {"word": "menggelegar", "start": 1.754, "end": 2.315, "score": 0.806}, {"word": "saat", "start": 2.395, "end": 2.555, "score": 0.875}, {"word": "hujan?", "start": 2.595, "end": 2.896, "score": 0.935}, {"word": "Bunyi", "start": 3.597, "end": 3.797, "score": 0.774}, {"word": "keras", "start": 3.857, "end": 4.058, "score": 0.858}, {"word": "itu", "start": 4.138, "end": 4.479, "score": 0.927}, {"word": "disebut", "start": 4.599, "end": 5.08, "score": 0.797}, {"word": "Guntur.", "start": 5.26, "end": 5.881, "score": 0.863}, {"word": "Tapi", "start": 6.622, "end": 7.023, "score": 0.949}, {"word": "sebenarnya", "start": 7.123, "end": 7.584, "score": 0.798}, {"word": "dari", "start": 7.904, "end": 8.125, "score": 0.885}, {"word": "mana", "start": 8.225, "end": 8.485, "score": 0.708}, {"word": "suara", "start": 8.545, "end": 8.766, "score": 0.691}, {"word": "Guntur", "start": 8.826, "end": 9.066, "score": 0.808}, {"word": "berasal?", "start": 9.106, "end": 9.387, "score": 0.689}, {"word": "Semuanya", "start": 10.363, "end": 11.044, "score": 0.61}, {"word": "berawal", "start": 11.124, "end": 11.444, "score": 0.78}, {"word": "dari", "start": 11.504, "end": 11.644, "score": 0.792}, {"word": "petir.", "start": 11.724, "end": 12.145, "score": 0.863}, {"word": "Saat", "start": 12.785, "end": 12.945, "score": 0.817}, {"word": "terjadi", "start": 12.985, "end": 13.286, "score": 0.834}, {"word": "badai,", "start": 13.326, "end": 13.806, "score": 0.711}, {"word": "muatan", "start": 14.006, "end": 14.307, "score": 0.876}, {"word": "listrik", "start": 14.367, "end": 14.667, "score": 0.849}, {"word": "di", "start": 14.707, "end": 14.767, "score": 0.756}, {"word": "dalam", "start": 14.807, "end": 15.047, "score": 0.744}, {"word": "awan", "start": 15.167, "end": 15.508, "score": 0.7}, {"word": "atau", "start": 15.588, "end": 15.868, "score": 0.962}, {"word": "antara", "start": 15.928, "end": 16.228, "score": 0.812}, {"word": "awan", "start": 16.288, "end": 16.468, "score": 0.73}, {"word": "dan", "start": 16.508, "end": 16.629, "score": 0.829}, {"word": "bumi", "start": 16.709, "end": 17.109, "score": 0.784}, {"word": "dapat", "start": 17.289, "end": 17.549, "score": 0.868}, {"word": "menghasilkan", "start": 17.609, "end": 18.13, "score": 0.714}, {"word": "kilatan", "start": 18.21, "end": 18.51, "score": 0.896}, {"word": "petir.", "start": 18.57, "end": 18.871, "score": 0.917}, {"word": "Petir", "start": 19.551, "end": 19.791, "score": 0.84}, {"word": "memiliki", "start": 19.831, "end": 20.212, "score": 0.746}, {"word": "suhu", "start": 20.292, "end": 20.492, "score": 0.778}, {"word": "yang", "start": 20.512, "end": 20.652, "score": 0.625}, {"word": "sangat", "start": 20.792, "end": 21.032, "score": 0.642}, {"word": "tinggi,", "start": 21.153, "end": 21.573, "score": 0.882}, {"word": "bahkan", "start": 21.993, "end": 22.253, "score": 0.807}, {"word": "bisa", "start": 22.294, "end": 22.474, "score": 0.946}, {"word": "memanaskan", "start": 22.514, "end": 22.974, "score": 0.896}, {"word": "udara", "start": 23.034, "end": 23.334, "score": 0.848}, {"word": "di", "start": 23.374, "end": 23.435, "score": 0.777}, {"word": "sekitarnya", "start": 23.475, "end": 23.915, "score": 0.868}, {"word": "secara", "start": 23.995, "end": 24.355, "score": 0.965}, {"word": "tiba-tiba.", "start": 24.415, "end": 24.856, "score": 0.885}, {"word": "Udara", "start": 25.596, "end": 25.817, "score": 0.934}, {"word": "yang", "start": 25.857, "end": 25.957, "score": 0.875}, {"word": "sangat", "start": 26.017, "end": 26.197, "score": 0.873}, {"word": "paras", "start": 26.257, "end": 26.497, "score": 0.8}, {"word": "ini", "start": 26.577, "end": 26.898, "score": 0.74}, {"word": "langsung", "start": 26.958, "end": 27.238, "score": 0.775}, {"word": "mengembang", "start": 27.258, "end": 27.718, "score": 0.667}, {"word": "dengan", "start": 27.738, "end": 27.898, "score": 0.824}, {"word": "cepat,", "start": 27.938, "end": 28.199, "score": 0.919}, {"word": "lalu", "start": 28.599, "end": 28.819, "score": 0.77}, {"word": "menimbulkan", "start": 28.839, "end": 29.28, "score": 0.86}, {"word": "glombang", "start": 29.34, "end": 29.6, "score": 0.826}, {"word": "suara.", "start": 29.64, "end": 30.521, "score": 0.791}, {"word": "Nah,", "start": 30.561, "end": 30.721, "score": 0.604}, {"word": "glombang", "start": 31.101, "end": 31.381, "score": 0.594}, {"word": "suara", "start": 31.442, "end": 31.642, "score": 0.782}, {"word": "itulah", "start": 31.742, "end": 32.202, "score": 0.823}, {"word": "yang", "start": 32.382, "end": 32.502, "score": 0.75}, {"word": "kita", "start": 32.542, "end": 32.743, "score": 0.879}, {"word": "dengar", "start": 32.783, "end": 32.983, "score": 0.855}, {"word": "sebagai", "start": 33.043, "end": 33.283, "score": 0.917}, {"word": "guntur.", "start": 33.343, "end": 34.304, "score": 0.97}, {"word": "Lalu,", "start": 34.444, "end": 34.684, "score": 0.801}, {"word": "kenapa", "start": 35.025, "end": 35.365, "score": 0.854}, {"word": "suara", "start": 35.425, "end": 35.645, "score": 0.741}, {"word": "guntur", "start": 35.726, "end": 36.026, "score": 0.814}, {"word": "kadang", "start": 36.086, "end": 36.406, "score": 0.766}, {"word": "terdengar", "start": 36.466, "end": 36.807, "score": 0.774}, {"word": "panjang", "start": 36.927, "end": 37.407, "score": 0.801}, {"word": "dan", "start": 37.467, "end": 37.567, "score": 0.832}, {"word": "bergemuruh?", "start": 37.628, "end": 38.088, "score": 0.964}, {"word": "Karena", "start": 38.809, "end": 39.089, "score": 0.708}, {"word": "suara", "start": 39.189, "end": 39.53, "score": 0.649}, {"word": "dari", "start": 39.59, "end": 39.73, "score": 0.999}, {"word": "berbagai", "start": 39.79, "end": 40.15, "score": 0.9}, {"word": "bagian", "start": 40.23, "end": 40.511, "score": 0.841}, {"word": "jalur", "start": 40.551, "end": 40.731, "score": 0.986}, {"word": "petir", "start": 40.791, "end": 41.191, "score": 0.789}, {"word": "sampai", "start": 41.412, "end": 41.672, "score": 0.839}, {"word": "ke", "start": 41.712, "end": 41.772, "score": 1.0}, {"word": "telinga", "start": 41.812, "end": 42.072, "score": 0.85}, {"word": "kita", "start": 42.152, "end": 42.453, "score": 0.914}, {"word": "pada", "start": 42.533, "end": 42.693, "score": 0.916}, {"word": "waktu", "start": 42.733, "end": 42.913, "score": 0.933}, {"word": "yang", "start": 42.933, "end": 43.013, "score": 1.0}, {"word": "berbeda.", "start": 43.033, "end": 44.114, "score": 0.696}, {"word": "Jadi,", "start": 44.134, "end": 44.555, "score": 0.935}, {"word": "guntur", "start": 44.935, "end": 45.276, "score": 0.884}, {"word": "sebenarnya", "start": 45.336, "end": 45.796, "score": 0.814}, {"word": "adalah", "start": 45.856, "end": 46.097, "score": 0.861}, {"word": "suara", "start": 46.197, "end": 46.517, "score": 0.761}, {"word": "yang", "start": 46.557, "end": 46.657, "score": 0.875}, {"word": "dihasilkan", "start": 46.677, "end": 47.158, "score": 0.898}, {"word": "oleh", "start": 47.218, "end": 47.398, "score": 0.749}, {"word": "udara", "start": 47.478, "end": 47.778, "score": 0.765}, {"word": "yang", "start": 47.798, "end": 47.919, "score": 0.75}, {"word": "memuai", "start": 47.939, "end": 48.279, "score": 0.715}, {"word": "dengan", "start": 48.339, "end": 48.499, "score": 0.799}, {"word": "cepat", "start": 48.559, "end": 48.88, "score": 0.888}, {"word": "akibat", "start": 49.16, "end": 49.58, "score": 0.771}, {"word": "panas", "start": 49.76, "end": 50.141, "score": 0.648}, {"word": "petir.", "start": 50.221, "end": 50.601, "score": 0.783}, {"word": "Sekarang", "start": 51.202, "end": 51.442, "score": 0.873}, {"word": "kamu", "start": 51.462, "end": 51.622, "score": 0.874}, {"word": "tahu", "start": 51.683, "end": 51.923, "score": 0.653}, {"word": "kenapa", "start": 52.203, "end": 52.463, "score": 0.831}, {"word": "bisa", "start": 52.503, "end": 52.644, "score": 1.0}, {"word": "ada", "start": 52.664, "end": 52.784, "score": 0.888}, {"word": "guntur?", "start": 52.844, "end": 53.124, "score": 0.961}, {"word": "Sampai", "start": 53.825, "end": 54.105, "score": 0.84}, {"word": "jumpa", "start": 54.165, "end": 54.365, "score": 0.827}, {"word": "di", "start": 54.405, "end": 54.445, "score": 1.0}, {"word": "pengatawan", "start": 54.506, "end": 54.906, "score": 0.782}, {"word": "menarik", "start": 54.926, "end": 55.226, "score": 0.787}, {"word": "berikutnya.", "start": 55.286, "end": 55.647, "score": 0.863}], "language": "id"}
+{
+  "segments": [
+    {
+      "start": 0.031,
+      "end": 2.896,
+      "text": " Pernah nggak kamu mendengar suara menggelegar saat hujan?",
+      "words": [
+        {
+          "word": "Pernah",
+          "start": 0.031,
+          "end": 0.332,
+          "score": 0.545
+        },
+        {
+          "word": "nggak",
+          "start": 0.352,
+          "end": 0.592,
+          "score": 0.674
+        },
+        {
+          "word": "kamu",
+          "start": 0.732,
+          "end": 0.933,
+          "score": 0.794
+        },
+        {
+          "word": "mendengar",
+          "start": 0.973,
+          "end": 1.333,
+          "score": 0.676
+        },
+        {
+          "word": "suara",
+          "start": 1.433,
+          "end": 1.694,
+          "score": 0.731
+        },
+        {
+          "word": "menggelegar",
+          "start": 1.754,
+          "end": 2.315,
+          "score": 0.806
+        },
+        {
+          "word": "saat",
+          "start": 2.395,
+          "end": 2.555,
+          "score": 0.875
+        },
+        {
+          "word": "hujan?",
+          "start": 2.595,
+          "end": 2.896,
+          "score": 0.935
+        }
+      ],
+      "avg_logprob": -0.14263515783981842
+    },
+    {
+      "start": 3.597,
+      "end": 5.881,
+      "text": "Bunyi keras itu disebut Guntur.",
+      "words": [
+        {
+          "word": "Bunyi",
+          "start": 3.597,
+          "end": 3.797,
+          "score": 0.774
+        },
+        {
+          "word": "keras",
+          "start": 3.857,
+          "end": 4.058,
+          "score": 0.858
+        },
+        {
+          "word": "itu",
+          "start": 4.138,
+          "end": 4.479,
+          "score": 0.927
+        },
+        {
+          "word": "disebut",
+          "start": 4.599,
+          "end": 5.08,
+          "score": 0.797
+        },
+        {
+          "word": "Guntur.",
+          "start": 5.26,
+          "end": 5.881,
+          "score": 0.863
+        }
+      ],
+      "avg_logprob": -0.14263515783981842
+    },
+    {
+      "start": 6.622,
+      "end": 9.387,
+      "text": "Tapi sebenarnya dari mana suara Guntur berasal?",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 6.622,
+          "end": 7.023,
+          "score": 0.949
+        },
+        {
+          "word": "sebenarnya",
+          "start": 7.123,
+          "end": 7.584,
+          "score": 0.798
+        },
+        {
+          "word": "dari",
+          "start": 7.904,
+          "end": 8.125,
+          "score": 0.885
+        },
+        {
+          "word": "mana",
+          "start": 8.225,
+          "end": 8.485,
+          "score": 0.708
+        },
+        {
+          "word": "suara",
+          "start": 8.545,
+          "end": 8.766,
+          "score": 0.691
+        },
+        {
+          "word": "Guntur",
+          "start": 8.826,
+          "end": 9.066,
+          "score": 0.808
+        },
+        {
+          "word": "berasal?",
+          "start": 9.106,
+          "end": 9.387,
+          "score": 0.689
+        }
+      ],
+      "avg_logprob": -0.14263515783981842
+    },
+    {
+      "start": 10.363,
+      "end": 12.145,
+      "text": " Semuanya berawal dari petir.",
+      "words": [
+        {
+          "word": "Semuanya",
+          "start": 10.363,
+          "end": 11.044,
+          "score": 0.61
+        },
+        {
+          "word": "berawal",
+          "start": 11.124,
+          "end": 11.444,
+          "score": 0.78
+        },
+        {
+          "word": "dari",
+          "start": 11.504,
+          "end": 11.644,
+          "score": 0.792
+        },
+        {
+          "word": "petir.",
+          "start": 11.724,
+          "end": 12.145,
+          "score": 0.863
+        }
+      ],
+      "avg_logprob": -0.06972128200915552
+    },
+    {
+      "start": 12.785,
+      "end": 18.871,
+      "text": "Saat terjadi badai, muatan listrik di dalam awan atau antara awan dan bumi dapat menghasilkan kilatan petir.",
+      "words": [
+        {
+          "word": "Saat",
+          "start": 12.785,
+          "end": 12.945,
+          "score": 0.817
+        },
+        {
+          "word": "terjadi",
+          "start": 12.985,
+          "end": 13.286,
+          "score": 0.834
+        },
+        {
+          "word": "badai,",
+          "start": 13.326,
+          "end": 13.806,
+          "score": 0.711
+        },
+        {
+          "word": "muatan",
+          "start": 14.006,
+          "end": 14.307,
+          "score": 0.876
+        },
+        {
+          "word": "listrik",
+          "start": 14.367,
+          "end": 14.667,
+          "score": 0.849
+        },
+        {
+          "word": "di",
+          "start": 14.707,
+          "end": 14.767,
+          "score": 0.756
+        },
+        {
+          "word": "dalam",
+          "start": 14.807,
+          "end": 15.047,
+          "score": 0.744
+        },
+        {
+          "word": "awan",
+          "start": 15.167,
+          "end": 15.508,
+          "score": 0.7
+        },
+        {
+          "word": "atau",
+          "start": 15.588,
+          "end": 15.868,
+          "score": 0.962
+        },
+        {
+          "word": "antara",
+          "start": 15.928,
+          "end": 16.228,
+          "score": 0.812
+        },
+        {
+          "word": "awan",
+          "start": 16.288,
+          "end": 16.468,
+          "score": 0.73
+        },
+        {
+          "word": "dan",
+          "start": 16.508,
+          "end": 16.629,
+          "score": 0.829
+        },
+        {
+          "word": "bumi",
+          "start": 16.709,
+          "end": 17.109,
+          "score": 0.784
+        },
+        {
+          "word": "dapat",
+          "start": 17.289,
+          "end": 17.549,
+          "score": 0.868
+        },
+        {
+          "word": "menghasilkan",
+          "start": 17.609,
+          "end": 18.13,
+          "score": 0.714
+        },
+        {
+          "word": "kilatan",
+          "start": 18.21,
+          "end": 18.51,
+          "score": 0.896
+        },
+        {
+          "word": "petir.",
+          "start": 18.57,
+          "end": 18.871,
+          "score": 0.917
+        }
+      ],
+      "avg_logprob": -0.06972128200915552
+    },
+    {
+      "start": 19.551,
+      "end": 24.856,
+      "text": "Petir memiliki suhu yang sangat tinggi, bahkan bisa memanaskan udara di sekitarnya secara tiba-tiba.",
+      "words": [
+        {
+          "word": "Petir",
+          "start": 19.551,
+          "end": 19.791,
+          "score": 0.84
+        },
+        {
+          "word": "memiliki",
+          "start": 19.831,
+          "end": 20.212,
+          "score": 0.746
+        },
+        {
+          "word": "suhu",
+          "start": 20.292,
+          "end": 20.492,
+          "score": 0.778
+        },
+        {
+          "word": "yang",
+          "start": 20.512,
+          "end": 20.652,
+          "score": 0.625
+        },
+        {
+          "word": "sangat",
+          "start": 20.792,
+          "end": 21.032,
+          "score": 0.642
+        },
+        {
+          "word": "tinggi,",
+          "start": 21.153,
+          "end": 21.573,
+          "score": 0.882
+        },
+        {
+          "word": "bahkan",
+          "start": 21.993,
+          "end": 22.253,
+          "score": 0.807
+        },
+        {
+          "word": "bisa",
+          "start": 22.294,
+          "end": 22.474,
+          "score": 0.946
+        },
+        {
+          "word": "memanaskan",
+          "start": 22.514,
+          "end": 22.974,
+          "score": 0.896
+        },
+        {
+          "word": "udara",
+          "start": 23.034,
+          "end": 23.334,
+          "score": 0.848
+        },
+        {
+          "word": "di",
+          "start": 23.374,
+          "end": 23.435,
+          "score": 0.777
+        },
+        {
+          "word": "sekitarnya",
+          "start": 23.475,
+          "end": 23.915,
+          "score": 0.868
+        },
+        {
+          "word": "secara",
+          "start": 23.995,
+          "end": 24.355,
+          "score": 0.965
+        },
+        {
+          "word": "tiba-tiba.",
+          "start": 24.415,
+          "end": 24.856,
+          "score": 0.885
+        }
+      ],
+      "avg_logprob": -0.06972128200915552
+    },
+    {
+      "start": 25.596,
+      "end": 30.521,
+      "text": "Udara yang sangat panas ini langsung mengembang dengan cepat, lalu menimbulkan gelombang suara.",
+      "words": [
+        {
+          "word": "Udara",
+          "start": 25.596,
+          "end": 25.817,
+          "score": 0.934
+        },
+        {
+          "word": "yang",
+          "start": 25.857,
+          "end": 25.957,
+          "score": 0.875
+        },
+        {
+          "word": "sangat",
+          "start": 26.017,
+          "end": 26.197,
+          "score": 0.873
+        },
+        {
+          "word": "paras",
+          "start": 26.257,
+          "end": 26.497,
+          "score": 0.8
+        },
+        {
+          "word": "ini",
+          "start": 26.577,
+          "end": 26.898,
+          "score": 0.74
+        },
+        {
+          "word": "langsung",
+          "start": 26.958,
+          "end": 27.238,
+          "score": 0.775
+        },
+        {
+          "word": "mengembang",
+          "start": 27.258,
+          "end": 27.718,
+          "score": 0.667
+        },
+        {
+          "word": "dengan",
+          "start": 27.738,
+          "end": 27.898,
+          "score": 0.824
+        },
+        {
+          "word": "cepat,",
+          "start": 27.938,
+          "end": 28.199,
+          "score": 0.919
+        },
+        {
+          "word": "lalu",
+          "start": 28.599,
+          "end": 28.819,
+          "score": 0.77
+        },
+        {
+          "word": "menimbulkan",
+          "start": 28.839,
+          "end": 29.28,
+          "score": 0.86
+        },
+        {
+          "word": "glombang",
+          "start": 29.34,
+          "end": 29.6,
+          "score": 0.826
+        },
+        {
+          "word": "suara.",
+          "start": 29.64,
+          "end": 30.521,
+          "score": 0.791
+        }
+      ],
+      "avg_logprob": -0.06972128200915552
+    },
+    {
+      "start": 30.561,
+      "end": 34.304,
+      "text": "Nah, gelombang suara itulah yang kita dengar sebagai guntur.",
+      "words": [
+        {
+          "word": "Nah,",
+          "start": 30.561,
+          "end": 30.721,
+          "score": 0.604
+        },
+        {
+          "word": "glombang",
+          "start": 31.101,
+          "end": 31.381,
+          "score": 0.594
+        },
+        {
+          "word": "suara",
+          "start": 31.442,
+          "end": 31.642,
+          "score": 0.782
+        },
+        {
+          "word": "itulah",
+          "start": 31.742,
+          "end": 32.202,
+          "score": 0.823
+        },
+        {
+          "word": "yang",
+          "start": 32.382,
+          "end": 32.502,
+          "score": 0.75
+        },
+        {
+          "word": "kita",
+          "start": 32.542,
+          "end": 32.743,
+          "score": 0.879
+        },
+        {
+          "word": "dengar",
+          "start": 32.783,
+          "end": 32.983,
+          "score": 0.855
+        },
+        {
+          "word": "sebagai",
+          "start": 33.043,
+          "end": 33.283,
+          "score": 0.917
+        },
+        {
+          "word": "guntur.",
+          "start": 33.343,
+          "end": 34.304,
+          "score": 0.97
+        }
+      ],
+      "avg_logprob": -0.06972128200915552
+    },
+    {
+      "start": 34.444,
+      "end": 38.088,
+      "text": " Lalu, kenapa suara guntur kadang terdengar panjang dan bergemuruh?",
+      "words": [
+        {
+          "word": "Lalu,",
+          "start": 34.444,
+          "end": 34.684,
+          "score": 0.801
+        },
+        {
+          "word": "kenapa",
+          "start": 35.025,
+          "end": 35.365,
+          "score": 0.854
+        },
+        {
+          "word": "suara",
+          "start": 35.425,
+          "end": 35.645,
+          "score": 0.741
+        },
+        {
+          "word": "guntur",
+          "start": 35.726,
+          "end": 36.026,
+          "score": 0.814
+        },
+        {
+          "word": "kadang",
+          "start": 36.086,
+          "end": 36.406,
+          "score": 0.766
+        },
+        {
+          "word": "terdengar",
+          "start": 36.466,
+          "end": 36.807,
+          "score": 0.774
+        },
+        {
+          "word": "panjang",
+          "start": 36.927,
+          "end": 37.407,
+          "score": 0.801
+        },
+        {
+          "word": "dan",
+          "start": 37.467,
+          "end": 37.567,
+          "score": 0.832
+        },
+        {
+          "word": "bergemuruh?",
+          "start": 37.628,
+          "end": 38.088,
+          "score": 0.964
+        }
+      ],
+      "avg_logprob": -0.0876493317607258
+    },
+    {
+      "start": 38.809,
+      "end": 44.114,
+      "text": "Karena suara dari berbagai bagian jalur petir sampai ke telinga kita pada waktu yang berbeda.",
+      "words": [
+        {
+          "word": "Karena",
+          "start": 38.809,
+          "end": 39.089,
+          "score": 0.708
+        },
+        {
+          "word": "suara",
+          "start": 39.189,
+          "end": 39.53,
+          "score": 0.649
+        },
+        {
+          "word": "dari",
+          "start": 39.59,
+          "end": 39.73,
+          "score": 0.999
+        },
+        {
+          "word": "berbagai",
+          "start": 39.79,
+          "end": 40.15,
+          "score": 0.9
+        },
+        {
+          "word": "bagian",
+          "start": 40.23,
+          "end": 40.511,
+          "score": 0.841
+        },
+        {
+          "word": "jalur",
+          "start": 40.551,
+          "end": 40.731,
+          "score": 0.986
+        },
+        {
+          "word": "petir",
+          "start": 40.791,
+          "end": 41.191,
+          "score": 0.789
+        },
+        {
+          "word": "sampai",
+          "start": 41.412,
+          "end": 41.672,
+          "score": 0.839
+        },
+        {
+          "word": "ke",
+          "start": 41.712,
+          "end": 41.772,
+          "score": 1
+        },
+        {
+          "word": "telinga",
+          "start": 41.812,
+          "end": 42.072,
+          "score": 0.85
+        },
+        {
+          "word": "kita",
+          "start": 42.152,
+          "end": 42.453,
+          "score": 0.914
+        },
+        {
+          "word": "pada",
+          "start": 42.533,
+          "end": 42.693,
+          "score": 0.916
+        },
+        {
+          "word": "waktu",
+          "start": 42.733,
+          "end": 42.913,
+          "score": 0.933
+        },
+        {
+          "word": "yang",
+          "start": 42.933,
+          "end": 43.013,
+          "score": 1
+        },
+        {
+          "word": "berbeda.",
+          "start": 43.033,
+          "end": 44.114,
+          "score": 0.696
+        }
+      ],
+      "avg_logprob": -0.0876493317607258
+    },
+    {
+      "start": 44.134,
+      "end": 50.601,
+      "text": "Jadi, guntur sebenarnya adalah suara yang dihasilkan oleh udara yang memuai dengan cepat akibat panas petir.",
+      "words": [
+        {
+          "word": "Jadi,",
+          "start": 44.134,
+          "end": 44.555,
+          "score": 0.935
+        },
+        {
+          "word": "guntur",
+          "start": 44.935,
+          "end": 45.276,
+          "score": 0.884
+        },
+        {
+          "word": "sebenarnya",
+          "start": 45.336,
+          "end": 45.796,
+          "score": 0.814
+        },
+        {
+          "word": "adalah",
+          "start": 45.856,
+          "end": 46.097,
+          "score": 0.861
+        },
+        {
+          "word": "suara",
+          "start": 46.197,
+          "end": 46.517,
+          "score": 0.761
+        },
+        {
+          "word": "yang",
+          "start": 46.557,
+          "end": 46.657,
+          "score": 0.875
+        },
+        {
+          "word": "dihasilkan",
+          "start": 46.677,
+          "end": 47.158,
+          "score": 0.898
+        },
+        {
+          "word": "oleh",
+          "start": 47.218,
+          "end": 47.398,
+          "score": 0.749
+        },
+        {
+          "word": "udara",
+          "start": 47.478,
+          "end": 47.778,
+          "score": 0.765
+        },
+        {
+          "word": "yang",
+          "start": 47.798,
+          "end": 47.919,
+          "score": 0.75
+        },
+        {
+          "word": "memuai",
+          "start": 47.939,
+          "end": 48.279,
+          "score": 0.715
+        },
+        {
+          "word": "dengan",
+          "start": 48.339,
+          "end": 48.499,
+          "score": 0.799
+        },
+        {
+          "word": "cepat",
+          "start": 48.559,
+          "end": 48.88,
+          "score": 0.888
+        },
+        {
+          "word": "akibat",
+          "start": 49.16,
+          "end": 49.58,
+          "score": 0.771
+        },
+        {
+          "word": "panas",
+          "start": 49.76,
+          "end": 50.141,
+          "score": 0.648
+        },
+        {
+          "word": "petir.",
+          "start": 50.221,
+          "end": 50.601,
+          "score": 0.783
+        }
+      ],
+      "avg_logprob": -0.0876493317607258
+    },
+    {
+      "start": 51.202,
+      "end": 53.124,
+      "text": "Sekarang kamu tahu kenapa bisa ada guntur?",
+      "words": [
+        {
+          "word": "Sekarang",
+          "start": 51.202,
+          "end": 51.442,
+          "score": 0.873
+        },
+        {
+          "word": "kamu",
+          "start": 51.462,
+          "end": 51.622,
+          "score": 0.874
+        },
+        {
+          "word": "tahu",
+          "start": 51.683,
+          "end": 51.923,
+          "score": 0.653
+        },
+        {
+          "word": "kenapa",
+          "start": 52.203,
+          "end": 52.463,
+          "score": 0.831
+        },
+        {
+          "word": "bisa",
+          "start": 52.503,
+          "end": 52.644,
+          "score": 1
+        },
+        {
+          "word": "ada",
+          "start": 52.664,
+          "end": 52.784,
+          "score": 0.888
+        },
+        {
+          "word": "guntur?",
+          "start": 52.844,
+          "end": 53.124,
+          "score": 0.961
+        }
+      ],
+      "avg_logprob": -0.0876493317607258
+    },
+    {
+      "start": 53.825,
+      "end": 55.647,
+      "text": "Sampai jumpa di pengetahuan menarik berikutnya.",
+      "words": [
+        {
+          "word": "Sampai",
+          "start": 53.825,
+          "end": 54.105,
+          "score": 0.84
+        },
+        {
+          "word": "jumpa",
+          "start": 54.165,
+          "end": 54.365,
+          "score": 0.827
+        },
+        {
+          "word": "di",
+          "start": 54.405,
+          "end": 54.445,
+          "score": 1
+        },
+        {
+          "word": "pengatawan",
+          "start": 54.506,
+          "end": 54.906,
+          "score": 0.782
+        },
+        {
+          "word": "menarik",
+          "start": 54.926,
+          "end": 55.226,
+          "score": 0.787
+        },
+        {
+          "word": "berikutnya.",
+          "start": 55.286,
+          "end": 55.647,
+          "score": 0.863
+        }
+      ],
+      "avg_logprob": -0.0876493317607258
+    }
+  ],
+  "word_segments": [
+    {
+      "word": "Pernah",
+      "start": 0.031,
+      "end": 0.332,
+      "score": 0.545
+    },
+    {
+      "word": "nggak",
+      "start": 0.352,
+      "end": 0.592,
+      "score": 0.674
+    },
+    {
+      "word": "kamu",
+      "start": 0.732,
+      "end": 0.933,
+      "score": 0.794
+    },
+    {
+      "word": "mendengar",
+      "start": 0.973,
+      "end": 1.333,
+      "score": 0.676
+    },
+    {
+      "word": "suara",
+      "start": 1.433,
+      "end": 1.694,
+      "score": 0.731
+    },
+    {
+      "word": "menggelegar",
+      "start": 1.754,
+      "end": 2.315,
+      "score": 0.806
+    },
+    {
+      "word": "saat",
+      "start": 2.395,
+      "end": 2.555,
+      "score": 0.875
+    },
+    {
+      "word": "hujan?",
+      "start": 2.595,
+      "end": 2.896,
+      "score": 0.935
+    },
+    {
+      "word": "Bunyi",
+      "start": 3.597,
+      "end": 3.797,
+      "score": 0.774
+    },
+    {
+      "word": "keras",
+      "start": 3.857,
+      "end": 4.058,
+      "score": 0.858
+    },
+    {
+      "word": "itu",
+      "start": 4.138,
+      "end": 4.479,
+      "score": 0.927
+    },
+    {
+      "word": "disebut",
+      "start": 4.599,
+      "end": 5.08,
+      "score": 0.797
+    },
+    {
+      "word": "Guntur.",
+      "start": 5.26,
+      "end": 5.881,
+      "score": 0.863
+    },
+    {
+      "word": "Tapi",
+      "start": 6.622,
+      "end": 7.023,
+      "score": 0.949
+    },
+    {
+      "word": "sebenarnya",
+      "start": 7.123,
+      "end": 7.584,
+      "score": 0.798
+    },
+    {
+      "word": "dari",
+      "start": 7.904,
+      "end": 8.125,
+      "score": 0.885
+    },
+    {
+      "word": "mana",
+      "start": 8.225,
+      "end": 8.485,
+      "score": 0.708
+    },
+    {
+      "word": "suara",
+      "start": 8.545,
+      "end": 8.766,
+      "score": 0.691
+    },
+    {
+      "word": "Guntur",
+      "start": 8.826,
+      "end": 9.066,
+      "score": 0.808
+    },
+    {
+      "word": "berasal?",
+      "start": 9.106,
+      "end": 9.387,
+      "score": 0.689
+    },
+    {
+      "word": "Semuanya",
+      "start": 10.363,
+      "end": 11.044,
+      "score": 0.61
+    },
+    {
+      "word": "berawal",
+      "start": 11.124,
+      "end": 11.444,
+      "score": 0.78
+    },
+    {
+      "word": "dari",
+      "start": 11.504,
+      "end": 11.644,
+      "score": 0.792
+    },
+    {
+      "word": "petir.",
+      "start": 11.724,
+      "end": 12.145,
+      "score": 0.863
+    },
+    {
+      "word": "Saat",
+      "start": 12.785,
+      "end": 12.945,
+      "score": 0.817
+    },
+    {
+      "word": "terjadi",
+      "start": 12.985,
+      "end": 13.286,
+      "score": 0.834
+    },
+    {
+      "word": "badai,",
+      "start": 13.326,
+      "end": 13.806,
+      "score": 0.711
+    },
+    {
+      "word": "muatan",
+      "start": 14.006,
+      "end": 14.307,
+      "score": 0.876
+    },
+    {
+      "word": "listrik",
+      "start": 14.367,
+      "end": 14.667,
+      "score": 0.849
+    },
+    {
+      "word": "di",
+      "start": 14.707,
+      "end": 14.767,
+      "score": 0.756
+    },
+    {
+      "word": "dalam",
+      "start": 14.807,
+      "end": 15.047,
+      "score": 0.744
+    },
+    {
+      "word": "awan",
+      "start": 15.167,
+      "end": 15.508,
+      "score": 0.7
+    },
+    {
+      "word": "atau",
+      "start": 15.588,
+      "end": 15.868,
+      "score": 0.962
+    },
+    {
+      "word": "antara",
+      "start": 15.928,
+      "end": 16.228,
+      "score": 0.812
+    },
+    {
+      "word": "awan",
+      "start": 16.288,
+      "end": 16.468,
+      "score": 0.73
+    },
+    {
+      "word": "dan",
+      "start": 16.508,
+      "end": 16.629,
+      "score": 0.829
+    },
+    {
+      "word": "bumi",
+      "start": 16.709,
+      "end": 17.109,
+      "score": 0.784
+    },
+    {
+      "word": "dapat",
+      "start": 17.289,
+      "end": 17.549,
+      "score": 0.868
+    },
+    {
+      "word": "menghasilkan",
+      "start": 17.609,
+      "end": 18.13,
+      "score": 0.714
+    },
+    {
+      "word": "kilatan",
+      "start": 18.21,
+      "end": 18.51,
+      "score": 0.896
+    },
+    {
+      "word": "petir.",
+      "start": 18.57,
+      "end": 18.871,
+      "score": 0.917
+    },
+    {
+      "word": "Petir",
+      "start": 19.551,
+      "end": 19.791,
+      "score": 0.84
+    },
+    {
+      "word": "memiliki",
+      "start": 19.831,
+      "end": 20.212,
+      "score": 0.746
+    },
+    {
+      "word": "suhu",
+      "start": 20.292,
+      "end": 20.492,
+      "score": 0.778
+    },
+    {
+      "word": "yang",
+      "start": 20.512,
+      "end": 20.652,
+      "score": 0.625
+    },
+    {
+      "word": "sangat",
+      "start": 20.792,
+      "end": 21.032,
+      "score": 0.642
+    },
+    {
+      "word": "tinggi,",
+      "start": 21.153,
+      "end": 21.573,
+      "score": 0.882
+    },
+    {
+      "word": "bahkan",
+      "start": 21.993,
+      "end": 22.253,
+      "score": 0.807
+    },
+    {
+      "word": "bisa",
+      "start": 22.294,
+      "end": 22.474,
+      "score": 0.946
+    },
+    {
+      "word": "memanaskan",
+      "start": 22.514,
+      "end": 22.974,
+      "score": 0.896
+    },
+    {
+      "word": "udara",
+      "start": 23.034,
+      "end": 23.334,
+      "score": 0.848
+    },
+    {
+      "word": "di",
+      "start": 23.374,
+      "end": 23.435,
+      "score": 0.777
+    },
+    {
+      "word": "sekitarnya",
+      "start": 23.475,
+      "end": 23.915,
+      "score": 0.868
+    },
+    {
+      "word": "secara",
+      "start": 23.995,
+      "end": 24.355,
+      "score": 0.965
+    },
+    {
+      "word": "tiba-tiba.",
+      "start": 24.415,
+      "end": 24.856,
+      "score": 0.885
+    },
+    {
+      "word": "Udara",
+      "start": 25.596,
+      "end": 25.817,
+      "score": 0.934
+    },
+    {
+      "word": "yang",
+      "start": 25.857,
+      "end": 25.957,
+      "score": 0.875
+    },
+    {
+      "word": "sangat",
+      "start": 26.017,
+      "end": 26.197,
+      "score": 0.873
+    },
+    {
+      "word": "panas",
+      "start": 26.257,
+      "end": 26.497,
+      "score": 0.8
+    },
+    {
+      "word": "ini",
+      "start": 26.577,
+      "end": 26.898,
+      "score": 0.74
+    },
+    {
+      "word": "langsung",
+      "start": 26.958,
+      "end": 27.238,
+      "score": 0.775
+    },
+    {
+      "word": "mengembang",
+      "start": 27.258,
+      "end": 27.718,
+      "score": 0.667
+    },
+    {
+      "word": "dengan",
+      "start": 27.738,
+      "end": 27.898,
+      "score": 0.824
+    },
+    {
+      "word": "cepat,",
+      "start": 27.938,
+      "end": 28.199,
+      "score": 0.919
+    },
+    {
+      "word": "lalu",
+      "start": 28.599,
+      "end": 28.819,
+      "score": 0.77
+    },
+    {
+      "word": "menimbulkan",
+      "start": 28.839,
+      "end": 29.28,
+      "score": 0.86
+    },
+    {
+      "word": "gelombang",
+      "start": 29.34,
+      "end": 29.6,
+      "score": 0.826
+    },
+    {
+      "word": "suara.",
+      "start": 29.64,
+      "end": 30.521,
+      "score": 0.791
+    },
+    {
+      "word": "Nah,",
+      "start": 30.561,
+      "end": 30.721,
+      "score": 0.604
+    },
+    {
+      "word": "gelombang",
+      "start": 31.101,
+      "end": 31.381,
+      "score": 0.594
+    },
+    {
+      "word": "suara",
+      "start": 31.442,
+      "end": 31.642,
+      "score": 0.782
+    },
+    {
+      "word": "itulah",
+      "start": 31.742,
+      "end": 32.202,
+      "score": 0.823
+    },
+    {
+      "word": "yang",
+      "start": 32.382,
+      "end": 32.502,
+      "score": 0.75
+    },
+    {
+      "word": "kita",
+      "start": 32.542,
+      "end": 32.743,
+      "score": 0.879
+    },
+    {
+      "word": "dengar",
+      "start": 32.783,
+      "end": 32.983,
+      "score": 0.855
+    },
+    {
+      "word": "sebagai",
+      "start": 33.043,
+      "end": 33.283,
+      "score": 0.917
+    },
+    {
+      "word": "guntur.",
+      "start": 33.343,
+      "end": 34.304,
+      "score": 0.97
+    },
+    {
+      "word": "Lalu,",
+      "start": 34.444,
+      "end": 34.684,
+      "score": 0.801
+    },
+    {
+      "word": "kenapa",
+      "start": 35.025,
+      "end": 35.365,
+      "score": 0.854
+    },
+    {
+      "word": "suara",
+      "start": 35.425,
+      "end": 35.645,
+      "score": 0.741
+    },
+    {
+      "word": "guntur",
+      "start": 35.726,
+      "end": 36.026,
+      "score": 0.814
+    },
+    {
+      "word": "kadang",
+      "start": 36.086,
+      "end": 36.406,
+      "score": 0.766
+    },
+    {
+      "word": "terdengar",
+      "start": 36.466,
+      "end": 36.807,
+      "score": 0.774
+    },
+    {
+      "word": "panjang",
+      "start": 36.927,
+      "end": 37.407,
+      "score": 0.801
+    },
+    {
+      "word": "dan",
+      "start": 37.467,
+      "end": 37.567,
+      "score": 0.832
+    },
+    {
+      "word": "bergemuruh?",
+      "start": 37.628,
+      "end": 38.088,
+      "score": 0.964
+    },
+    {
+      "word": "Karena",
+      "start": 38.809,
+      "end": 39.089,
+      "score": 0.708
+    },
+    {
+      "word": "suara",
+      "start": 39.189,
+      "end": 39.53,
+      "score": 0.649
+    },
+    {
+      "word": "dari",
+      "start": 39.59,
+      "end": 39.73,
+      "score": 0.999
+    },
+    {
+      "word": "berbagai",
+      "start": 39.79,
+      "end": 40.15,
+      "score": 0.9
+    },
+    {
+      "word": "bagian",
+      "start": 40.23,
+      "end": 40.511,
+      "score": 0.841
+    },
+    {
+      "word": "jalur",
+      "start": 40.551,
+      "end": 40.731,
+      "score": 0.986
+    },
+    {
+      "word": "petir",
+      "start": 40.791,
+      "end": 41.191,
+      "score": 0.789
+    },
+    {
+      "word": "sampai",
+      "start": 41.412,
+      "end": 41.672,
+      "score": 0.839
+    },
+    {
+      "word": "ke",
+      "start": 41.712,
+      "end": 41.772,
+      "score": 1
+    },
+    {
+      "word": "telinga",
+      "start": 41.812,
+      "end": 42.072,
+      "score": 0.85
+    },
+    {
+      "word": "kita",
+      "start": 42.152,
+      "end": 42.453,
+      "score": 0.914
+    },
+    {
+      "word": "pada",
+      "start": 42.533,
+      "end": 42.693,
+      "score": 0.916
+    },
+    {
+      "word": "waktu",
+      "start": 42.733,
+      "end": 42.913,
+      "score": 0.933
+    },
+    {
+      "word": "yang",
+      "start": 42.933,
+      "end": 43.013,
+      "score": 1
+    },
+    {
+      "word": "berbeda.",
+      "start": 43.033,
+      "end": 44.114,
+      "score": 0.696
+    },
+    {
+      "word": "Jadi,",
+      "start": 44.134,
+      "end": 44.555,
+      "score": 0.935
+    },
+    {
+      "word": "guntur",
+      "start": 44.935,
+      "end": 45.276,
+      "score": 0.884
+    },
+    {
+      "word": "sebenarnya",
+      "start": 45.336,
+      "end": 45.796,
+      "score": 0.814
+    },
+    {
+      "word": "adalah",
+      "start": 45.856,
+      "end": 46.097,
+      "score": 0.861
+    },
+    {
+      "word": "suara",
+      "start": 46.197,
+      "end": 46.517,
+      "score": 0.761
+    },
+    {
+      "word": "yang",
+      "start": 46.557,
+      "end": 46.657,
+      "score": 0.875
+    },
+    {
+      "word": "dihasilkan",
+      "start": 46.677,
+      "end": 47.158,
+      "score": 0.898
+    },
+    {
+      "word": "oleh",
+      "start": 47.218,
+      "end": 47.398,
+      "score": 0.749
+    },
+    {
+      "word": "udara",
+      "start": 47.478,
+      "end": 47.778,
+      "score": 0.765
+    },
+    {
+      "word": "yang",
+      "start": 47.798,
+      "end": 47.919,
+      "score": 0.75
+    },
+    {
+      "word": "memuai",
+      "start": 47.939,
+      "end": 48.279,
+      "score": 0.715
+    },
+    {
+      "word": "dengan",
+      "start": 48.339,
+      "end": 48.499,
+      "score": 0.799
+    },
+    {
+      "word": "cepat",
+      "start": 48.559,
+      "end": 48.88,
+      "score": 0.888
+    },
+    {
+      "word": "akibat",
+      "start": 49.16,
+      "end": 49.58,
+      "score": 0.771
+    },
+    {
+      "word": "panas",
+      "start": 49.76,
+      "end": 50.141,
+      "score": 0.648
+    },
+    {
+      "word": "petir.",
+      "start": 50.221,
+      "end": 50.601,
+      "score": 0.783
+    },
+    {
+      "word": "Sekarang",
+      "start": 51.202,
+      "end": 51.442,
+      "score": 0.873
+    },
+    {
+      "word": "kamu",
+      "start": 51.462,
+      "end": 51.622,
+      "score": 0.874
+    },
+    {
+      "word": "tahu",
+      "start": 51.683,
+      "end": 51.923,
+      "score": 0.653
+    },
+    {
+      "word": "kenapa",
+      "start": 52.203,
+      "end": 52.463,
+      "score": 0.831
+    },
+    {
+      "word": "bisa",
+      "start": 52.503,
+      "end": 52.644,
+      "score": 1
+    },
+    {
+      "word": "ada",
+      "start": 52.664,
+      "end": 52.784,
+      "score": 0.888
+    },
+    {
+      "word": "guntur?",
+      "start": 52.844,
+      "end": 53.124,
+      "score": 0.961
+    },
+    {
+      "word": "Sampai",
+      "start": 53.825,
+      "end": 54.105,
+      "score": 0.84
+    },
+    {
+      "word": "jumpa",
+      "start": 54.165,
+      "end": 54.365,
+      "score": 0.827
+    },
+    {
+      "word": "di",
+      "start": 54.405,
+      "end": 54.445,
+      "score": 1
+    },
+    {
+      "word": "pengetahuan",
+      "start": 54.506,
+      "end": 54.906,
+      "score": 0.782
+    },
+    {
+      "word": "menarik",
+      "start": 54.926,
+      "end": 55.226,
+      "score": 0.787
+    },
+    {
+      "word": "berikutnya.",
+      "start": 55.286,
+      "end": 55.647,
+      "score": 0.863
+    }
+  ],
+  "language": "id"
+}
