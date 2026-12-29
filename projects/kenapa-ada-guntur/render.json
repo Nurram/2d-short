@@ -157,7 +157,7 @@
       }
     },
     {
-      "duration": 4.945,
+      "duration": 4.445,
       "background": "backgrounds/scene-09-closing.png",
       "transition": "fade",
       "fade_duration": 0.3,
