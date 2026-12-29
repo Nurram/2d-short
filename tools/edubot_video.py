@@ -681,8 +681,8 @@ def render_video(config_path: Path, output: Path) -> None:
                 "-ar", "48000", "-ac", "2",
                 "-t", f"{total_duration:.6f}",
                 "-movflags", "+faststart",
-                "-metadata", "title=Kenapa Bisa Ada Hujan?",
-                "-metadata", "comment=Rendered with TahuBot Shorts pipeline",
+                "-metadata", f"title={config.get('metadata', {}).get('title', 'TahuBot Short')}",
+                "-metadata", f"comment={config.get('metadata', {}).get('comment', 'Rendered with TahuBot Shorts pipeline')}",
                 str(encoded_path),
             ]
             subprocess.run(command, check=True)
