@@ -115,6 +115,8 @@ class EduBotVideoTests(unittest.TestCase):
             ]}), encoding="utf-8")
             cues = parse_whisperx_json(path)
             self.assertTrue(all(len(cue["text"].split()) >= 3 for cue in cues))
+            self.assertTrue(all(len(cue["text"]) <= 38 for cue in cues))
+            self.assertTrue(all(len(cue["text"].split()) <= 6 for cue in cues))
             self.assertEqual(" ".join(cue["text"] for cue in cues),
                              "Semakin banyak titik air yang berkumpul, semakin besar dan berat awannya.")
 
@@ -211,10 +213,19 @@ class EduBotVideoTests(unittest.TestCase):
         canvas = Image.new("RGBA", (540, 960), (0, 0, 0, 0))
         _draw_subtitle(canvas, "Halo EduBot!", Path("."),
                        character_bbox=(350, 500, 500, 800),
-                       style={"mode": "bubble", "font_size": 22})
+                       style={"mode": "bubble", "font_size": 22, "max_width_ratio": 0.68})
         # The bubble should be positioned above and horizontally aligned with EduBot.
         self.assertGreater(canvas.getpixel((425, 460))[3], 0)
         self.assertEqual(canvas.size, (540, 960))
+
+    def test_bubble_subtitle_dimensions_are_uniform(self):
+        style = {"mode": "bubble", "font_size": 22, "max_width_ratio": 0.68}
+        bounds = []
+        for caption in ("Halo, TahuBot!", "Karena udara panas mengembang dengan sangat cepat."):
+            canvas = Image.new("RGBA", (540, 960), (0, 0, 0, 0))
+            _draw_subtitle(canvas, caption, Path("."), style=style)
+            bounds.append(canvas.getchannel("A").getbbox())
+        self.assertEqual(bounds[0], bounds[1])
 
     def test_missing_character_asset_fails(self):
         with tempfile.TemporaryDirectory() as temp:
