@@ -4,11 +4,11 @@ Pernah gak kamu mendengar suara menggelegar saat hujan?
 
 2
 00:00:03,732 --> 00:00:05,213
-Bunyi keras itu disebut Guntur.
+Bunyi keras itu disebut guntur.
 
 3
 00:00:06,313 --> 00:00:10,034
-Tapi, sebenarnya dari mana suara Guntur berasal?
+Tapi, sebenarnya dari mana suara guntur berasal?
 
 4
 00:00:10,054 --> 00:00:12,495
@@ -16,7 +16,7 @@ Semuanya berawal dari petir.
 
 5
 00:00:12,515 --> 00:00:18,857
-Saat terjadi badai, muatalistrik di dalam awan atau antara awan dan bumi dapat menghasilkan kilatan petir.
+Saat terjadi badai, muatan listrik di dalam awan atau antara awan dan bumi dapat menghasilkan kilatan petir.
 
 6
 00:00:18,877 --> 00:00:24,799
@@ -36,7 +36,7 @@ Lalu, kenapa suara guntur kadang terdengar panjang dan bergemuruh?
 
 10
 00:00:38,811 --> 00:00:44,053
-Karena suara dari berbagai bagian jalur petir sampai ketelinga kita pada waktu yang berbeda.
+Karena suara dari berbagai bagian jalur petir sampai ke telinga kita pada waktu yang berbeda.
 
 11
 00:00:44,073 --> 00:00:50,456
