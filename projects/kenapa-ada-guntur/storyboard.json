@@ -21,7 +21,9 @@
     "Keep the approved TahuBot rig, proportions, colors, and identity. Use only existing animation assets listed per scene.",
     "Show lightning as a bright electrical discharge, then make the cause-and-effect sequence visually clear: rapid air heating, rapid expansion, and sound waves.",
     "Avoid frightening disaster imagery, damaged buildings, people in danger, or excessive visual clutter. Keep one primary science concept per scene.",
-    "Use gentle fades between backgrounds to soften scene changes."
+    "Use gentle fades between backgrounds to soften scene changes.",
+    "The nine background images are stored in the backgrounds/ directory and are mapped in narration order.",
+    "Bubble subtitles use one fixed two-line box size and one fixed font size for every caption; one-line captions are vertically centered."
   ],
   "scenes": [
     {
@@ -33,7 +35,7 @@
         1
       ],
       "visual": "A dramatic but friendly rainy storm sky. A distant lightning flash briefly illuminates thick clouds while rain falls. TahuBot reacts with a surprised expression, as if hearing a loud rumble.",
-      "background": "To be created: vertical storm-cloud landscape, rain streaks and distant lightning, clear negative space around the lower-right character area.",
+      "background": "backgrounds/scene-01-storm-hook.png",
       "educational_graphics": [
         "Distant lightning flash",
         "Subtle visual suggestion of a sound rumble using soft curved atmospheric ripples; no text"
@@ -47,7 +49,9 @@
         },
         "role": "Reacts to the loud thunder and draws the viewer into the question."
       },
-      "transition_out": "Fade toward a closer view of the storm clouds."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Background badai hujan dan kilatan petir untuk hook.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "origin-question",
@@ -57,7 +61,7 @@
         2
       ],
       "visual": "A closer view of layered storm clouds with a branching lightning channel in the distance. The composition creates a clear focal point for the question of where thunder comes from.",
-      "background": "To be created: close-up storm clouds with a distant lightning channel, deep blue-gray palette, open area on the left for TahuBot.",
+      "background": "backgrounds/scene-02-where-thunder-comes-from.png",
       "educational_graphics": [
         "One clear lightning bolt inside the cloud layers",
         "Small question-mark-shaped cloud detail only if subtle; no text"
@@ -71,7 +75,9 @@
         },
         "role": "Looks toward the lightning while posing the question."
       },
-      "transition_out": "Lightning briefly brightens the cloud and leads into the electrical-discharge explanation."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Close-up awan badai dan petir untuk pertanyaan asal suara guntur.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "lightning-and-charge",
@@ -82,7 +88,7 @@
         4
       ],
       "visual": "Show a scientifically simplified storm cloud with separated positive and negative charge regions, then a branching lightning discharge within the cloud and between cloud and ground. Keep the electrical path visually clear.",
-      "background": "To be created: vertical storm-cloud cross-section over a distant landscape, large cloud occupying the upper half, lightning path clearly visible.",
+      "background": "backgrounds/scene-03-lightning-electrical-charge.png",
       "educational_graphics": [
         "Subtle plus and minus symbols distributed in cloud regions",
         "A single branching lightning path",
@@ -97,7 +103,9 @@
         },
         "role": "Presents the lightning and charge illustration without covering the discharge."
       },
-      "transition_out": "Follow the lightning channel into a close-up of the surrounding air."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Ilustrasi muatan listrik dan jalur kilatan petir.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "extreme-heating",
@@ -107,7 +115,7 @@
         5
       ],
       "visual": "A close-up of the lightning channel. The air immediately surrounding the bolt glows with a controlled warm orange-white halo, contrasting with the cool storm clouds to show sudden intense heating.",
-      "background": "To be created: close-up branching lightning channel against dark blue clouds, glowing heated-air region around the channel, no fire or explosion.",
+      "background": "backgrounds/scene-04-air-heats-up.png",
       "educational_graphics": [
         "Narrow warm glow hugging the lightning path",
         "Subtle outward heat shimmer around the channel"
@@ -121,7 +129,9 @@
         },
         "role": "Explains the sudden heating while leaving the lightning channel visible."
       },
-      "transition_out": "The glowing air halo expands outward."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Close-up udara di sekitar petir yang memanas.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "rapid-air-expansion",
@@ -131,7 +141,7 @@
         6
       ],
       "visual": "Illustrate the heated air rapidly expanding away from the lightning channel. Use several translucent expanding rings or pressure-wave contours moving outward, with a clear sense of sudden expansion.",
-      "background": "To be created: lightning channel in the upper-middle area with layered translucent expansion rings spreading outward through storm clouds.",
+      "background": "backgrounds/scene-05-rapid-air-expansion.png",
       "educational_graphics": [
         "Concentric expansion contours",
         "A few directional motion cues pointing away from the hot channel"
@@ -145,7 +155,9 @@
         },
         "role": "Gestures toward the expanding air rings."
       },
-      "transition_out": "Expansion contours become recognizable sound waves."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Udara panas mengembang cepat di sekitar jalur petir.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "sound-waves-become-thunder",
@@ -155,7 +167,7 @@
         7
       ],
       "visual": "Show sound waves radiating outward from the lightning channel across the stormy sky. The waves are clearly visualized as soft curved rings traveling through air.",
-      "background": "To be created: wide vertical composition with lightning channel above and broad curved sound-wave arcs spreading through the clouds.",
+      "background": "backgrounds/scene-06-sound-waves.png",
       "educational_graphics": [
         "Three or four curved sound-wave arcs",
         "A clear visual connection between lightning channel and waves; no text"
@@ -169,7 +181,9 @@
         },
         "role": "Presents the sound waves as the sound we hear as thunder."
       },
-      "transition_out": "Pull back to show the full lightning path and a listener at a safe distance."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Gelombang suara menyebar dari jalur petir.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "why-thunder-rumbles",
@@ -180,7 +194,7 @@
         9
       ],
       "visual": "A simplified educational cross-section: a long, branching lightning channel stretches across the sky. Sound waves from different parts of the channel travel toward a small distant observer at slightly different distances, showing why the rumble arrives over time.",
-      "background": "To be created: wide storm-sky scene with a branching horizontal lightning path, a tiny distant observer near the lower edge, and staggered sound-wave arcs.",
+      "background": "backgrounds/scene-07-why-thunder-rumbles.png",
       "educational_graphics": [
         "Several distinct source points along the lightning path",
         "Sound-wave arcs traveling toward the observer at different distances",
@@ -195,7 +209,9 @@
         },
         "role": "Looks between the lightning path and the staggered sound waves."
       },
-      "transition_out": "Sound-wave arcs simplify into a clean cause-and-effect summary."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Jalur petir panjang dan gelombang suara yang tiba dari berbagai bagian.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "thunder-summary",
@@ -205,7 +221,7 @@
         10
       ],
       "visual": "A clean three-stage visual sequence in one composition: lightning heats nearby air, the air expands rapidly, and sound waves spread outward. Use simple connected visual panels or a clear left-to-right flow without written labels.",
-      "background": "To be created: clean deep-blue infographic-style storm background with three large visual zones and enough contrast for the cause-and-effect sequence.",
+      "background": "backgrounds/scene-08-thunder-summary.png",
       "educational_graphics": [
         "Lightning channel with warm heated-air halo",
         "Expanding air contours",
@@ -220,7 +236,9 @@
         },
         "role": "Summarizes the cause of thunder in a calm explanatory pose."
       },
-      "transition_out": "The diagram fades into a calmer storm-cloud background for the closing."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Ringkasan visual: petir memanaskan udara, udara mengembang, lalu menghasilkan gelombang suara.",
+      "transition_in": "fade from black, 0.30 seconds"
     },
     {
       "id": "closing",
@@ -231,7 +249,7 @@
         12
       ],
       "visual": "The storm has softened into distant clouds with a gentle break in the sky. TahuBot faces the viewer and gives a friendly wave. Keep the final frame clean and branded.",
-      "background": "To be created: calm blue-gray post-storm sky, soft cloud edges and subtle light, uncluttered central area for the character.",
+      "background": "backgrounds/scene-09-closing.png",
       "educational_graphics": [
         "Small visual echo of a distant lightning cloud, kept subtle",
         "No embedded text; add channel branding during final composition if needed"
@@ -245,7 +263,9 @@
         },
         "role": "Friendly sign-off with the waving arm and face unobstructed."
       },
-      "transition_out": "Gentle fade to the final frame."
+      "transition_out": "fade to black, 0.30 seconds",
+      "background_note": "Langit setelah badai yang lebih tenang untuk penutup.",
+      "transition_in": "fade from black, 0.30 seconds"
     }
   ]
 }
