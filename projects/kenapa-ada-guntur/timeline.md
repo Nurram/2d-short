@@ -1,6 +1,6 @@
 # Timeline Produksi — Kenapa Bisa Ada Guntur?
 
-Format: 1080 × 1920, 30 FPS. Durasi total: **55,818 detik**.
+Format: 1080 × 1920, 30 FPS. Durasi narasi: **55,818 detik**. Durasi video: **56,318 detik** (tambahan jeda 0,5 detik di akhir).
 Seluruh batas scene mengikuti awal segmen WhisperX berikutnya; audio dan timing kata tidak digeser.
 
 | Waktu | Durasi | Background | Isi narasi / visual |
@@ -14,6 +14,8 @@ Seluruh batas scene mengikuti awal segmen WhisperX berikutnya; audio dan timing 
 | 00:34.370–00:44.073 | 9,703 dtk | scene-07-why-thunder-rumbles.png | Suara dari berbagai bagian jalur petir tiba pada waktu berbeda sehingga terdengar bergemuruh. |
 | 00:44.073–00:50.476 | 6,403 dtk | scene-08-thunder-summary.png | Rangkuman hubungan petir, pemanasan udara, pemuaian, dan gelombang suara. |
 | 00:50.476–00:55.818 | 5,342 dtk | scene-09-closing.png | Pertanyaan penutup dan salam TahuBot. |
+
+Setelah narasi selesai pada 00:55.818, video menahan scene penutup selama **0,5 detik** tanpa audio agar kata terakhir tidak terpotong. Timing WhisperX tetap sama.
 
 ## Subtitle bubble
 - Sumber teks dan waktu: `narration.json` (word-level WhisperX).
