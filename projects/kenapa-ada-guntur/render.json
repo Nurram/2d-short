@@ -13,7 +13,8 @@
     "narration_volume": 1,
     "music_volume": 0,
     "normalize": true,
-    "bitrate": "192k"
+    "bitrate": "192k",
+    "tail_silence": 0.5
   },
   "subtitle_style": {
     "mode": "bubble",
