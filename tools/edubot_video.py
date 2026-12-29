@@ -102,7 +102,7 @@ def validate_config(config: dict[str, Any]) -> None:
 
 def parse_whisperx_json(path: Path | None, max_chars: int = 38, max_words: int = 6,
                        min_words: int = 3) -> list[dict[str, Any]]:
-    """Split WhisperX timings into readable phrases; avoid isolated one-word captions."""
+    """Split WhisperX timings into short phrases and rebalance short tails."""
     if path is None:
         return []
     if not path.is_file():
@@ -110,30 +110,23 @@ def parse_whisperx_json(path: Path | None, max_chars: int = 38, max_words: int =
     data = json.loads(path.read_text(encoding="utf-8"))
     words = data.get("word_segments", [])
     if not words:
-        # Segment-level fallback for WhisperX exports without word_segments.
         return [{"start": float(item["start"]), "end": float(item["end"]),
                  "text": str(item["text"]).strip()}
                 for item in data.get("segments", []) if str(item.get("text", "")).strip()]
 
-    cues: list[dict[str, Any]] = []
+    groups: list[dict[str, Any]] = []
     group: list[dict[str, Any]] = []
+    sentence_index = 0
 
-    def flush() -> None:
-        if not group:
-            return
-        text = " ".join(str(item["word"]).strip() for item in group)
-        start = float(group[0]["start"])
-        end = float(group[-1]["end"])
+    def add_group() -> None:
+        if group:
+            groups.append({"words": list(group), "sentence": sentence_index})
+            group.clear()
 
-        # A hard character/word boundary can leave a short tail (for example,
-        # "berkumpul,"). Merge that tail into the preceding cue instead of
-        # rendering an oversized one- or two-word bubble. Keep WhisperX timing.
-        if len(group) < min_words and cues:
-            cues[-1]["text"] = f"{cues[-1]['text']} {text}"
-            cues[-1]["end"] = end
-        else:
-            cues.append({"start": start, "end": end, "text": text})
-        group.clear()
+    def fits(left: list[dict[str, Any]], right: list[dict[str, Any]]) -> bool:
+        combined = left + right
+        phrase = " ".join(item["word"] for item in combined)
+        return len(combined) <= max_words and len(phrase) <= max_chars
 
     for raw in words:
         word = {**raw, "word": str(raw.get("word", "")).strip()}
@@ -141,23 +134,65 @@ def parse_whisperx_json(path: Path | None, max_chars: int = 38, max_words: int =
             continue
         if group:
             previous = group[-1]
-            candidate_length = len(" ".join([*(item["word"] for item in group), word["word"]]))
+            candidate = " ".join([*(item["word"] for item in group), word["word"]])
             pause = float(word["start"]) - float(previous["end"])
-            punctuation = str(previous["word"]).endswith((".", "!", "?", ";", ":"))
+            punctuation = str(previous["word"]).endswith((",", ".", "!", "?", ";", ":"))
             should_split = (
                 pause > 0.55 or punctuation or len(group) >= max_words
-                or candidate_length > max_chars
+                or len(candidate) > max_chars
             )
-            # Do not strand a short word such as "berkumpul," in its own cue.
-            # Keep accumulating until a phrase has at least min_words.
-            if should_split and len(group) >= min_words:
-                flush()
+            if should_split:
+                add_group()
         group.append(word)
         if word["word"].endswith((".", "!", "?", ";", ":")):
-            flush()
-    flush()
-    return cues
+            add_group()
+            sentence_index += 1
+    add_group()
 
+    # Move words across artificial boundaries so short tails do not become
+    # isolated captions. Never move words across a sentence-ending boundary.
+    for index in range(len(groups) - 1):
+        current = groups[index]
+        following = groups[index + 1]
+        if current["sentence"] != following["sentence"]:
+            continue
+        while (len(current["words"]) < min_words
+               and len(following["words"]) > min_words
+               and fits(current["words"], following["words"][:1])):
+            current["words"].append(following["words"].pop(0))
+        if (len(current["words"]) < min_words
+                and fits(current["words"], following["words"])):
+            current["words"].extend(following["words"])
+            following["words"].clear()
+
+    for index in range(len(groups) - 1, 0, -1):
+        current = groups[index]
+        previous = groups[index - 1]
+        if current["sentence"] != previous["sentence"]:
+            continue
+        while len(current["words"]) < min_words and len(previous["words"]) > min_words:
+            moved = previous["words"][-1]
+            remaining = previous["words"][:-1]
+            candidate = [moved] + current["words"]
+            if len(remaining) < min_words or not fits(remaining, []) or not fits(candidate, []):
+                break
+            previous["words"].pop()
+            current["words"].insert(0, moved)
+        if len(current["words"]) < min_words and fits(previous["words"], current["words"]):
+            previous["words"].extend(current["words"])
+            current["words"].clear()
+
+    cues = []
+    for item in groups:
+        phrase_words = item["words"]
+        if not phrase_words:
+            continue
+        cues.append({
+            "start": float(phrase_words[0]["start"]),
+            "end": float(phrase_words[-1]["end"]),
+            "text": " ".join(word["word"] for word in phrase_words),
+        })
+    return cues
 
 def parse_subtitles(path: Path | None) -> list[dict[str, Any]]:
     if path is not None and path.suffix.lower() == ".json":
@@ -300,22 +335,26 @@ def _draw_subtitle(canvas: Image.Image, text: str, base_dir: Path,
     font = _font(max(18, round(float(style.get("font_size", 22)) * scale)),
                  resolve_path(style.get("font"), base_dir))
     pad_x, pad_y = round(13 * scale), round(8 * scale)
-    max_box_width = round(canvas.width * float(style.get("max_width_ratio", 0.58)))
+    max_box_width = round(canvas.width * float(style.get("max_width_ratio", 0.68)))
     text_width = max(40, max_box_width - pad_x * 2)
     lines = _wrap_text(draw, text, font, text_width)
     if len(lines) > 2:
-        font = _font(max(16, round(18 * scale)), resolve_path(style.get("font"), base_dir))
-        lines = _wrap_text(draw, text, font, text_width)
-    line_boxes = [draw.textbbox((0, 0), line, font=font) for line in lines]
-    line_height = max((box[3] - box[1] for box in line_boxes), default=1)
+        raise ValueError(
+            f"Subtitle bubble text exceeds two lines at {canvas.width}px: {text!r}"
+        )
+
+    # Keep the same two-line bubble geometry and font size for every cue.
+    # One-line captions are vertically centered inside the same fixed bubble.
+    line_height = font.getbbox("Ag")[3] - font.getbbox("Ag")[1] + round(2 * scale)
     gap = round(3 * scale)
-    box_width = min(max_box_width, max(box[2] - box[0] for box in line_boxes) + pad_x * 2)
-    box_height = len(lines) * line_height + max(0, len(lines) - 1) * gap + pad_y * 2
+    box_width = max_box_width
+    box_height = 2 * line_height + gap + 2 * pad_y
     margin = round(18 * scale)
     if character_bbox:
         left, top_char, right, bottom_char = character_bbox
         center_x = (left + right) // 2
-        box_left = max(margin, min(canvas.width - margin - box_width, center_x - box_width // 2))
+        box_left = max(margin, min(canvas.width - margin - box_width,
+                                   center_x - box_width // 2))
         box_top = top_char - box_height - round(22 * scale)
         if box_top < margin:
             box_top = bottom_char + round(22 * scale)
@@ -344,14 +383,15 @@ def _draw_subtitle(canvas: Image.Image, text: str, base_dir: Path,
                        (tail_x, tip_y),
                        (tail_x + round(7 * scale), box_top + box_height - 1)],
                       fill=outline, width=max(1, round(2 * scale)))
-    y = box_top + pad_y
-    color = style.get("text_color", "#17324d")
-    for line, box in zip(lines, line_boxes):
-        line_width = box[2] - box[0]
-        draw.text((box_left + (box_width - line_width) // 2, y), line,
-                  font=font, fill=color)
-        y += line_height + gap
 
+    text_height = len(lines) * line_height + max(0, len(lines) - 1) * gap
+    y = box_top + pad_y + (2 * line_height + gap - text_height) // 2
+    color = style.get("text_color", "#17324d")
+    for line in lines:
+        line_width = draw.textbbox((0, 0), line, font=font)[2]
+        draw.text((box_left + (box_width - line_width) // 2, y),
+                  line, font=font, fill=color)
+        y += line_height + gap
 
 def _character_transform(character: dict[str, Any], elapsed: float) -> tuple[float, float, float]:
     """Return smoothly interpolated normalized center (x, y) and scale."""
