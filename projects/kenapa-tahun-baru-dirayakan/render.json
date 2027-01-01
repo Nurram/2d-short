@@ -1,0 +1,142 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "preset": "slow",
+    "crf": 18
+  },
+  "subtitles": "narration.json",
+  "audio": {
+    "narration": "audio/narration.wav",
+    "music": null,
+    "narration_volume": 1,
+    "music_volume": 0,
+    "normalize": true,
+    "bitrate": "192k",
+    "tail_silence": 0.5
+  },
+  "subtitle_style": {
+    "mode": "bubble",
+    "font_size": 22,
+    "max_width_ratio": 0.68,
+    "fill": [250, 253, 255, 245],
+    "outline": [35, 125, 185, 255],
+    "text_color": "#17324d",
+    "fixed_height_lines": 2
+  },
+  "scenes": [
+    {
+      "duration": 7.352,
+      "background": "background/scene-01-new-year-hook.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/surprised.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78, "y": 0.7, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 12.142,
+      "background": "background/scene-02-ancient-babylon.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/thinking.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.22, "y": 0.72, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 5.721,
+      "background": "background/scene-03-akitu-spring-festival.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/presenting.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78, "y": 0.72, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 4.367,
+      "background": "background/scene-04-roman-calendar-jan1.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/thinking.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.22, "y": 0.73, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 9.069,
+      "background": "background/scene-05-gregorian-calendar.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78, "y": 0.73, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 5.186,
+      "background": "background/scene-06-countdown-street.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/presenting.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.22, "y": 0.74, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 5.391,
+      "background": "background/scene-07-midnight-fireworks.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/celebrating.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.78, "y": 0.74, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 12.193,
+      "background": "background/scene-08-family-new-beginnings.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/explaining.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.22, "y": 0.76, "scale": 0.78, "opacity": 1
+      }
+    },
+    {
+      "duration": 5.393,
+      "background": "background/scene-09-closing-finale.png",
+      "transition": "fade",
+      "fade_duration": 0.3,
+      "character": {
+        "animation": "../../assets/character/edubot/rig/animations/wave.json",
+        "layout": "../../assets/character/edubot/rig/layout.json",
+        "expression_catalog": "../../assets/character/edubot/rig/expressions.json",
+        "x": 0.5, "y": 0.69, "scale": 0.78, "opacity": 1
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Kenapa Malam Tahun Baru Dirayakan?",
+    "comment": "TahuBot — Belajar Jadi Lebih Seru!"
+  }
+}
